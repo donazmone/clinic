@@ -592,6 +592,46 @@
 
     .loader { text-align: center; padding: 40px 16px; color: var(--primary); font-weight: 800; }
     .hidden { display: none !important; }
+
+    /* V5 Styles: Timeline, Occupancy, Duplicate Radar, Waitlist */
+    .timeline-box {
+      background: var(--primary-light);
+      border: 1px solid var(--primary);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .timeline-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .step-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .step-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+    .occ-fill-high { background: var(--green); }
+    .occ-fill-mid { background: var(--amber); }
+    .occ-fill-low { background: var(--red); }
+    .dup-row {
+      border-color: var(--red) !important;
+      background: var(--red-bg) !important;
+    }
   </style>
 </head>
 <body>
@@ -757,6 +797,7 @@
       tasksPendingOnly: false,
       calView: 'clinics',
       schedFilter: 'all',
+      occView: 'upcoming30',
       openSchedKeys: null,
       busy: false,
       smartBook: null,
@@ -915,7 +956,12 @@
         html += '<button class="btn btn-outline btn-full" onclick="closeModal();switchTab(\'calendar\');STATE.calView=\'blocks\';renderCalendar();">🔒 قفل أو فتح ساعات إضافية على Cal.com</button>';
         html += '<button class="btn btn-outline btn-full" onclick="closeModal();onSendMorningReport(null)">📧 إرسال التقرير اليومي لبريد الدكتور</button>';
       }
+      const wlCount = (STATE.data && STATE.data.waitlist) ? STATE.data.waitlist.length : 0;
+      html += '<button class="btn btn-outline btn-full" onclick="closeModal();switchTab(\'calendar\');STATE.calView=\'waitlist\';renderCalendar();">⏳ قائمة الانتظار الذكية (' + wlCount + ')</button>';
       html += '<button class="btn btn-outline btn-full" onclick="closeModal();switchTab(\'calendar\');STATE.calView=\'clinics\';renderCalendar();">🏥 جدول العيادات القادمة (مين جاي ومين لسه)</button>';
+      if (STATE.role === 'doctor') {
+        html += '<button class="btn btn-outline btn-full" onclick="closeModal();onSendEveningPrepNow(null)">🌙 إرسال تحضير عيادة بكرة لإيميلي</button>';
+      }
       html += '<button class="btn btn-outline btn-full" onclick="closeModal();openQuickLinksModal()">🔗 الروابط السريعة (العيادات + التعليمات)</button>';
       html += '</div>';
       openModal(html);
@@ -944,6 +990,9 @@
       html += '<div class="sync-note">' + esc(d.lastSyncText || 'جاهز للمزامنة مع Cal.com') + '</div>';
       html += '<button class="btn btn-primary btn-sm" style="white-space:nowrap;" onclick="runSyncNow(this)">⚡ مزامنة Cal.com</button>';
       html += '</div>';
+
+      html += renderWaitlistMatchesBanner_(d.waitlistMatches || []);
+      html += renderDuplicateAlertBanner_(d.duplicateBookings || []);
 
       // فلتر وضع التركيز لإسراء
       if (bDone > 0) {
@@ -1028,6 +1077,21 @@
         html += '<div class="empty-box">✅ لا يوجد حجوزات جديدة تحتاج مراجعة حالياً 👍</div>';
       }
 
+      const dueRetainers = (d.retainerRadar || []).filter(function(r) { return r.isDue; });
+      if (dueRetainers.length > 0) {
+        html += '<div class="section-title"><span>4️⃣ متابعة المثبّت المستحقة (ما بعد الفك)</span><span class="badge b-amber">' + dueRetainers.length + '</span></div>';
+        dueRetainers.forEach(function(rt) {
+          html += '<div class="card">';
+          html += '<div class="card-head"><div><div class="card-name">😁 ' + esc(rt.name) + '</div>';
+          html += '<div class="card-meta">' + esc(rt.clinic) + ' • فك يوم ' + esc(rt.retainerDate) + ' (مرّ ' + rt.daysSince + ' يوم)</div></div>';
+          html += '<span class="badge b-amber">مراجعة ' + esc(rt.milestoneLabel) + '</span></div>';
+          html += '<div class="actions-row">';
+          if (rt.waUrl) html += '<a class="btn btn-wa btn-sm" href="' + rt.waUrl + '" target="_blank">📲 واتساب اطمئنان</a>';
+          html += '<button class=\"btn btn-green btn-sm\" onclick=\"onMarkRetainerChecked(' + rt.row + ',\'' + escJs(rt.milestoneLabel) + '\', this)\">✅ تم الاطمئنان</button>';
+          html += '</div></div>';
+        });
+      }
+
       document.getElementById('tabTasks').innerHTML = html;
     }
 
@@ -1036,18 +1100,22 @@
     // =====================================================================
     function renderReviews() {
       const revs = STATE.data.reviews;
-      let html = '<div class="section-title"><span>🔔 حجوزات Cal.com بانتظار المراجعة</span><span class="badge b-red">' + revs.length + '</span></div>';
+      let html = renderDuplicateAlertBanner_(STATE.data.duplicateBookings || []);
+      html += '<div class="section-title"><span>🔔 حجوزات Cal.com بانتظار المراجعة</span><span class="badge b-red">' + revs.length + '</span></div>';
       if (!revs.length) {
         html += '<div class="empty-box">✅ لا توجد حجوزات معلّقة للمراجعة حالياً 👍</div>';
       } else {
         revs.forEach(function(r, idx) {
-          html += '<div class="card">';
+          html += '<div class="card ' + (r.isDuplicate ? 'dup-row' : '') + '">';
           html += '<div class="card-head">';
-          html += '<div><div class="card-name">' + esc(r.name) + '</div>';
+          html += '<div><div class="card-name">' + esc(r.name) + (r.isDuplicate ? ' <span class="badge b-red">⚠️ مكرر</span>' : '') + '</div>';
           html += '<div class="card-meta">' + esc(r.clinic) + ' • ' + esc(r.date) + ' (' + esc(r.time) + ')</div>';
           html += '<div class="card-meta">📱 ' + esc(r.phone || 'بدون رقم') + (r.email ? ' • ' + esc(r.email) : '') + '</div></div>';
           html += '<span class="badge ' + (r.visitType.indexOf('30') !== -1 ? 'b-red' : 'b-green') + '">' + esc(r.visitType) + '</span>';
           html += '</div>';
+          if (r.isDuplicate) {
+            html += '<div style="font-size:11.5px;color:var(--red-txt);font-weight:700;margin-bottom:6px;">⚠️ نفس المريض حاجز أكتر من ميعاد في نفس اليوم — اضغط «تجاهل» على الميعاد الزيادة واحذفه لوحده من تبويب المواعيد.</div>';
+          }
           html += '<div class="actions-row">';
           html += '<button class="btn btn-primary" onclick="onAddReviewAsNew(' + idx + ', this)">➕ مريض جديد</button>';
           html += '<button class="btn btn-amber" onclick="openLinkReviewModal(' + idx + ')">🔗 ربط بقديم</button>';
@@ -1130,6 +1198,7 @@
       const cal = STATE.data.calendarDays || { today: [], tomorrow: [], week: [] };
       const blocks = STATE.data.blockedSlots || [];
       const sched = STATE.data.upcomingSchedule || [];
+      const wl = STATE.data.waitlist || [];
       const isDoc = STATE.role === 'doctor';
 
       const tPatients = cal.today.filter(function(e) { return !e.isClinicHeader; });
@@ -1140,13 +1209,22 @@
       html += '<button class="chip ' + (STATE.calView === 'today' ? 'active' : '') + '" onclick="STATE.calView=\'today\';renderCalendar();">📅 النهارده (' + tPatients.length + ')</button>';
       html += '<button class="chip ' + (STATE.calView === 'tomorrow' ? 'active' : '') + '" onclick="STATE.calView=\'tomorrow\';renderCalendar();">📆 بكرة (' + mPatients.length + ')</button>';
       html += '<button class="chip ' + (STATE.calView === 'week' ? 'active' : '') + '" onclick="STATE.calView=\'week\';renderCalendar();">🗓️ 7 أيام</button>';
+      html += '<button class="chip ' + (STATE.calView === 'waitlist' ? 'active' : (wl.length ? 'warn' : '')) + '" onclick="STATE.calView=\'waitlist\';renderCalendar();">⏳ الانتظار (' + wl.length + ')</button>';
       if (isDoc) {
         html += '<button class="chip ' + (STATE.calView === 'blocks' ? 'active' : '') + '" onclick="STATE.calView=\'blocks\';renderCalendar();">🔒 قفل/فتح وقت (' + blocks.length + ')</button>';
       }
       html += '</div>';
 
       if (STATE.calView === 'clinics') {
+        html += renderWaitlistMatchesBanner_(STATE.data.waitlistMatches || []);
+        html += renderDuplicateAlertBanner_(STATE.data.duplicateBookings || []);
         html += renderUpcomingClinicsRoster_(sched);
+        document.getElementById('tabCalendar').innerHTML = html;
+        return;
+      }
+
+      if (STATE.calView === 'waitlist') {
+        html += renderWaitlistManager_(wl, STATE.data.waitlistMatches || []);
         document.getElementById('tabCalendar').innerHTML = html;
         return;
       }
@@ -1188,7 +1266,8 @@
           if (ev.isClinicHeader) {
             html += '<div class="card" style="background:var(--primary-light);border-color:var(--primary);"><div class="card-name" style="color:var(--primary);">🏥 ' + esc(ev.title) + '</div></div>';
           } else {
-            const matchedP = findPatientByTitle_(ev.title);
+            const matchedP = (ev.patientRow ? STATE.data.patients.find(function(x){ return x.row === ev.patientRow; }) : null) || findPatientByTitle_(ev.title);
+            const targetDur = ev.is30 ? 15 : 30;
             html += '<div class="card">';
             html += '<div class="card-head" ' + (matchedP ? 'style="cursor:pointer;" onclick="openPatientModal(' + matchedP.row + ')"' : '') + '>';
             html += '<div><div class="card-name">' + esc(ev.title) + '</div>';
@@ -1196,22 +1275,21 @@
             html += '<span class="badge ' + (ev.is30 ? 'b-red' : 'b-green') + '">' + (ev.is30 ? '🔴 30 د' : '🟢 15 د') + '</span>';
             html += '</div>';
 
-            if (matchedP) {
-              html += '<div class="actions-row">';
-              if (isDoc) {
-                html += '<button class="btn btn-primary btn-xs" onclick="openChairsideCheckoutModal(' + matchedP.row + ')">🪑 إنهاء الجلسة</button>';
-              } else if (matchedP.waPhone) {
-                html += '<a class="btn btn-wa btn-xs" href="https://wa.me/' + matchedP.waPhone + '" target="_blank">📲 واتساب</a>';
-              }
-              html += '<button class="btn btn-amber btn-xs" onclick="openSmartBookingModal(' + matchedP.row + ', true, \'' + escJs(ev.dateStr) + '\')">🔄 نقل</button>';
-              html += '<button class="btn btn-red btn-xs" onclick="confirmAction(\'إلغاء ميعاد ' + escJs(matchedP.name) + ' ومسحه من الشيت ومن Clinics System لفتح الوقت على Cal.com؟\', function(){ quickUpdate(' + matchedP.row + ', {action:\'cancel_booked\', cancelDateFallback:\'' + escJs(ev.dateStr) + '\'}); })">❌ إلغاء</button>';
-              html += '<button class="btn btn-outline btn-xs" onclick="openPatientModal(' + matchedP.row + ')">👤 الملف</button>';
-              html += '</div>';
-            } else if (isDoc) {
-              html += '<div class="actions-row">';
-              html += '<button class="btn btn-red btn-xs" onclick="onDeleteCalEvent(\'' + escJs(ev.eventId) + '\',' + ev.startMs + ',\'' + escJs(ev.dateStr) + '\',\'حذف هذا الحدث من الكالندر وفتح وقته على Cal.com؟\')">🗑️ حذف من الكالندر</button>';
-              html += '</div>';
+            html += '<div class="actions-row">';
+            if (matchedP && isDoc) {
+              html += '<button class="btn btn-primary btn-xs" onclick="openChairsideCheckoutModal(' + matchedP.row + ')">🪑 إنهاء</button>';
+            } else if (matchedP && matchedP.waPhone) {
+              html += '<a class="btn btn-wa btn-xs" href="https://wa.me/' + matchedP.waPhone + '" target="_blank">📲 واتساب</a>';
             }
+            html += '<button class="btn btn-outline btn-xs" onclick="onToggleEventDuration(\'' + escJs(ev.eventId) + '\',' + ev.startMs + ',\'' + escJs(ev.dateStr) + '\',' + targetDur + ',' + (matchedP ? matchedP.row : 0) + ')">↔ ' + targetDur + ' د</button>';
+            if (matchedP) {
+              html += '<button class="btn btn-amber btn-xs" onclick="openSmartBookingModal(' + matchedP.row + ', true, \'' + escJs(ev.dateStr) + '\')">🔄 نقل</button>';
+            }
+            html += '<button class="btn btn-red btn-xs" onclick="onCancelSpecificEvent(\'' + escJs(ev.eventId) + '\',' + ev.startMs + ',\'' + escJs(ev.dateStr) + '\',' + (matchedP ? matchedP.row : 0) + ',\'' + escJs(matchedP ? matchedP.name : ev.title) + '\',\'' + escJs(ev.time) + '\')">❌ إلغاء</button>';
+            if (matchedP) {
+              html += '<button class="btn btn-outline btn-xs" onclick="openPatientModal(' + matchedP.row + ')">👤</button>';
+            }
+            html += '</div>';
             html += '</div>';
           }
         });
@@ -1241,12 +1319,9 @@
         return '<div class="empty-box">لا توجد عيادات مجدولة خلال الـ 30 يوم القادمة</div>';
       }
 
-      // فتح أقرب عيادتين تلقائياً أول مرة
+      // إغلاق كل بطاقات العيادات افتراضياً (تفتح فقط عند الضغط عليها)
       if (STATE.openSchedKeys === null) {
         STATE.openSchedKeys = {};
-        sched.slice(0, 2).forEach(function(d) {
-          STATE.openSchedKeys[d.dateStr + '|' + d.clinic] = true;
-        });
       }
 
       // بطاقة بارزة لأقرب عيادة جاية
@@ -1340,12 +1415,17 @@
           } else {
             day.confirmed.forEach(function(item) {
               const clickRow = item.patientRow ? ' style="cursor:pointer;" onclick="openPatientModal(' + item.patientRow + ')"' : '';
-              html += '<div class="roster-row">';
+              const nextDur = item.is30 ? 15 : 30;
+              html += '<div class="roster-row ' + (item.isDuplicate ? 'dup-row' : '') + '">';
               html += '<div class="roster-row-main"' + clickRow + '>';
-              html += '<div class="roster-row-name">' + (item.is30 ? '🔴 ' : '🟢 ') + esc(item.name) + (item.unmatched ? ' <span class="badge b-red" style="font-size:10px;">⚠️ مراجعة</span>' : '') + '</div>';
-              html += '<div class="roster-row-sub">🕒 ' + esc(item.time) + (item.endTime ? ' – ' + esc(item.endTime) : '') + ' (' + item.duration + ' د) • ' + esc(item.source) + '</div>';
+              html += '<div class="roster-row-name">' + (item.is30 ? '🔴 ' : '🟢 ') + esc(item.name) + (item.isDuplicate ? ' <span class="badge b-red" style="font-size:10px;">⚠️ مكرر</span>' : '') + (item.unmatched ? ' <span class="badge b-amber" style="font-size:10px;">مراجعة</span>' : '') + '</div>';
+              html += '<div class="roster-row-sub">🕒 ' + esc(item.time) + (item.endTime ? ' – ' + esc(item.endTime) : '') + ' (' + item.duration + ' د) • ' + esc(item.source) + (item.clinicalStep ? ' • 📝 ' + esc(item.clinicalStep) : '') + '</div>';
               html += '</div>';
               html += '<div class="roster-row-acts">';
+              if (item.eventId) {
+                html += '<button class="btn btn-outline btn-xs" title="تبديل المدة" onclick="onToggleEventDuration(\'' + escJs(item.eventId) + '\',' + item.startMs + ',\'' + escJs(day.dateStr) + '\',' + nextDur + ',' + (item.patientRow || 0) + ')">↔' + nextDur + 'د</button>';
+                html += '<button class="btn btn-red btn-xs" title="إلغاء هذا الميعاد فقط" onclick="onCancelSpecificEvent(\'' + escJs(item.eventId) + '\',' + item.startMs + ',\'' + escJs(day.dateStr) + '\',' + (item.patientRow || 0) + ',\'' + escJs(item.name) + '\',\'' + escJs(item.time) + '\')">✕</button>';
+              }
               if (item.waPhone) {
                 html += '<a class="btn btn-wa btn-xs" href="https://wa.me/' + item.waPhone + '" target="_blank">📲</a>';
               }
@@ -1354,6 +1434,15 @@
               }
               html += '</div></div>';
             });
+
+            // زر إرسال كشف الحاضرين النهائي للسكرتيرة (خصوصاً قبل العيادة بـ 24 ساعة)
+            if (day.secretaryWa && cCount > 0) {
+              const secRosterUrl = buildSecretaryConfirmedRosterWa_(day);
+              const is24h = day.daysFromNow <= 1;
+              html += '<div class="actions-row" style="margin-top:6px;margin-bottom:8px;">';
+              html += '<a class="btn ' + (is24h ? 'btn-wa' : 'btn-outline') + ' btn-sm" href="' + secRosterUrl + '" target="_blank">' + (is24h ? '🔔 إرسال كشف حضور ' + (day.daysFromNow === 0 ? 'اليوم' : 'بكرة') + ' للسكرتيرة (' + cCount + ')' : '📲 إرسال كشف الحاضرين للسكرتيرة (' + cCount + ')') + '</a>';
+              html += '</div>';
+            }
           }
 
           // ثانياً: قائمة اللي لسه ما حجزش
@@ -1390,6 +1479,9 @@
             }
           }
 
+          html += '<div class="actions-row" style="margin-top:10px;border-top:1px dashed var(--border);padding-top:8px;">';
+          html += '<button class="btn btn-outline btn-xs" onclick="openAddWaitlistModal(\'' + escJs(day.clinic) + '\', null)">⏳ إضافة حالة لقائمة انتظار العيادة</button>';
+          html += '</div>';
           html += '</div>'; // end body
         }
         html += '</div>'; // end clinic-card
@@ -1503,6 +1595,68 @@
       html += '<div style="font-size:12px;font-weight:700;">مثبّت: ' + s.retainerCount + ' | منتهي: ' + s.finishedCount + ' | بدون موبايل: ' + s.noPhoneCount + '</div>';
       html += '<button class="btn btn-primary btn-sm" onclick="onSendMorningReport(this)">📧 أرسل التقرير</button>';
       html += '</div>';
+
+      // بطاقة التقرير المسائي التلقائي (ليلة كل عيادة الساعة 9 مساءً)
+      const evActive = Boolean(STATE.data.eveningTriggerActive);
+      html += '<div class="card" style="border-color:var(--primary);background:var(--primary-light);">';
+      html += '<div class="card-head" style="margin-bottom:6px;">';
+      html += '<div><div style="font-weight:800;font-size:13.5px;color:var(--primary);">🌙 التقرير المسائي التلقائي (9 مساءً ليلة كل عيادة)</div>';
+      html += '<div class="card-meta">يرسل إيميل تحضير خفيف فقط لما يكون بكرة عيادة (بالعدد وحالات الـ 30 د وملاحظات كل مريض).</div></div>';
+      html += '<span class="badge ' + (evActive ? 'b-green' : 'b-amber') + '">' + (evActive ? '✅ مفعّل' : 'غير مفعّل') + '</span>';
+      html += '</div>';
+      html += '<div class="actions-row" style="margin-top:6px;">';
+      if (!evActive) {
+        html += '<button class="btn btn-primary btn-sm" onclick="onInstallEveningTrigger(this)">🔔 تفعيل التقرير المسائي تلقائياً</button>';
+      }
+      html += '<button class="btn btn-outline btn-sm" onclick="onSendEveningPrepNow(this)">📧 جرّب إرسال تحضير بكرة الآن</button>';
+      html += '</div></div>';
+
+      // نسبة إشغال كل عيادة (Occupancy %)
+      const occData = STATE.data.occupancy || { upcoming30: [], past30: [] };
+      const occList = STATE.occView === 'past30' ? occData.past30 : occData.upcoming30;
+      html += '<div class="section-title"><span>📈 نسبة إشغال العيادات (Occupancy %)</span></div>';
+      html += '<div class="chips" style="margin-bottom:8px;">';
+      html += '<button class="chip ' + (STATE.occView === 'upcoming30' ? 'active' : '') + '" onclick="STATE.occView=\'upcoming30\';renderStats();">الـ 30 يوم القادمة</button>';
+      html += '<button class="chip ' + (STATE.occView === 'past30' ? 'active' : '') + '" onclick="STATE.occView=\'past30\';renderStats();">آخر 30 يوم</button>';
+      html += '</div>';
+      html += '<div class="card">';
+      if (!occList || !occList.length) {
+        html += '<div style="font-size:12px;color:var(--muted);text-align:center;padding:8px;">لا توجد بيانات إشغال مسجلة لهذه الفترة</div>';
+      } else {
+        occList.forEach(function(o) {
+          const fillCls = o.pct >= 75 ? 'occ-fill-high' : (o.pct >= 40 ? 'occ-fill-mid' : 'occ-fill-low');
+          const bHrs = (o.bookedMin / 60).toFixed(1);
+          const oHrs = (o.openMin / 60).toFixed(1);
+          html += '<div class="bar-row">';
+          html += '<div class="bar-top"><span>' + esc(o.clinic.replace(' Dental Clinic', '')) + ' <span style="font-weight:400;color:var(--muted);">(' + o.patientsCount + ' حالة / ' + o.daysCount + ' يوم)</span></span><span><b>' + o.pct + '%</b> (' + bHrs + '/' + oHrs + ' س)</span></div>';
+          html += '<div class="bar-track"><div class="bar-fill ' + fillCls + '" style="width:' + Math.max(3, o.pct) + '%;"></div></div>';
+          html += '</div>';
+        });
+      }
+      html += '</div>';
+
+      // رادار متابعة ما بعد الفك (المثبّت — 3 شهور / 6 شهور / سنة)
+      const retList = STATE.data.retainerRadar || [];
+      html += '<div class="section-title"><span>😁 رادار متابعة المثبّت (3 / 6 / 12 شهر)</span><span class="badge b-gray">' + retList.length + '</span></div>';
+      if (!retList.length) {
+        html += '<div class="empty-box">لا يوجد مرضى بحالة «مثبّت» حالياً</div>';
+      } else {
+        retList.slice(0, 12).forEach(function(rt) {
+          const badgeCls = rt.isDue ? 'b-red' : (rt.isSoon ? 'b-amber' : 'b-green');
+          const badgeTxt = rt.isDue ? '🔔 مستحق (' + rt.milestoneLabel + ')' : (rt.milestoneLabel + ' — بعد ' + rt.daysUntil + ' ي');
+          html += '<div class="card">';
+          html += '<div class="card-head" style="cursor:pointer;" onclick="openPatientModal(' + rt.row + ')"><div><div class="card-name">' + esc(rt.name) + '</div>';
+          html += '<div class="card-meta">' + esc(rt.clinic) + ' • تاريخ الفك: ' + esc(rt.retainerDate) + ' (مرّ ' + rt.daysSince + ' يوم)</div></div>';
+          html += '<span class="badge ' + badgeCls + '">' + esc(badgeTxt) + '</span></div>';
+          if (rt.isDue || rt.isSoon) {
+            html += '<div class="actions-row">';
+            if (rt.waUrl) html += '<a class="btn btn-wa btn-xs" href="' + rt.waUrl + '" target="_blank">📲 واتساب اطمئنان</a>';
+            html += '<button class="btn btn-green btn-xs" onclick="onMarkRetainerChecked(' + rt.row + ',\'' + escJs(rt.milestoneLabel) + '\', this)">✅ تم الاطمئنان</button>';
+            html += '</div>';
+          }
+          html += '</div>';
+        });
+      }
 
       // رادار العيادات القادمة (14 يوم)
       html += '<div class="section-title"><span>🗓️ جدول عياداتك القادمة (14 يوم)</span><span class="badge b-gray">' + radar.length + ' أيام</span></div>';
@@ -2106,8 +2260,25 @@
       const d = STATE.data;
       const is30 = p.visitType.indexOf('30') !== -1;
 
-      let html = '<div class="modal-head"><div style="font-size:16px;font-weight:800;">👤 ' + esc(p.name) + '</div><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div>';
+      let html = '<div class="modal-head"><div style="font-size:16px;font-weight:800;">👤 ' + esc(p.name) + (p.treatmentMonth ? ' <span class="badge b-green">الشهر ' + p.treatmentMonth + '</span>' : '') + '</div><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div>';
       html += '<div class="card-meta" style="margin-bottom:10px;">🏥 ' + esc(p.clinic) + '<br>الموقف: <b>' + esc(p.followStatus || '—') + '</b> | الالتزام: <b>' + esc(p.delaySummary || '—') + '</b></div>';
+
+      // شريط الخط الزمني للعلاج (الشهر الكام + آخر خطوات إكلينيكية)
+      html += '<div class="timeline-box">';
+      html += '<div class="timeline-head"><span>🦷 الخط الزمني للعلاج</span><span>' + (p.treatmentMonth ? '📆 الشهر ' + p.treatmentMonth + ' (بداية: ' + esc(p.startDate) + ')' : 'لم يُحدد تاريخ البداية بعد') + '</span></div>';
+      if (p.clinicalSteps && p.clinicalSteps.length) {
+        html += '<div class="step-pills" style="margin-bottom:8px;">';
+        p.clinicalSteps.forEach(function(st) {
+          html += '<span class="step-pill">• ' + esc(st) + '</span>';
+        });
+        html += '</div>';
+      } else {
+        html += '<div style="font-size:11px;color:var(--muted);margin-bottom:7px;">لا توجد خطوات علاجية مسجلة بعد — تظهر تلقائياً من الملاحظات ومعالج الكرسي.</div>';
+      }
+      html += '<div style="display:flex;gap:6px;align-items:center;">';
+      html += '<input id="editStartDate" class="input" style="padding:6px 8px;font-size:12px;" type="date" value="' + escAttr(p.startDate || '') + '" />';
+      html += '<button class="btn btn-primary btn-xs" style="white-space:nowrap;" onclick="onSaveTreatmentStartDate(' + p.row + ')">حفظ تاريخ البداية</button>';
+      html += '</div></div>';
 
       if (p.waPhone) {
         const afterMsg = 'أهلاً يا ' + p.name + ' 👋 ألف مبروك تركيب التقويم! دي صفحة تعليمات ما بعد التركيب والأكل والعناية بالتقويم: ' + d.afterBondingUrl;
@@ -2132,6 +2303,9 @@
       html += '<div class="actions-row" style="margin-top:0;">';
       html += '<button class="btn btn-primary btn-sm" onclick="openSmartBookingModal(' + p.row + ', false, \'\')">📅 حجز ذكي بالخانات</button>';
       html += '<button class="btn btn-amber btn-sm" onclick="openChairsideCheckoutModal(' + p.row + ')">🪑 إنهاء جلسة اليوم</button>';
+      html += '</div>';
+      html += '<div class="actions-row">';
+      html += '<button class="btn btn-outline btn-xs" onclick="openAddWaitlistModal(\'' + escJs(p.clinic) + '\', ' + p.row + ')">⏳ إضافة لقائمة الانتظار</button>';
       html += '</div>';
       if (p.bookedDate) {
         html += '<div class="actions-row">';
@@ -2404,6 +2578,243 @@
         })
         .withFailureHandler(handleErr)
         .resolveReviewBooking({ mode: 'ignore', reviewRow: revRow });
+    }
+
+
+    // =====================================================================
+    // V5: رادار التكرار + تنبيهات قائمة الانتظار + كشف السكرتيرة + تبديل المدة
+    // =====================================================================
+    function renderDuplicateAlertBanner_(dups) {
+      if (!dups || !dups.length) return '';
+      let h = '<div class="alert-box alert-red">';
+      h += '<div style="margin-bottom:5px;">🚨 رادار الحجز المكرر: يوجد (' + dups.length + ') مريض حاجز أكتر من ميعاد في نفس اليوم!</div>';
+      dups.forEach(function(d) {
+        h += '<div style="font-size:11.5px;font-weight:700;">• <b>' + esc(d.name) + '</b> (' + esc(d.clinic.replace(' Dental Clinic', '')) + ' — ' + esc(d.dayLabel) + '): ' + esc(d.times) + '</div>';
+      });
+      h += '<div style="font-size:11px;margin-top:4px;opacity:0.9;">افتح العيادة واضغط ✕ جنب الميعاد الزيادة فقط لحذفه بدون التأثير على الميعاد الأصلي.</div>';
+      h += '</div>';
+      return h;
+    }
+
+    function renderWaitlistMatchesBanner_(matches) {
+      if (!matches || !matches.length) return '';
+      let h = '';
+      matches.forEach(function(m) {
+        h += '<div class="alert-box alert-green">';
+        h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">';
+        h += '<span>🎉 فضيت خانة في <b>' + esc(m.clinic.replace(' Dental Clinic', '')) + '</b> يوم <b>' + esc(m.dateStr) + '</b>' + (m.timeStr ? ' (' + esc(m.timeStr) + ')' : '') + '!</span>';
+        h += '<button class="btn btn-outline btn-xs" onclick="onDismissFreedSlot(\'' + escJs(m.id) + '\')">إخفاء</button>';
+        h += '</div>';
+        h += '<div style="font-size:11.5px;margin-bottom:6px;">عندك (' + m.candidates.length + ') في قائمة الانتظار للعيادة دي:</div>';
+        m.candidates.forEach(function(c) {
+          const msg = 'أهلاً يا ' + c.name + ' 👋 فضي ميعاد في عيادة ' + m.clinic + ' يوم ' + m.dateStr + (m.timeStr ? ' الساعة ' + m.timeStr : '') + ' — لو مناسب لحضرتك بلغني نثبتهولك فوراً 🦷';
+          h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--card);padding:6px 8px;border-radius:8px;margin-bottom:5px;">';
+          h += '<span style="font-size:12px;color:var(--text);"><b>' + esc(c.name) + '</b> (' + esc(c.reason || 'انتظار') + ')</span>';
+          h += '<div style="display:flex;gap:4px;">';
+          if (c.waPhone) h += '<a class="btn btn-wa btn-xs" href="https://wa.me/' + c.waPhone + '?text=' + encodeURIComponent(msg) + '" target="_blank">📲 واتساب</a>';
+          if (c.patientRow) h += '<button class="btn btn-primary btn-xs" onclick="openSmartBookingModal(' + c.patientRow + ', false, \'\', \'' + escJs(m.dateStr) + '\')">📅 حجز</button>';
+          h += '</div></div>';
+        });
+        h += '</div>';
+      });
+      return h;
+    }
+
+    function renderWaitlistManager_(wl, matches) {
+      let h = renderWaitlistMatchesBanner_(matches || []);
+      h += '<div class="section-title"><span>⏳ قائمة الانتظار الذكية (Waitlist)</span><button class="btn btn-primary btn-xs" onclick="openAddWaitlistModal(\'\', null)">➕ إضافة حالة</button></div>';
+      if (!wl || !wl.length) {
+        h += '<div class="empty-box">قائمة الانتظار فاضية حالياً — لما مريض مستعجل أو براكت واقعة يحتاج أقرب خانة فاضية ضيفه هنا، والسيستم هينبهك فوراً أول ما حد يلغي ميعاد!</div>';
+        return h;
+      }
+      wl.forEach(function(w) {
+        const is30 = w.visitType.indexOf('30') !== -1;
+        const msg = 'أهلاً يا ' + w.name + ' 👋 بخصوص طلب ميعاد قريب في عيادة ' + w.clinic + ' — متاح ميعاد قريب حالياً، تحب نثبتهولك؟';
+        h += '<div class="card">';
+        h += '<div class="card-head"><div><div class="card-name">' + (is30 ? '🔴 ' : '🟢 ') + esc(w.name) + '</div>';
+        h += '<div class="card-meta">🏥 ' + esc(w.clinic) + ' • 📅 أُضيف: ' + esc(w.addedDate) + (w.phone ? ' • 📱 ' + esc(w.phone) : '') + '</div>';
+        if (w.reason) h += '<div class="card-meta">📝 السبب: <b>' + esc(w.reason) + '</b></div>';
+        h += '</div><span class="badge b-amber">في الانتظار</span></div>';
+        h += '<div class="actions-row">';
+        if (w.waPhone) h += '<a class="btn btn-wa btn-xs" href="https://wa.me/' + w.waPhone + '?text=' + encodeURIComponent(msg) + '" target="_blank">📲 واتساب</a>';
+        if (w.patientRow) h += '<button class="btn btn-primary btn-xs" onclick="openSmartBookingModal(' + w.patientRow + ', false, \'\')">📅 حجز الآن</button>';
+        h += '<button class="btn btn-green btn-xs" onclick="onUpdateWaitlist(\'' + escJs(w.id) + '\', \'تم الحجز\')">✅ تم الحجز</button>';
+        h += '<button class="btn btn-outline btn-xs" onclick="onUpdateWaitlist(\'' + escJs(w.id) + '\', \'ملغي\')">حذف</button>';
+        h += '</div></div>';
+      });
+      return h;
+    }
+
+    function openAddWaitlistModal(defaultClinic, patientRow) {
+      const p = patientRow ? STATE.data.patients.find(function(x) { return x.row === patientRow; }) : null;
+      const clinicVal = p ? p.clinic : (defaultClinic || (STATE.data.clinics[0] ? STATE.data.clinics[0].name : ''));
+      const opts = STATE.data.clinics.map(function(c) {
+        return '<option value="' + escAttr(c.name) + '" ' + (c.name === clinicVal ? 'selected' : '') + '>' + esc(c.name) + '</option>';
+      }).join('');
+
+      let html = '<div class="modal-head"><div style="font-size:15.5px;font-weight:800;">⏳ إضافة لقائمة الانتظار (Waitlist)</div><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div>';
+      html += '<div class="field"><label>اسم المريض *</label><input id="wlName" class="input" value="' + escAttr(p ? p.name : '') + '" placeholder="الاسم بالكامل" /></div>';
+      html += '<div class="field"><label>رقم الموبايل</label><input id="wlPhone" class="input" inputmode="tel" value="' + escAttr(p ? p.phone : '') + '" placeholder="01xxxxxxxxx" /></div>';
+      html += '<div class="field"><label>العيادة *</label><select id="wlClinic">' + opts + '</select></div>';
+      html += '<div class="field"><label>المدة المطلوبة</label><select id="wlType"><option value="🟢 متابعة (15 د)" ' + (!p || p.visitType.indexOf('30') === -1 ? 'selected' : '') + '>🟢 متابعة / طوارئ (15 د)</option><option value="🔴 نص ساعة (30 د)" ' + (p && p.visitType.indexOf('30') !== -1 ? 'selected' : '') + '>🔴 تركيب / فك (30 د)</option></select></div>';
+      html += '<div class="field"><label>السبب / الأولوية</label><input id="wlReason" class="input" placeholder="مثال: براكت واقعة / مسافر / مستعجل" /></div>';
+      html += '<button class="btn btn-primary btn-full" onclick="submitWaitlist(' + (p ? p.row : 0) + ', this)">⏳ حفظ في قائمة الانتظار</button>';
+      openModal(html);
+    }
+
+    function submitWaitlist(patientRow, btn) {
+      const payload = {
+        name: document.getElementById('wlName').value.trim(),
+        phone: document.getElementById('wlPhone').value.trim(),
+        clinic: document.getElementById('wlClinic').value,
+        visitType: document.getElementById('wlType').value,
+        reason: document.getElementById('wlReason').value.trim(),
+        patientRow: patientRow || 0
+      };
+      if (!payload.name) { showToast('⚠️ اكتب اسم المريض'); return; }
+      if (btn) btn.disabled = true;
+      showToast('⏳ جاري الإضافة لقائمة الانتظار...');
+      google.script.run
+        .withSuccessHandler(function() {
+          closeModal();
+          showToast('✅ تمت الإضافة لقائمة الانتظار');
+          loadData(false);
+        })
+        .withFailureHandler(function(err) {
+          if (btn) btn.disabled = false;
+          handleErr(err);
+        })
+        .addToWaitlist(payload);
+    }
+
+    function onUpdateWaitlist(id, newStatus) {
+      showToast('⏳ جاري التحديث...');
+      google.script.run
+        .withSuccessHandler(function() {
+          showToast('✅ تم تحديث قائمة الانتظار');
+          loadData(false);
+        })
+        .withFailureHandler(handleErr)
+        .updateWaitlistStatus(id, newStatus);
+    }
+
+    function onDismissFreedSlot(slotId) {
+      google.script.run
+        .withSuccessHandler(function() { loadData(false); })
+        .withFailureHandler(handleErr)
+        .dismissFreedSlot(slotId);
+    }
+
+    function buildSecretaryConfirmedRosterWa_(day) {
+      const c30 = day.confirmed.filter(function(x) { return x.is30; }).length;
+      const c15 = day.confirmed.length - c30;
+      let msg = 'مساء الخير 👋 ده الكشف النهائي لحالات تقويم د. محمود عزمي في عيادة ' + day.clinic + ' يوم ' + day.dayLabel + ' (الإجمالي: ' + day.confirmed.length + ' حالة — 🟢 ' + c15 + ' متابعة | 🔴 ' + c30 + ' نص ساعة):\n\n';
+      day.confirmed.forEach(function(item, i) {
+        msg += (i + 1) + '- ' + (item.is30 ? '🔴' : '🟢') + ' ' + item.time + ' — ' + item.name + ' (' + item.duration + ' د)' + (item.clinicalStep ? ' [' + item.clinicalStep + ']' : '') + '\n';
+      });
+      msg += '\nبرجاء تجهيز الملفات والكرسي — شكراً جزيلاً 🦷';
+      return 'https://wa.me/' + day.secretaryWa + '?text=' + encodeURIComponent(msg);
+    }
+
+    function onToggleEventDuration(eventId, startMs, dateStr, newDur, patientRow, forceOverride) {
+      if (!forceOverride && !confirm('تغيير مدة الميعاد على الكالندر إلى ' + newDur + ' دقيقة ' + (newDur === 15 ? '(وفتح الربع ساعة التانية على Cal.com)' : '(وحجز ربع ساعة إضافية على Cal.com)') + '؟')) return;
+      showToast('⏳ جاري تعديل مدة الميعاد...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          if (res && res.conflict) {
+            const listTxt = (res.conflictTitles || []).join(' ، ');
+            if (confirm('🚨 يوجد تداخل في الربع ساعة الإضافية مع:\n' + listTxt + '\n\nتأكيد التطويل لـ 30 دقيقة رغم التداخل؟')) {
+              onToggleEventDuration(eventId, startMs, dateStr, newDur, patientRow, true);
+            }
+            return;
+          }
+          showToast('✅ تم تعديل المدة إلى ' + newDur + ' دقيقة على الكالندر و Cal.com');
+          loadData(false);
+        })
+        .withFailureHandler(handleErr)
+        .toggleEventDuration({
+          eventId: eventId,
+          startMs: startMs,
+          dateStr: dateStr,
+          newDurationMin: newDur,
+          patientRow: patientRow || 0,
+          forceOverride: Boolean(forceOverride)
+        });
+    }
+
+    function onCancelSpecificEvent(eventId, startMs, dateStr, patientRow, name, timeStr) {
+      if (!confirm('إلغاء هذا الميعاد المحدد فقط:\n' + name + ' — ' + dateStr + ' (' + timeStr + ')؟\n(لو عنده ميعاد تاني مكرر هيفضل موجود مش هيتمسح)')) return;
+      showToast('⏳ جاري إلغاء الميعاد وفتح الوقت على Cal.com...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          showToast(res && res.clearedSheet ? '✅ تم إلغاء الميعاد من الكالندر والشيت' : '✅ تم حذف الميعاد الزيادة فقط من الكالندر');
+          loadData(false);
+        })
+        .withFailureHandler(handleErr)
+        .cancelSpecificEvent({
+          eventId: eventId,
+          startMs: startMs,
+          dateStr: dateStr,
+          patientRow: patientRow || 0
+        });
+    }
+
+    function onSaveTreatmentStartDate(row) {
+      const val = document.getElementById('editStartDate').value;
+      showToast('⏳ جاري حفظ تاريخ بداية التقويم...');
+      google.script.run
+        .withSuccessHandler(function() {
+          closeModal();
+          showToast('✅ تم حفظ تاريخ بداية التقويم وحساب الشهر');
+          loadData(false);
+        })
+        .withFailureHandler(handleErr)
+        .saveTreatmentStartDate({ row: row, startDate: val });
+    }
+
+    function onMarkRetainerChecked(row, label, btn) {
+      if (btn) btn.disabled = true;
+      showToast('⏳ جاري تسجيل الاطمئنان...');
+      google.script.run
+        .withSuccessHandler(function() {
+          showToast('✅ تم تسجيل متابعة المثبّت (' + label + ')');
+          loadData(false);
+        })
+        .withFailureHandler(function(err) {
+          if (btn) btn.disabled = false;
+          handleErr(err);
+        })
+        .markRetainerChecked({ row: row, milestoneLabel: label });
+    }
+
+    function onSendEveningPrepNow(btn) {
+      if (btn) btn.disabled = true;
+      showToast('⏳ جاري فحص عيادة بكرة وإرسال التقرير...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          if (btn) btn.disabled = false;
+          showToast((res && res.message) ? res.message : '🌙 تم التنفيذ');
+        })
+        .withFailureHandler(function(err) {
+          if (btn) btn.disabled = false;
+          handleErr(err);
+        })
+        .sendEveningPrepNow();
+    }
+
+    function onInstallEveningTrigger(btn) {
+      if (btn) btn.disabled = true;
+      showToast('⏳ جاري تفعيل التقرير المسائي التلقائي (9 م)...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          showToast((res && res.message) ? res.message : '✅ تم التفعيل بنجاح');
+          loadData(false);
+        })
+        .withFailureHandler(function(err) {
+          if (btn) btn.disabled = false;
+          handleErr(err);
+        })
+        .installEveningPrepTrigger();
     }
 
     function confirmAction(msg, fn) { if (confirm(msg)) fn(); }
