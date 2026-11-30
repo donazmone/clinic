@@ -801,6 +801,54 @@
       margin-bottom: 12px;
       box-shadow: 0 6px 18px rgba(0,106,97,0.22);
     }
+
+    /* V6.2 Styles: Cal.com Hours Harmony Planner */
+    .harmony-hero {
+      background: linear-gradient(135deg, #0d1f2d, #004d46 65%, #006a61);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 14px 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(0,77,70,0.22);
+    }
+    .harmony-box {
+      background: var(--card);
+      border: 1px solid var(--primary);
+      border-radius: 12px;
+      padding: 10px 11px;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+    .harmony-window-pill {
+      background: var(--primary-light);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 7px;
+    }
+    .harmony-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 8px 0;
+    }
+    .harmony-stat {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 4px;
+      text-align: center;
+    }
+    .harmony-stat-v { font-size: 13px; font-weight: 900; color: var(--text); }
+    .harmony-stat-l { font-size: 10px; color: var(--muted); font-weight: 700; margin-top: 2px; }
   </style>
 </head>
 <body>
@@ -971,6 +1019,9 @@
       schedFilter: 'all',
       occView: 'upcoming30',
       statsView: 'overview',
+      plannerFilter: 'all',
+      harmonyRatio: 85,
+      customStartTimes: {},
       openSchedKeys: null,
       voiceParsed: null,
       clinicalMapDraft: null,
@@ -987,6 +1038,10 @@
       if (localStorage.getItem('ortho_app_theme') === 'dark') {
         document.body.classList.add('dark');
         document.getElementById('themeBtn').textContent = '☀️';
+      }
+      const savedRatio = Number(localStorage.getItem('ortho_harmony_ratio'));
+      if (!isNaN(savedRatio) && savedRatio >= 50 && savedRatio <= 95) {
+        STATE.harmonyRatio = Math.round(savedRatio);
       }
       const urlParams = new URLSearchParams(window.location.search);
       const portalToken = urlParams.get('p');
@@ -1058,6 +1113,10 @@
       google.script.run
         .withSuccessHandler(function(res) {
           STATE.data = res;
+          if (res && res.harmonyRatio >= 50 && res.harmonyRatio <= 95 && !localStorage.getItem('ortho_harmony_ratio_dirty')) {
+            STATE.harmonyRatio = Math.round(Number(res.harmonyRatio));
+            localStorage.setItem('ortho_harmony_ratio', String(STATE.harmonyRatio));
+          }
           document.getElementById('loadingBox').classList.add('hidden');
           document.getElementById('hdrDate').textContent = '📅 ' + res.todayDisplay;
           renderAll();
@@ -1136,6 +1195,7 @@
       html += '<div style="display:flex;flex-direction:column;gap:9px;">';
       html += '<button class="btn btn-purple btn-full" onclick="closeModal();openVoiceAssistantModal()">🎙️ المساعد الصوتي الذكي (Voice-to-Action)</button>';
       if (STATE.role === 'doctor') {
+        html += '<button class="btn btn-primary btn-full" onclick="closeModal();switchTab(\'stats\');STATE.statsView=\'planner\';renderStats();">⏱️ مخطط ساعات Cal.com (قاعدة الهارموني)</button>';
         html += '<button class="btn btn-green btn-full" onclick="closeModal();switchTab(\'stats\');STATE.statsView=\'finance\';renderStats();">💰 الحسابات وتقفيل العيادة اليوم</button>';
       }
       html += '<button class="btn btn-primary btn-full" onclick="closeModal();openAddPatientModal()">➕ إضافة مريض جديد</button>';
@@ -1585,8 +1645,12 @@
         } else {
           html += '<span class="badge b-gray">لا يوجد مستحقين</span>';
         }
+        const hInfo = calcDayHarmony_(day);
+        if (hInfo.workMin > 0) {
+          html += '<span class="badge ' + hInfo.badgeClass + '">⏱️ ' + esc(hInfo.shortPill) + '</span>';
+        }
         if (totalExpected > 0) {
-          html += '<span style="font-size:11px;color:var(--muted);font-weight:700;margin-right:auto;">اكتمال الحجز: ' + pct + '%</span>';
+          html += '<span style="font-size:11px;color:var(--muted);font-weight:700;margin-right:auto;">اكتمال: ' + pct + '%</span>';
         }
         html += '</div>';
 
@@ -1597,6 +1661,7 @@
 
         if (isOpen) {
           html += '<div class="clinic-card-body">';
+          html += renderInlineDayHarmonyBox_(day, key);
 
           // أولاً: قائمة اللي جاي أكيد (حاجز)
           html += '<div class="roster-group-title" style="color:var(--green-txt);">';
@@ -1784,9 +1849,16 @@
       const radar = STATE.data.upcomingClinicsRadar || [];
 
       let html = '<div class="chips" style="margin-bottom:10px;">';
-      html += '<button class="chip ' + (STATE.statsView !== 'finance' ? 'active' : '') + '" onclick="STATE.statsView=\'overview\';renderStats();">📊 الأداء والإشغال والرادار</button>';
-      html += '<button class="chip ' + (STATE.statsView === 'finance' ? 'active' : '') + '" onclick="STATE.statsView=\'finance\';renderStats();">💰 الحسابات والنِسَب وتقفيل اليوم</button>';
+      html += '<button class="chip ' + (STATE.statsView === 'overview' ? 'active' : '') + '" onclick="STATE.statsView=\'overview\';renderStats();">📊 الأداء والإشغال</button>';
+      html += '<button class="chip ' + (STATE.statsView === 'planner' ? 'active' : '') + '" onclick="STATE.statsView=\'planner\';renderStats();">⏱️ مخطط ساعات Cal.com</button>';
+      html += '<button class="chip ' + (STATE.statsView === 'finance' ? 'active' : '') + '" onclick="STATE.statsView=\'finance\';renderStats();">💰 الحسابات والنِسَب</button>';
       html += '</div>';
+
+      if (STATE.statsView === 'planner') {
+        html += renderHoursPlanner_();
+        document.getElementById('tabStats').innerHTML = html;
+        return;
+      }
 
       if (STATE.statsView === 'finance') {
         html += renderFinanceDashboard_(STATE.data.finance);
@@ -3926,6 +3998,364 @@
           handleErr(err);
         })
         .saveFinanceSettings({ clinicShares: shares });
+    }
+
+
+    // =====================================================================
+    // V6.2: مخطط ساعات Cal.com التلقائي (قاعدة هارموني مرنة 50%–95%)
+    // =====================================================================
+    function getHarmonyRatio_() {
+      const r = Math.round(Number(STATE.harmonyRatio) || 85);
+      return Math.max(50, Math.min(95, r));
+    }
+
+    function fmtDurationAr_(mins) {
+      const m = Math.max(0, Math.round(Number(mins) || 0));
+      const h = Math.floor(m / 60);
+      const rem = m % 60;
+      if (h === 0) return rem + ' د';
+      if (rem === 0) return h + ' س';
+      return h + ' س ' + rem + ' د';
+    }
+
+    function minToTimeInput_(mins) {
+      const m = ((Math.round(Number(mins) || 0) % 1440) + 1440) % 1440;
+      const hh = ('0' + Math.floor(m / 60)).slice(-2);
+      const mm = ('0' + (m % 60)).slice(-2);
+      return hh + ':' + mm;
+    }
+
+    function timeInputToMin_(val, fallbackMin) {
+      const parts = String(val || '').split(':');
+      if (parts.length !== 2) return fallbackMin;
+      const h = Number(parts[0]);
+      const m = Number(parts[1]);
+      if (isNaN(h) || isNaN(m)) return fallbackMin;
+      return h * 60 + m;
+    }
+
+    function formatMinAr_(mins) {
+      const norm = ((Math.round(Number(mins) || 0) % 1440) + 1440) % 1440;
+      const h24 = Math.floor(norm / 60);
+      const mm = ('0' + (norm % 60)).slice(-2);
+      const period = h24 >= 12 ? 'م' : 'ص';
+      let h12 = h24 % 12;
+      if (h12 === 0) h12 = 12;
+      return ('0' + h12).slice(-2) + ':' + mm + ' ' + period;
+    }
+
+    function calcHarmonyTarget_(workMin, ratioPct) {
+      const w = Math.max(0, Math.round(Number(workMin) || 0));
+      const r = Math.max(50, Math.min(95, Math.round(Number(ratioPct) || 85)));
+      if (w <= 0) {
+        return { ratio: r, bufferPct: 100 - r, workMin: 0, totalMin: 0, bufferMin: 0 };
+      }
+      const rawTotal = w / (r / 100);
+      const totalMin = Math.ceil(rawTotal / 15) * 15;
+      const bufferMin = Math.max(0, totalMin - w);
+      return { ratio: r, bufferPct: 100 - r, workMin: w, totalMin: totalMin, bufferMin: bufferMin };
+    }
+
+    function calcDayHarmony_(day) {
+      const ratio = getHarmonyRatio_();
+      const wConf = (day.workMinConfirmed !== undefined)
+        ? Number(day.workMinConfirmed)
+        : (day.confirmed || []).reduce(function(acc, x) { return acc + (Number(x.duration) || (x.is30 ? 30 : 15)); }, 0);
+      const wPend = (day.workMinPending !== undefined)
+        ? Number(day.workMinPending)
+        : (day.pending || []).reduce(function(acc, x) { return acc + (x.is30 ? 30 : 15); }, 0);
+      const workMin = wConf + wPend;
+      const openMin = Number(day.openMin) || Number(day.rawOpenMin) || 180;
+      const startMin = Number(day.startMin) || (15 * 60);
+      const calc = calcHarmonyTarget_(workMin, ratio);
+      const diff = calc.totalMin - openMin; // موجب = عجز (محتاج تزوّد)، سالب = فائض (تقدر توفّر)
+
+      let statusType = 'ok';
+      let statusLabel = '✅ الساعات مظبوطة';
+      let badgeClass = 'b-green';
+      let shortPill = 'مطلوب ' + fmtDurationAr_(calc.totalMin) + ' ✅';
+
+      if (workMin === 0) {
+        statusType = 'empty';
+        statusLabel = 'لا توجد حالات مترحّلة بعد';
+        badgeClass = 'b-gray';
+        shortPill = 'لم يترحّل بعد';
+      } else if (diff >= 15) {
+        statusType = 'short';
+        statusLabel = '⬆️ زوّد ' + fmtDurationAr_(diff) + ' في Cal.com';
+        badgeClass = 'b-red';
+        shortPill = 'زوّد +' + fmtDurationAr_(diff);
+      } else if (diff <= -30) {
+        statusType = 'surplus';
+        statusLabel = '⬇️ تقدر توفّر ' + fmtDurationAr_(-diff);
+        badgeClass = 'b-amber';
+        shortPill = 'مطلوب ' + fmtDurationAr_(calc.totalMin) + ' (وفّر ' + fmtDurationAr_(-diff) + ')';
+      }
+
+      return {
+        ratio: calc.ratio,
+        bufferPct: calc.bufferPct,
+        workMin: workMin,
+        wConf: wConf,
+        wPend: wPend,
+        bufferMin: calc.bufferMin,
+        totalMin: calc.totalMin,
+        openMin: openMin,
+        startMin: startMin,
+        diff: diff,
+        statusType: statusType,
+        statusLabel: statusLabel,
+        badgeClass: badgeClass,
+        shortPill: shortPill
+      };
+    }
+
+    function previewHarmonyRatio_(val) {
+      const r = Math.max(50, Math.min(95, Math.round(Number(val) || 85)));
+      const b = 100 - r;
+      const badge = document.getElementById('harmonyLiveBadge');
+      if (badge) badge.textContent = r + '% شغل / ' + b + '% أمان';
+      const num = document.getElementById('harmonyNum');
+      if (num) num.value = r;
+      const fl = document.getElementById('harmonyFormulaLbl');
+      if (fl) fl.textContent = 'المعادلة: الشغل الفعلي ÷ ' + (r / 100).toFixed(2) + ' (مقرّب لأقرب ربع ساعة)';
+    }
+
+    function setHarmonyRatioLive_(val, saveToServer) {
+      const r = Math.max(50, Math.min(95, Math.round(Number(val) || 85)));
+      STATE.harmonyRatio = r;
+      localStorage.setItem('ortho_harmony_ratio', String(r));
+      localStorage.setItem('ortho_harmony_ratio_dirty', '1');
+      if (STATE.tab === 'stats' && STATE.statsView === 'planner') renderStats();
+      else if (STATE.tab === 'calendar') renderCalendar();
+      if (saveToServer && STATE.role === 'doctor') {
+        saveHarmonyRatioToSheet_(r);
+      }
+    }
+
+    function saveHarmonyRatioToSheet_(ratioVal, btn) {
+      const r = Math.max(50, Math.min(95, Math.round(Number(ratioVal || STATE.harmonyRatio) || 85)));
+      if (btn) btn.disabled = true;
+      showToast('⏳ جاري حفظ قاعدة الهارموني (' + r + '/' + (100 - r) + ')...');
+      google.script.run
+        .withSuccessHandler(function() {
+          localStorage.removeItem('ortho_harmony_ratio_dirty');
+          if (STATE.data) STATE.data.harmonyRatio = r;
+          if (btn) btn.disabled = false;
+          showToast('✅ تم حفظ القاعدة (' + r + '% شغل / ' + (100 - r) + '% أمان) كافتراضي');
+        })
+        .withFailureHandler(function(err) {
+          if (btn) btn.disabled = false;
+          handleErr(err);
+        })
+        .saveHarmonyRatio(r);
+    }
+
+    function onChangePlannedStart_(key, timeVal) {
+      STATE.customStartTimes[key] = timeVal;
+      if (STATE.tab === 'stats' && STATE.statsView === 'planner') renderStats();
+      else if (STATE.tab === 'calendar') renderCalendar();
+    }
+
+    function copyCalWindowPlan_(clinic, dayLabel, startStr, endStr, totalMin, casesCount, ratio) {
+      const txt = '⏱️ خطة Cal.com — ' + clinic + ' (' + dayLabel + ')\n' +
+        '• عدد الحالات المتوقعة: ' + casesCount + '\n' +
+        '• قاعدة الهارموني: ' + ratio + '% شغل / ' + (100 - ratio) + '% أمان\n' +
+        '• افتح في Cal.com: من ' + startStr + ' إلى ' + endStr + ' (إجمالي ' + fmtDurationAr_(totalMin) + ')';
+      copyText(txt);
+    }
+
+    function renderInlineDayHarmonyBox_(day, key) {
+      const hInfo = calcDayHarmony_(day);
+      const cAvg = (STATE.data.clinicCyclePlanner || []).find(function(x) { return x.clinic === day.clinic; });
+      const effectiveWork = hInfo.workMin > 0 ? hInfo.workMin : (cAvg ? cAvg.avgWorkMinPerDay : 0);
+      const effectiveCalc = calcHarmonyTarget_(effectiveWork, hInfo.ratio);
+      const chosenStartStr = STATE.customStartTimes[key] || minToTimeInput_(hInfo.startMin);
+      const chosenStartMin = timeInputToMin_(chosenStartStr, hInfo.startMin);
+      const recEndMin = chosenStartMin + effectiveCalc.totalMin;
+      const startAr = formatMinAr_(chosenStartMin);
+      const endAr = formatMinAr_(recEndMin);
+      const casesCount = (day.confirmed ? day.confirmed.length : 0) + (day.pending ? day.pending.length : 0);
+
+      let h = '<div class="harmony-box">';
+      h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">';
+      h += '<span style="font-size:12px;font-weight:800;color:var(--primary);">⏱️ مخطط ساعات Cal.com (' + hInfo.ratio + '/' + hInfo.bufferPct + ')</span>';
+      h += '<span class="badge ' + hInfo.badgeClass + '">' + esc(hInfo.statusLabel) + '</span>';
+      h += '</div>';
+
+      if (hInfo.workMin > 0) {
+        h += '<div class="harmony-stats-grid">';
+        h += '<div class="harmony-stat"><div class="harmony-stat-v">' + fmtDurationAr_(hInfo.workMin) + '</div><div class="harmony-stat-l">شغل فعلي (' + casesCount + ' حالة)</div></div>';
+        h += '<div class="harmony-stat"><div class="harmony-stat-v">+' + fmtDurationAr_(hInfo.bufferMin) + '</div><div class="harmony-stat-l">أمان (' + hInfo.bufferPct + '%)</div></div>';
+        h += '<div class="harmony-stat"><div class="harmony-stat-v" style="color:var(--primary);">' + fmtDurationAr_(hInfo.totalMin) + '</div><div class="harmony-stat-l">المطلوب (حالياً ' + fmtDurationAr_(hInfo.openMin) + ')</div></div>';
+        h += '</div>';
+      } else {
+        h += '<div style="font-size:11.5px;color:var(--muted);margin:6px 0;">لم يترحّل مرضى لليوم ده بعد — التقدير المبدئي بناءً على متوسط العيادة (' + fmtDurationAr_(effectiveWork) + ' شغل ← ' + fmtDurationAr_(effectiveCalc.totalMin) + ').</div>';
+      }
+
+      if (effectiveCalc.totalMin > 0) {
+        h += '<div style="display:flex;align-items:center;gap:6px;margin-top:6px;">';
+        h += '<span style="font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;">ابدأ الساعة:</span>';
+        h += '<input type="time" class="input" style="padding:5px 7px;font-size:12px;max-width:120px;" value="' + escAttr(chosenStartStr) + '" onchange="onChangePlannedStart_(\'' + escJs(key) + '\', this.value)" />';
+        h += '<button class="btn btn-outline btn-xs" style="margin-right:auto;" onclick="copyCalWindowPlan_(\'' + escJs(day.clinic) + '\',\'' + escJs(day.dayLabel) + '\',\'' + escJs(startAr) + '\',\'' + escJs(endAr) + '\',' + effectiveCalc.totalMin + ',' + casesCount + ',' + hInfo.ratio + ')">📋 نسخ</button>';
+        h += '</div>';
+        h += '<div class="harmony-window-pill">';
+        h += '<span>🎯 افتح في Cal.com: <b>' + esc(startAr) + ' ← ' + esc(endAr) + '</b></span>';
+        h += '<span>(' + fmtDurationAr_(effectiveCalc.totalMin) + ')</span>';
+        h += '</div>';
+      }
+      h += '</div>';
+      return h;
+    }
+
+    function renderHoursPlanner_() {
+      const ratio = getHarmonyRatio_();
+      const bufPct = 100 - ratio;
+      const sched = STATE.data.upcomingSchedule || [];
+      const cycleAvg = STATE.data.clinicCyclePlanner || [];
+
+      let h = '<div class="harmony-hero">';
+      h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">';
+      h += '<div><div style="font-size:15px;font-weight:900;">⏱️ مخطط ساعات Cal.com (الهارموني)</div>';
+      h += '<div style="font-size:11.5px;opacity:0.9;">حدد نسبة الشغل للأمان براحتك — وكل أيام عياداتك القادمة تتحدّث أوتوماتيك!</div></div>';
+      h += '<span id="harmonyLiveBadge" class="badge" style="background:rgba(255,255,255,0.2);color:#fff;font-size:13px;">' + ratio + '% شغل / ' + bufPct + '% أمان</span>';
+      h += '</div>';
+
+      // أزرار النسب الجاهزة
+      h += '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">';
+      [
+        { r: 90, lbl: '90/10 مضغوط' },
+        { r: 85, lbl: '85/15 مثالي ⭐' },
+        { r: 80, lbl: '80/20 مريح' },
+        { r: 75, lbl: '75/25 واسع' }
+      ].forEach(function(pr) {
+        const isAct = ratio === pr.r;
+        h += '<button class="btn btn-xs" style="flex:1;min-width:72px;' + (isAct ? 'background:#fff;color:#004d46;' : 'background:rgba(255,255,255,0.16);color:#fff;') + '" onclick="setHarmonyRatioLive_(' + pr.r + ', false)">' + pr.lbl + '</button>';
+      });
+      h += '</div>';
+
+      // سلايدر + رقم حر لتغيير النسبة لأي رقم من 50% إلى 95%
+      h += '<div style="display:flex;align-items:center;gap:8px;background:rgba(0,0,0,0.22);padding:8px 10px;border-radius:11px;">';
+      h += '<span style="font-size:11px;font-weight:800;white-space:nowrap;">نسبة الشغل:</span>';
+      h += '<input id="harmonyRange" type="range" min="50" max="95" step="1" value="' + ratio + '" style="flex:1;accent-color:#86efac;" oninput="previewHarmonyRatio_(this.value)" onchange="setHarmonyRatioLive_(this.value, false)" />';
+      h += '<input id="harmonyNum" type="number" min="50" max="95" value="' + ratio + '" style="width:58px;padding:4px 6px;border-radius:8px;border:none;text-align:center;font-weight:900;font-size:13px;" onchange="setHarmonyRatioLive_(this.value, false)" />';
+      h += '<span style="font-size:12px;font-weight:900;">%</span>';
+      h += '</div>';
+
+      h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;flex-wrap:wrap;">';
+      h += '<span id="harmonyFormulaLbl" style="font-size:11px;opacity:0.9;">المعادلة: الشغل الفعلي ÷ ' + (ratio / 100).toFixed(2) + ' (مقرّب لأقرب ربع ساعة)</span>';
+      h += '<button class="btn btn-xs" style="background:#86efac;color:#052e16;" onclick="saveHarmonyRatioToSheet_(' + ratio + ', this)">💾 حفظ كافتراضي</button>';
+      h += '</div></div>';
+
+      // القسم الأول: أيام العيادات القادمة حسب المترحّل الفعلي لكل يوم
+      const pf = STATE.plannerFilter || 'all';
+      const needsEditCount = sched.filter(function(d) {
+        const hi = calcDayHarmony_(d);
+        return hi.statusType === 'short' || hi.statusType === 'surplus';
+      }).length;
+
+      h += '<div class="section-title"><span>🗓️ ساعات كل يوم عيادة قادم (حسب الحالات المترحّلة فعلياً)</span><span class="badge b-gray">' + sched.length + '</span></div>';
+      h += '<div class="chips" style="margin-bottom:8px;">';
+      h += '<button class="chip ' + (pf === 'all' ? 'active' : '') + '" onclick="STATE.plannerFilter=\'all\';renderStats();">الكل (' + sched.length + ')</button>';
+      h += '<button class="chip ' + (pf === 'adjust' ? 'active' : (needsEditCount ? 'warn' : '')) + '" onclick="STATE.plannerFilter=\'adjust\';renderStats();">⚠️ يحتاج تعديل ساعات (' + needsEditCount + ')</button>';
+      cycleAvg.forEach(function(ca) {
+        const shortC = ca.clinic.replace(' Dental Clinic', '').replace('سرور لطب الأسنان • ', 'سرور ');
+        h += '<button class="chip ' + (pf === ca.clinic ? 'active' : '') + '" onclick="STATE.plannerFilter=\'' + escJs(ca.clinic) + '\';renderStats();">' + esc(shortC) + '</button>';
+      });
+      h += '</div>';
+
+      const filteredDays = sched.filter(function(d) {
+        if (pf === 'adjust') {
+          const hi = calcDayHarmony_(d);
+          return hi.statusType === 'short' || hi.statusType === 'surplus';
+        }
+        if (pf !== 'all') return d.clinic === pf;
+        return true;
+      });
+
+      if (!filteredDays.length) {
+        h += '<div class="empty-box">✅ كل الأيام ضمن النطاق المثالي لهذه القاعدة!</div>';
+      } else {
+        filteredDays.forEach(function(day) {
+          const key = day.dateStr + '|' + day.clinic;
+          const hInfo = calcDayHarmony_(day);
+          const cCount = (day.confirmed || []).length;
+          const pCount = (day.pending || []).length;
+          const totCases = cCount + pCount;
+          const totGreen = (day.confirmedGreenCount || 0) + (day.pendingGreenCount || 0);
+          const totRed = (day.confirmedRedCount || 0) + (day.pendingRedCount || 0);
+          const cAvg = cycleAvg.find(function(x) { return x.clinic === day.clinic; });
+          const effectiveWork = hInfo.workMin > 0 ? hInfo.workMin : (cAvg ? cAvg.avgWorkMinPerDay : 0);
+          const effectiveCalc = calcHarmonyTarget_(effectiveWork, ratio);
+          const chosenStartStr = STATE.customStartTimes[key] || minToTimeInput_(hInfo.startMin);
+          const chosenStartMin = timeInputToMin_(chosenStartStr, hInfo.startMin);
+          const recEndMin = chosenStartMin + effectiveCalc.totalMin;
+          const startAr = formatMinAr_(chosenStartMin);
+          const endAr = formatMinAr_(recEndMin);
+
+          h += '<div class="card">';
+          h += '<div class="card-head">';
+          h += '<div><div class="card-name">🏥 ' + esc(day.clinic.replace(' Dental Clinic', '')) + ' — ' + esc(day.shortLabel) + '</div>';
+          h += '<div class="card-meta">📅 ' + esc(day.dayLabel) + ' (' + formatDaysFromNow_(day.daysFromNow) + ') • المفتوح حالياً: <b>' + fmtDurationAr_(hInfo.openMin) + '</b></div>';
+          if (totCases > 0) {
+            h += '<div class="card-meta">👥 ' + totCases + ' حالة (✅ ' + cCount + ' محجوز | ⏳ ' + pCount + ' مترحّل) • 🟢 ' + totGreen + ' | 🔴 ' + totRed + '</div>';
+          }
+          h += '</div>';
+          h += '<span class="badge ' + hInfo.badgeClass + '">' + esc(hInfo.statusLabel) + '</span>';
+          h += '</div>';
+
+          if (hInfo.workMin > 0) {
+            h += '<div class="harmony-stats-grid">';
+            h += '<div class="harmony-stat"><div class="harmony-stat-v">' + fmtDurationAr_(hInfo.workMin) + '</div><div class="harmony-stat-l">شغل فعلي</div></div>';
+            h += '<div class="harmony-stat"><div class="harmony-stat-v">+' + fmtDurationAr_(hInfo.bufferMin) + '</div><div class="harmony-stat-l">أمان (' + bufPct + '%)</div></div>';
+            h += '<div class="harmony-stat"><div class="harmony-stat-v" style="color:var(--primary);">' + fmtDurationAr_(hInfo.totalMin) + '</div><div class="harmony-stat-l">توتال Cal.com</div></div>';
+            h += '</div>';
+          } else {
+            h += '<div style="font-size:11.5px;color:var(--muted);margin-bottom:6px;">لم يترحّل مرضى لليوم ده بعد — التقدير المبدئي حسب متوسط العيادة: <b>' + fmtDurationAr_(effectiveCalc.totalMin) + '</b>.</div>';
+          }
+
+          if (effectiveCalc.totalMin > 0) {
+            h += '<div style="display:flex;align-items:center;gap:6px;margin-top:6px;">';
+            h += '<span style="font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap;">اختار بداية على مزاجك:</span>';
+            h += '<input type="time" class="input" style="padding:5px 7px;font-size:12px;max-width:125px;" value="' + escAttr(chosenStartStr) + '" onchange="onChangePlannedStart_(\'' + escJs(key) + '\', this.value)" />';
+            h += '<button class="btn btn-outline btn-xs" style="margin-right:auto;" onclick="copyCalWindowPlan_(\'' + escJs(day.clinic) + '\',\'' + escJs(day.dayLabel) + '\',\'' + escJs(startAr) + '\',\'' + escJs(endAr) + '\',' + effectiveCalc.totalMin + ',' + totCases + ',' + ratio + ')">📋 نسخ</button>';
+            h += '</div>';
+            h += '<div class="harmony-window-pill">';
+            h += '<span>🎯 افتح في Cal.com: <b>' + esc(startAr) + ' ← ' + esc(endAr) + '</b></span>';
+            h += '<span>(' + fmtDurationAr_(effectiveCalc.totalMin) + ')</span>';
+            h += '</div>';
+          }
+          h += '</div>';
+        });
+      }
+
+      // القسم الثاني: متوسط ساعات كل عيادة (دورة 28 يوم — المرجع العام)
+      h += '<div class="section-title"><span>📊 متوسط الساعات المطلوبة لكل عيادة (دورة 28 يوم)</span><span class="badge b-gray">' + ratio + '/' + bufPct + '</span></div>';
+      if (!cycleAvg.length) {
+        h += '<div class="empty-box">لا توجد بيانات عيادات</div>';
+      } else {
+        cycleAvg.forEach(function(ca) {
+          const calc = calcHarmonyTarget_(ca.avgWorkMinPerDay, ratio);
+          const diff = calc.totalMin - ca.typicalOpenMin;
+          const bCls = diff >= 15 ? 'b-red' : (diff <= -30 ? 'b-amber' : 'b-green');
+          const bTxt = diff >= 15 ? ('⬆️ زوّد +' + fmtDurationAr_(diff)) : (diff <= -30 ? ('⬇️ وفّر ' + fmtDurationAr_(-diff)) : '✅ متوازنة');
+          const recEndStr = formatMinAr_(ca.typicalStartMin + calc.totalMin);
+          const startStr = formatMinAr_(ca.typicalStartMin);
+
+          h += '<div class="card" style="padding:11px 13px;">';
+          h += '<div class="card-head" style="margin-bottom:4px;">';
+          h += '<div><div class="card-name">' + esc(ca.clinic.replace(' Dental Clinic', '')) + ' <span style="font-weight:400;font-size:11.5px;color:var(--muted);">(' + ca.daysPerCycle + ' يوم/دورة)</span></div>';
+          h += '<div class="card-meta">👥 ' + ca.activeCount + ' نشط (متوسط <b>' + ca.avgCasesPerDay + '</b> حالة/يوم) • 🟢 ' + ca.cnt15 + ' | 🔴 ' + ca.cnt30 + '</div></div>';
+          h += '<span class="badge ' + bCls + '">' + esc(bTxt) + '</span>';
+          h += '</div>';
+          h += '<div style="font-size:12px;line-height:1.6;">';
+          h += 'متوسط الشغل الفعلي: <b>' + fmtDurationAr_(ca.avgWorkMinPerDay) + '</b> &nbsp;|&nbsp; المفتوح حالياً: <b>' + fmtDurationAr_(ca.typicalOpenMin) + '</b><br>';
+          h += 'المطلوب (' + ratio + '/' + bufPct + '): <b style="color:var(--primary);">' + fmtDurationAr_(calc.totalMin) + '</b> <span style="color:var(--muted);">(مثال: ' + esc(startStr) + ' ← ' + esc(recEndStr) + ')</span>';
+          h += '</div></div>';
+        });
+      }
+
+      return h;
     }
 
     function confirmAction(msg, fn) { if (confirm(msg)) fn(); }
