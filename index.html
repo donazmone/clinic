@@ -632,9 +632,180 @@
       border-color: var(--red) !important;
       background: var(--red-bg) !important;
     }
+
+    /* V6 Styles: Voice AI, Photo Album & Slider, Archwire Map, VIP Portal, Finance, No-Show Risk */
+    .risk-badge {
+      background: #fff1f2;
+      color: #be123c;
+      border: 1px solid #fda4af;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+    body.dark .risk-badge {
+      background: #4c0519;
+      color: #fda4af;
+      border-color: #9f1239;
+    }
+    .voice-mic-btn {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #0d9488, #004d46);
+      color: #fff;
+      font-size: 30px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px auto 12px;
+      box-shadow: 0 8px 24px rgba(13,148,136,0.38);
+    }
+    .voice-mic-btn.recording {
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      animation: pulseMic 1.1s infinite;
+    }
+    @keyframes pulseMic {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220,38,38,0.55); }
+      70% { transform: scale(1.06); box-shadow: 0 0 0 14px rgba(220,38,38,0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220,38,38,0); }
+    }
+    .arch-box {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px;
+      margin-bottom: 10px;
+    }
+    .teeth-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr) 8px repeat(7, 1fr);
+      gap: 3px;
+      direction: ltr;
+      margin: 6px 0;
+    }
+    .tooth-btn {
+      padding: 7px 0;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .tooth-btn.flagged {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+    .ba-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #000;
+      margin-bottom: 8px;
+      user-select: none;
+    }
+    .ba-wrap img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .ba-after-clip {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: #fff;
+      box-shadow: 0 0 8px rgba(0,0,0,0.7);
+      pointer-events: none;
+    }
+    .ba-lbl {
+      position: absolute;
+      top: 8px;
+      background: rgba(0,0,0,0.68);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      z-index: 3;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .photo-tile {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .photo-tile img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+    }
+    .photo-tile-meta {
+      padding: 7px 8px;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    /* VIP Patient Portal Shell */
+    #patientPortalShell {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg);
+      padding-bottom: 40px;
+    }
+    .vip-hero {
+      background: linear-gradient(135deg, #0d0d0d, #112a36 55%, #004d46);
+      color: #fff;
+      padding: calc(20px + env(safe-area-inset-top)) 16px 20px;
+      border-radius: 0 0 24px 24px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+    }
+    .vip-body {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+    .fin-card {
+      background: linear-gradient(135deg, #082d2a, #006a61);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 14px 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(0,106,97,0.22);
+    }
   </style>
 </head>
 <body>
+
+  <div id="patientPortalShell" class="hidden"></div>
 
   <div id="loginScreen">
     <div class="login-box">
@@ -657,6 +828,7 @@
           </div>
         </div>
         <div style="display:flex;gap:5px;">
+          <button class="icon-btn" title="المساعد الصوتي الذكي" onclick="openVoiceAssistantModal()">🎙️</button>
           <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
           <button class="icon-btn" onclick="openQuickLinksModal()">🔗</button>
           <button class="icon-btn" onclick="loadData(true)">🔄</button>
@@ -798,7 +970,13 @@
       calView: 'clinics',
       schedFilter: 'all',
       occView: 'upcoming30',
+      statsView: 'overview',
       openSchedKeys: null,
+      voiceParsed: null,
+      clinicalMapDraft: null,
+      photoAlbumRow: 0,
+      baLeftIdx: 0,
+      baRightIdx: 1,
       busy: false,
       smartBook: null,
       chairside: null,
@@ -809,6 +987,12 @@
       if (localStorage.getItem('ortho_app_theme') === 'dark') {
         document.body.classList.add('dark');
         document.getElementById('themeBtn').textContent = '☀️';
+      }
+      const urlParams = new URLSearchParams(window.location.search);
+      const portalToken = urlParams.get('p');
+      if (portalToken) {
+        openVipPatientPortal_(portalToken);
+        return;
       }
       const saved = localStorage.getItem('ortho_app_auth');
       if (saved) {
@@ -932,7 +1116,8 @@
     function renderBadges() {
       const d = STATE.data;
       const bRemaining = d.bendaryTasks.filter(function(x) { return !x.done; }).length;
-      const totalTasks = bRemaining + d.secretaryTasks.length + d.reviews.length;
+      const emCount = (d.emergencies || []).length;
+      const totalTasks = bRemaining + d.secretaryTasks.length + d.reviews.length + emCount;
 
       const bt = document.getElementById('badgeTasks');
       bt.textContent = totalTasks;
@@ -949,6 +1134,10 @@
     function openFabMenu() {
       let html = '<div class="modal-head"><div style="font-size:16px;font-weight:800;">⚡ إجراءات سريعة</div><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div>';
       html += '<div style="display:flex;flex-direction:column;gap:9px;">';
+      html += '<button class="btn btn-purple btn-full" onclick="closeModal();openVoiceAssistantModal()">🎙️ المساعد الصوتي الذكي (Voice-to-Action)</button>';
+      if (STATE.role === 'doctor') {
+        html += '<button class="btn btn-green btn-full" onclick="closeModal();switchTab(\'stats\');STATE.statsView=\'finance\';renderStats();">💰 الحسابات وتقفيل العيادة اليوم</button>';
+      }
       html += '<button class="btn btn-primary btn-full" onclick="closeModal();openAddPatientModal()">➕ إضافة مريض جديد</button>';
       html += '<button class="btn btn-wa btn-full" onclick="closeModal();runSyncNow(null)">⚡ مزامنة فورية مع Cal.com الآن</button>';
       if (STATE.role === 'doctor') {
@@ -991,6 +1180,7 @@
       html += '<button class="btn btn-primary btn-sm" style="white-space:nowrap;" onclick="runSyncNow(this)">⚡ مزامنة Cal.com</button>';
       html += '</div>';
 
+      html += renderEmergenciesBanner_(d.emergencies || []);
       html += renderWaitlistMatchesBanner_(d.waitlistMatches || []);
       html += renderDuplicateAlertBanner_(d.duplicateBookings || []);
 
@@ -1216,6 +1406,7 @@
       html += '</div>';
 
       if (STATE.calView === 'clinics') {
+        html += renderEmergenciesBanner_(STATE.data.emergencies || []);
         html += renderWaitlistMatchesBanner_(STATE.data.waitlistMatches || []);
         html += renderDuplicateAlertBanner_(STATE.data.duplicateBookings || []);
         html += renderUpcomingClinicsRoster_(sched);
@@ -1270,8 +1461,10 @@
             const targetDur = ev.is30 ? 15 : 30;
             html += '<div class="card">';
             html += '<div class="card-head" ' + (matchedP ? 'style="cursor:pointer;" onclick="openPatientModal(' + matchedP.row + ')"' : '') + '>';
-            html += '<div><div class="card-name">' + esc(ev.title) + '</div>';
-            html += '<div class="card-meta">🕒 ' + esc(ev.time) + ' – ' + esc(ev.endTime) + ' (' + ev.duration + ' د)' + (ev.isCalBooking ? ' • Cal.com' : '') + '</div></div>';
+            const isHighRisk = (ev.riskLevel === 'high') || (matchedP && matchedP.riskLevel === 'high');
+            const riskWhy = ev.riskReason || (matchedP ? matchedP.riskReason : '');
+            html += '<div><div class="card-name">' + esc(ev.title) + (isHighRisk ? ' <span class="risk-badge">⚠️ تأكيد تليفوني</span>' : '') + '</div>';
+            html += '<div class="card-meta">🕒 ' + esc(ev.time) + ' – ' + esc(ev.endTime) + ' (' + ev.duration + ' د)' + (ev.isCalBooking ? ' • Cal.com' : '') + (isHighRisk && riskWhy ? ' • ' + esc(riskWhy) : '') + '</div></div>';
             html += '<span class="badge ' + (ev.is30 ? 'b-red' : 'b-green') + '">' + (ev.is30 ? '🔴 30 د' : '🟢 15 د') + '</span>';
             html += '</div>';
 
@@ -1280,6 +1473,9 @@
               html += '<button class="btn btn-primary btn-xs" onclick="openChairsideCheckoutModal(' + matchedP.row + ')">🪑 إنهاء</button>';
             } else if (matchedP && matchedP.waPhone) {
               html += '<a class="btn btn-wa btn-xs" href="https://wa.me/' + matchedP.waPhone + '" target="_blank">📲 واتساب</a>';
+            }
+            if (isHighRisk && matchedP && matchedP.phone) {
+              html += '<a class="btn btn-blue btn-xs" href="tel:' + escAttr(matchedP.phone) + '">📞 اتصال</a>';
             }
             html += '<button class="btn btn-outline btn-xs" onclick="onToggleEventDuration(\'' + escJs(ev.eventId) + '\',' + ev.startMs + ',\'' + escJs(ev.dateStr) + '\',' + targetDur + ',' + (matchedP ? matchedP.row : 0) + ')">↔ ' + targetDur + ' د</button>';
             if (matchedP) {
@@ -1418,13 +1614,16 @@
               const nextDur = item.is30 ? 15 : 30;
               html += '<div class="roster-row ' + (item.isDuplicate ? 'dup-row' : '') + '">';
               html += '<div class="roster-row-main"' + clickRow + '>';
-              html += '<div class="roster-row-name">' + (item.is30 ? '🔴 ' : '🟢 ') + esc(item.name) + (item.isDuplicate ? ' <span class="badge b-red" style="font-size:10px;">⚠️ مكرر</span>' : '') + (item.unmatched ? ' <span class="badge b-amber" style="font-size:10px;">مراجعة</span>' : '') + '</div>';
-              html += '<div class="roster-row-sub">🕒 ' + esc(item.time) + (item.endTime ? ' – ' + esc(item.endTime) : '') + ' (' + item.duration + ' د) • ' + esc(item.source) + (item.clinicalStep ? ' • 📝 ' + esc(item.clinicalStep) : '') + '</div>';
+              html += '<div class="roster-row-name">' + (item.is30 ? '🔴 ' : '🟢 ') + esc(item.name) + (item.isDuplicate ? ' <span class="badge b-red" style="font-size:10px;">⚠️ مكرر</span>' : '') + (item.riskLevel === 'high' ? ' <span class="risk-badge">⚠️ تأكيد تليفوني</span>' : '') + (item.unmatched ? ' <span class="badge b-amber" style="font-size:10px;">مراجعة</span>' : '') + '</div>';
+              html += '<div class="roster-row-sub">🕒 ' + esc(item.time) + (item.endTime ? ' – ' + esc(item.endTime) : '') + ' (' + item.duration + ' د) • ' + esc(item.source) + (item.clinicalStep ? ' • 📝 ' + esc(item.clinicalStep) : '') + (item.riskLevel === 'high' && item.riskReason ? ' • ⚠️ ' + esc(item.riskReason) : '') + '</div>';
               html += '</div>';
               html += '<div class="roster-row-acts">';
               if (item.eventId) {
                 html += '<button class="btn btn-outline btn-xs" title="تبديل المدة" onclick="onToggleEventDuration(\'' + escJs(item.eventId) + '\',' + item.startMs + ',\'' + escJs(day.dateStr) + '\',' + nextDur + ',' + (item.patientRow || 0) + ')">↔' + nextDur + 'د</button>';
                 html += '<button class="btn btn-red btn-xs" title="إلغاء هذا الميعاد فقط" onclick="onCancelSpecificEvent(\'' + escJs(item.eventId) + '\',' + item.startMs + ',\'' + escJs(day.dateStr) + '\',' + (item.patientRow || 0) + ',\'' + escJs(item.name) + '\',\'' + escJs(item.time) + '\')">✕</button>';
+              }
+              if (item.riskLevel === 'high' && item.phone) {
+                html += '<a class="btn btn-blue btn-xs" title="اتصال لتأكيد الحضور" href="tel:' + escAttr(item.phone) + '">📞</a>';
               }
               if (item.waPhone) {
                 html += '<a class="btn btn-wa btn-xs" href="https://wa.me/' + item.waPhone + '" target="_blank">📲</a>';
@@ -1584,7 +1783,18 @@
       const s = STATE.data.stats;
       const radar = STATE.data.upcomingClinicsRadar || [];
 
-      let html = '<div class="kpi-grid">';
+      let html = '<div class="chips" style="margin-bottom:10px;">';
+      html += '<button class="chip ' + (STATE.statsView !== 'finance' ? 'active' : '') + '" onclick="STATE.statsView=\'overview\';renderStats();">📊 الأداء والإشغال والرادار</button>';
+      html += '<button class="chip ' + (STATE.statsView === 'finance' ? 'active' : '') + '" onclick="STATE.statsView=\'finance\';renderStats();">💰 الحسابات والنِسَب وتقفيل اليوم</button>';
+      html += '</div>';
+
+      if (STATE.statsView === 'finance') {
+        html += renderFinanceDashboard_(STATE.data.finance);
+        document.getElementById('tabStats').innerHTML = html;
+        return;
+      }
+
+      html += '<div class="kpi-grid">';
       html += '<div class="kpi-card"><div class="kpi-val">' + s.activeCount + '</div><div class="kpi-lbl">👥 مريض نشط</div></div>';
       html += '<div class="kpi-card"><div class="kpi-val" style="color:var(--green);">' + s.bookedUpcomingCount + '</div><div class="kpi-lbl">📅 حجوزات قادمة</div></div>';
       html += '<div class="kpi-card"><div class="kpi-val" style="color:var(--red);">' + s.redCount + '</div><div class="kpi-lbl">🔴 جلسات 30 د</div></div>';
@@ -1943,7 +2153,9 @@
         isEmergency: false,
         nextVisitType: p.visitType || '🟢 متابعة (15 د)',
         nextStepNote: '',
-        newStatus: ''
+        newStatus: '',
+        paymentAmount: '',
+        paymentMethod: 'كاش'
       };
       renderChairsideModal();
     }
@@ -1999,6 +2211,16 @@
       html += '<button class="btn btn-outline" title="إملاء صوتي" onclick="startVoiceDictation(\'csNextNote\', function(v){ STATE.chairside.nextStepNote=v; })">🎙️</button>';
       html += '</div></div>';
 
+      if (STATE.role === 'doctor') {
+        html += '<div class="sub-box"><div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:6px;">💰 تحصيل اليوم (اختياري — للدكتور فقط):</div>';
+        html += '<div class="grid-2">';
+        html += '<input id="csPayAmt" class="input" type="number" inputmode="numeric" value="' + escAttr(cs.paymentAmount) + '" oninput="STATE.chairside.paymentAmount=this.value" placeholder="المبلغ (مثال: 1000)" />';
+        html += '<select id="csPayMethod" onchange="STATE.chairside.paymentMethod=this.value">';
+        ['كاش', 'إنستاباي', 'فودافون كاش', 'فيزا'].forEach(function(m) {
+          html += '<option value="' + m + '" ' + (cs.paymentMethod === m ? 'selected' : '') + '>' + m + '</option>';
+        });
+        html += '</select></div></div>';
+      }
       html += '<button class="btn btn-primary btn-full" onclick="submitChairsideVisit(this)">✅ حفظ وإنهاء الجلسة</button>';
       openModal(html);
     }
@@ -2044,8 +2266,12 @@
             const btnLabel = needsRetainerGuide ? '😁 إرسال دليل المثبّت على واتساب' : '🦷 إرسال تعليمات ما بعد التركيب على واتساب';
 
             let doneHtml = '<div class="modal-head"><div style="font-size:16px;font-weight:800;color:var(--green);">✅ تم إنهاء الجلسة بنجاح!</div><button class="btn btn-outline btn-sm" onclick="closeModal();loadData(false);">إغلاق</button></div>';
-            doneHtml += '<div class="alert-box alert-green">تم تحديث سجل <b>' + esc(p.name) + '</b> وبدء الدورة الجديدة بنجاح.</div>';
+            doneHtml += '<div class="alert-box alert-green">تم تحديث سجل <b>' + esc(p.name) + '</b> بنجاح' + (cs.paymentAmount ? ' + تسجيل دفعة ' + esc(cs.paymentAmount) + ' ج.م' : '') + '.</div>';
             doneHtml += '<a class="btn btn-wa btn-full" style="margin-bottom:8px;" href="https://wa.me/' + p.waPhone + '?text=' + encodeURIComponent(msg) + '" target="_blank">' + btnLabel + '</a>';
+            if (needsRetainerGuide && p.reviewUrl) {
+              const revMsg = buildGoogleReviewMessage_(p);
+              doneHtml += '<a class="btn btn-amber btn-full" style="margin-bottom:8px;" href="https://wa.me/' + p.waPhone + '?text=' + encodeURIComponent(revMsg) + '" target="_blank">⭐ إرسال طلب تقييم Google Maps (لحظة الفك!)</a>';
+            }
             doneHtml += '<button class="btn btn-outline btn-full" onclick="closeModal();loadData(false);">تم</button>';
             openModal(doneHtml);
             loadData(false);
@@ -2065,7 +2291,9 @@
           stepDone: cs.stepDone,
           nextVisitType: cs.nextVisitType,
           nextStepNote: cs.nextStepNote,
-          newStatus: cs.newStatus
+          newStatus: cs.newStatus,
+          paymentAmount: STATE.role === 'doctor' ? (Number(cs.paymentAmount) || 0) : 0,
+          paymentMethod: cs.paymentMethod || 'كاش'
         });
     }
 
@@ -2244,6 +2472,7 @@
         html += '<div class="actions-row">';
         if (c.bookingUrl) html += '<button class="btn btn-primary btn-sm" onclick="copyText(\'' + escJs(c.bookingUrl) + '\')">📋 الحجز</button>';
         if (c.mapsUrl) html += '<button class="btn btn-outline btn-sm" onclick="copyText(\'' + escJs(c.mapsUrl) + '\')">📍 اللوكيشن</button>';
+        if (STATE.role === 'doctor') html += '<button class="btn btn-amber btn-sm" onclick="onEditClinicReviewLink(\'' + escJs(c.name) + '\', \'' + escJs(c.reviewUrl || '') + '\')">⭐ رابط التقييم</button>';
         if (c.secretaryPhone && c.secretaryPhone !== '—') {
           const wa = c.secretaryPhone.replace(/[^\d]/g, '').replace(/^0/, '20');
           html += '<a class="btn btn-wa btn-sm" href="https://wa.me/' + wa + '" target="_blank">📲 السكرتيرة</a>';
@@ -2291,9 +2520,42 @@
         if (p.mapsUrl) html += '<a class="btn btn-outline btn-sm" href="https://wa.me/' + p.waPhone + '?text=' + encodeURIComponent(locMsg) + '" target="_blank">📍 لوكيشن</a>';
         html += '</div>';
 
-        html += '<div class="actions-row" style="margin-bottom:12px;">';
+        html += '<div class="actions-row" style="margin-bottom:10px;">';
         html += '<a class="btn btn-purple btn-xs" href="https://wa.me/' + p.waPhone + '?text=' + encodeURIComponent(afterMsg) + '" target="_blank">🦷 تعليمات التركيب</a>';
         html += '<a class="btn btn-primary btn-xs" href="https://wa.me/' + p.waPhone + '?text=' + encodeURIComponent(retMsg) + '" target="_blank">😁 دليل المثبّت</a>';
+        if (p.reviewUrl && (p.status === 'مثبّت' || p.status === 'منتهي')) {
+          html += '<a class="btn btn-amber btn-xs" href="https://wa.me/' + p.waPhone + '?text=' + encodeURIComponent(buildGoogleReviewMessage_(p)) + '" target="_blank">⭐ طلب تقييم</a>';
+        }
+        html += '</div>';
+      }
+
+      // أدوات V6 السريعة: خريطة الأسلاك + ألبوم الصور + كارت المريض VIP
+      const phCount = (p.photos || []).length;
+      const cm = p.clinicalMap;
+      const mapBadge = cm && (cm.upperWire || cm.lowerWire || cm.elastics)
+        ? ('علوي: ' + (cm.upperWire || '—') + ' | سفلي: ' + (cm.lowerWire || '—') + (cm.elastics ? ' | مطاط: ' + cm.elastics : '') + (cm.flaggedTeeth && cm.flaggedTeeth.length ? ' | ⚠️ ' + cm.flaggedTeeth.join(', ') : ''))
+        : '';
+      html += '<div class="sub-box">';
+      html += '<div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:6px;">✨ الملف الإكلينيكي وتجربة المريض (VIP)</div>';
+      if (mapBadge) html += '<div style="font-size:11.5px;margin-bottom:7px;color:var(--text);font-weight:700;">' + esc(mapBadge) + '</div>';
+      html += '<div class="actions-row" style="margin-top:0;">';
+      html += '<button class="btn btn-outline btn-xs" onclick="openClinicalMapModal(' + p.row + ')">🦷 خريطة الأسلاك</button>';
+      html += '<button class="btn btn-outline btn-xs" onclick="openPhotoAlbumModal(' + p.row + ')">📸 الصور (' + phCount + ')</button>';
+      html += '<button class="btn btn-primary btn-xs" onclick="openPatientVipLinkModal(' + p.row + ')">🌟 كارت المريض</button>';
+      html += '</div></div>';
+
+      // ملخص الحسابات (للدكتور فقط — مخفي عن إسراء)
+      if (STATE.role === 'doctor') {
+        const fin = p.finance || { totalFee: 0, totalPaid: 0, remaining: 0, payments: [] };
+        html += '<div class="sub-box" style="border-color:var(--green);">';
+        html += '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">';
+        html += '<span style="font-size:12px;font-weight:800;color:var(--green-txt);">💰 الحسابات والأقساط (سري للدكتور)</span>';
+        html += '<button class="btn btn-green btn-xs" onclick="openRecordPaymentModal(' + p.row + ')">+ تسجيل دفعة</button>';
+        html += '</div>';
+        html += '<div style="font-size:12px;font-weight:700;">الإجمالي: <b>' + fin.totalFee.toLocaleString() + '</b> | المدفوع: <b style="color:var(--green);">' + fin.totalPaid.toLocaleString() + '</b> | المتبقي: <b style="color:var(--red);">' + fin.remaining.toLocaleString() + '</b> ج.م</div>';
+        if (fin.payments && fin.payments.length) {
+          html += '<div style="font-size:11px;color:var(--muted);margin-top:5px;">آخر دفعة: ' + esc(fin.payments[0].date) + ' — ' + fin.payments[0].amount + ' ج.م (' + esc(fin.payments[0].method) + ')</div>';
+        }
         html += '</div>';
       }
 
@@ -2815,6 +3077,855 @@
           handleErr(err);
         })
         .installEveningPrepTrigger();
+    }
+
+
+    // =====================================================================
+    // V6: محرك التقييمات + بلاغات الطوارئ + المساعد الصوتي + الصور + خريطة الأسلاك + VIP + الحسابات
+    // =====================================================================
+    function buildGoogleReviewMessage_(p) {
+      return 'أهلاً يا ' + p.name + ' 👋 ألف مبروك على ابتسامتك الجديدة بعد فك التقويم 😁🦷\n' +
+        'وجودك معانا طول الرحلة كان شرف لينا — لو التجربة عجبتك هيسعدنا جداً تكتب رأيك في دقيقة واحدة على Google Maps لعيادة ' + p.clinic + ':\n' +
+        (p.reviewUrl || p.mapsUrl || '') + '\nشكراً لثقتك فينا 🤍';
+    }
+
+    function onEditClinicReviewLink(clinicName, curUrl) {
+      const val = prompt('ضع رابط تقييم Google Maps لعيادة ' + clinicName + ' (أو اتركه كما هو لاستخدام اللوكيشن):', curUrl || '');
+      if (val === null) return;
+      showToast('⏳ جاري حفظ رابط التقييم...');
+      google.script.run
+        .withSuccessHandler(function() {
+          showToast('⭐ تم حفظ رابط التقييم بنجاح');
+          loadData(false);
+        })
+        .withFailureHandler(handleErr)
+        .saveClinicReviewLink(clinicName, val.trim());
+    }
+
+    function renderEmergenciesBanner_(list) {
+      if (!list || !list.length) return '';
+      let h = '<div class="alert-box alert-red">';
+      h += '<div style="margin-bottom:7px;font-size:13px;">🚨 بلاغات طوارئ جديدة من كارت المرضى (' + list.length + ')!</div>';
+      list.forEach(function(em) {
+        h += '<div style="background:var(--card);color:var(--text);border:1px solid var(--red);border-radius:10px;padding:9px 10px;margin-bottom:7px;">';
+        h += '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px;">';
+        h += '<div><div style="font-weight:800;font-size:13px;">' + esc(em.name) + ' — <span style="color:var(--red);">' + esc(em.issueType) + '</span></div>';
+        h += '<div style="font-size:11px;color:var(--muted);">🏥 ' + esc(em.clinic) + ' • 🕒 ' + esc(em.timestamp) + '</div>';
+        if (em.note) h += '<div style="font-size:11.5px;margin-top:4px;">📝 ' + esc(em.note) + '</div>';
+        h += '</div>';
+        if (em.photoThumb) {
+          h += '<a href="' + escAttr(em.photoView) + '" target="_blank"><img src="' + escAttr(em.photoThumb) + '" style="width:52px;height:52px;object-fit:cover;border-radius:8px;border:1px solid var(--border);" /></a>';
+        }
+        h += '</div>';
+        h += '<div class="actions-row" style="margin-top:7px;">';
+        if (em.waPhone) {
+          const reply = 'أهلاً يا ' + em.name + ' 👋 وصلنا بلاغ الطوارئ (' + em.issueType + ') — ولا يهمك خالص، هنظبطلك أقرب ميعاد طوارئ في عيادة ' + em.clinic + ' 🦷';
+          h += '<a class="btn btn-wa btn-xs" href="https://wa.me/' + em.waPhone + '?text=' + encodeURIComponent(reply) + '" target="_blank">📲 رد واتساب</a>';
+        }
+        if (em.patientRow) {
+          h += '<button class="btn btn-primary btn-xs" onclick="openSmartBookingModal(' + em.patientRow + ', false, \'\')">📅 حجز طوارئ</button>';
+        }
+        h += '<button class="btn btn-green btn-xs" onclick="onResolveEmergency(\'' + escJs(em.id) + '\')">✅ تم التعامل</button>';
+        h += '</div></div>';
+      });
+      h += '</div>';
+      return h;
+    }
+
+    function onResolveEmergency(emId) {
+      showToast('⏳ جاري تقفيل البلاغ...');
+      google.script.run
+        .withSuccessHandler(function() {
+          showToast('✅ تم تقفيل بلاغ الطوارئ');
+          loadData(false);
+        })
+        .withFailureHandler(handleErr)
+        .resolveEmergencyReport(emId, 'تم التعامل');
+    }
+
+    // ---------------------------------------------------------------------
+    // 1) المساعد الصوتي الذكي (Voice-to-Action)
+    // ---------------------------------------------------------------------
+    function openVoiceAssistantModal() {
+      STATE.voiceParsed = null;
+      renderVoiceAssistantModal_('');
+    }
+
+    function renderVoiceAssistantModal_(transcriptVal) {
+      const vp = STATE.voiceParsed;
+      const aiLabel = (STATE.data && STATE.data.hasGeminiKey) ? 'مدعوم بـ Gemini AI ✨' : 'المحلل الذكي المدمج ⚡';
+
+      let html = '<div class="modal-head"><div style="font-size:15.5px;font-weight:800;">🎙️ المساعد الصوتي الذكي</div><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div>';
+      html += '<div style="text-align:center;font-size:11.5px;color:var(--muted);margin-bottom:6px;">' + aiLabel + ' — اتكلم جملة واحدة طبيعية بعد الجلسة وأنا هظبط الشيت والخريطة والحسابات!</div>';
+      html += '<button id="voiceBigMic" class="voice-mic-btn" onclick="startSmartVoiceCapture()">🎙️</button>';
+      html += '<div class="field"><textarea id="voiceTextInput" class="input" rows="3" placeholder="مثال: سارة في سرور ركبلها 16x22 نايتي فوق، والمرة الجاية نص ساعة عشان Lower Bonding ودفع 1500 كاش">' + esc(transcriptVal || (vp ? vp.transcript : '')) + '</textarea></div>';
+      html += '<button class="btn btn-primary btn-full" style="margin-bottom:12px;" onclick="analyzeVoiceCommandNow(this)">✨ تحليل الجملة وتجهيز التنفيذ</button>';
+
+      if (vp) {
+        const pOpts = (STATE.data.patients || []).map(function(p) {
+          return '<option value="' + p.row + '" ' + (p.row === vp.patientRow ? 'selected' : '') + '>' + esc(p.name) + ' (' + esc(p.clinic.replace(' Dental Clinic', '')) + ')</option>';
+        }).join('');
+        const steps = ['Alignment', 'Leveling', 'Upper Bonding', 'Lower Bonding', 'Space Closure', 'Finishing', 'Debonding', 'Bracket/Wire Emergency'];
+
+        html += '<div class="sub-box" style="border-color:var(--primary);">';
+        html += '<div style="font-size:12.5px;font-weight:800;color:var(--primary);margin-bottom:8px;">📋 مراجعة وتأكيد التنفيذ (' + esc(vp.source) + ')</div>';
+        html += '<div class="field"><label>المريض المستهدف</label><select id="vpRow">' + (vp.patientRow ? '' : '<option value="0">— اختر المريض —</option>') + pOpts + '</select></div>';
+        html += '<div class="grid-2 field">';
+        html += '<div><label>الخطوة اليوم</label><select id="vpStep">';
+        steps.forEach(function(st) {
+          html += '<option value="' + st + '" ' + (vp.stepDone === st ? 'selected' : '') + '>' + st + '</option>';
+        });
+        html += '</select></div>';
+        html += '<div><label>الزيارة الجاية</label><select id="vpNextType">';
+        html += '<option value="🟢 متابعة (15 د)" ' + (vp.nextVisitType.indexOf('30') === -1 ? 'selected' : '') + '>🟢 متابعة (15 د)</option>';
+        html += '<option value="🔴 نص ساعة (30 د)" ' + (vp.nextVisitType.indexOf('30') !== -1 ? 'selected' : '') + '>🔴 نص ساعة (30 د)</option>';
+        html += '</select></div></div>';
+
+        html += '<div class="grid-2 field">';
+        html += '<div><label>السلك العلوي</label><input id="vpUpper" class="input" value="' + escAttr(vp.upperWire || '') + '" placeholder="مثال: 16x22 NiTi" /></div>';
+        html += '<div><label>السلك السفلي</label><input id="vpLower" class="input" value="' + escAttr(vp.lowerWire || '') + '" placeholder="مثال: 16 NiTi" /></div>';
+        html += '</div>';
+
+        html += '<div class="grid-2 field">';
+        html += '<div><label>Elastics</label><input id="vpElastics" class="input" value="' + escAttr(vp.elastics || '') + '" placeholder="مثال: Class II" /></div>';
+        html += '<div><label>طوارئ (لا يرحّل الدورة)؟</label><select id="vpEmerg"><option value="0" ' + (!vp.isEmergency ? 'selected' : '') + '>لا — جلسة عادية</option><option value="1" ' + (vp.isEmergency ? 'selected' : '') + '>⚡ نعم — طوارئ</option></select></div>';
+        html += '</div>';
+
+        html += '<div class="field"><label>ملاحظة الجلسة / المرة الجاية</label><input id="vpNote" class="input" value="' + escAttr(vp.nextStepNote || '') + '" /></div>';
+
+        if (STATE.role === 'doctor') {
+          html += '<div class="grid-2 field">';
+          html += '<div><label>💰 دفعة اليوم (اختياري)</label><input id="vpPayAmt" class="input" type="number" value="' + escAttr(vp.paymentAmount || '') + '" placeholder="0" /></div>';
+          html += '<div><label>طريقة الدفع</label><select id="vpPayMethod">';
+          ['كاش', 'إنستاباي', 'فودافون كاش', 'فيزا'].forEach(function(m) {
+            html += '<option value="' + m + '" ' + (vp.paymentMethod === m ? 'selected' : '') + '>' + m + '</option>';
+          });
+          html += '</select></div></div>';
+        }
+
+        html += '<button class="btn btn-wa btn-full" onclick="confirmExecuteVoiceAction(this)">✅ تنفيذ وتحديث كل حاجة الآن</button>';
+        html += '</div>';
+      }
+
+      openModal(html);
+    }
+
+    function startSmartVoiceCapture() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showToast('⚠️ الإملاء الصوتي غير مدعوم هنا — اكتب الجملة واضغط تحليل');
+        return;
+      }
+      const btn = document.getElementById('voiceBigMic');
+      try {
+        const rec = new SR();
+        rec.lang = 'ar-EG';
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        if (btn) btn.classList.add('recording');
+        showToast('🎙️ اتكلم الآن...');
+        rec.onresult = function(e) {
+          if (btn) btn.classList.remove('recording');
+          const spoken = e.results[0][0].transcript;
+          const ta = document.getElementById('voiceTextInput');
+          if (ta) ta.value = spoken;
+          analyzeVoiceCommandNow(null);
+        };
+        rec.onerror = function() {
+          if (btn) btn.classList.remove('recording');
+          showToast('⚠️ تعذر التقاط الصوت، تأكد من إذن الميكروفون');
+        };
+        rec.onend = function() {
+          if (btn) btn.classList.remove('recording');
+        };
+        rec.start();
+      } catch (e) {
+        if (btn) btn.classList.remove('recording');
+        showToast('⚠️ تعذر تشغيل الميكروفون');
+      }
+    }
+
+    function analyzeVoiceCommandNow(btn) {
+      const ta = document.getElementById('voiceTextInput');
+      const txt = ta ? ta.value.trim() : '';
+      if (!txt) { showToast('⚠️ اتكلم أو اكتب الجملة أولاً'); return; }
+      if (btn) btn.disabled = true;
+      showToast('✨ جاري تحليل الجملة...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          STATE.voiceParsed = res;
+          renderVoiceAssistantModal_(txt);
+          showToast(res.patientRow ? ('✅ تم التعرف على: ' + res.patientName) : '⚠️ اختر اسم المريض من القائمة');
+        })
+        .withFailureHandler(function(err) {
+          if (btn) btn.disabled = false;
+          handleErr(err);
+        })
+        .parseVoiceCommand(txt);
+    }
+
+    function confirmExecuteVoiceAction(btn) {
+      const pRow = Number(document.getElementById('vpRow').value);
+      if (!pRow) { showToast('⚠️ اختر اسم المريض أولاً'); return; }
+      const payload = {
+        patientRow: pRow,
+        stepDone: document.getElementById('vpStep').value,
+        nextVisitType: document.getElementById('vpNextType').value,
+        upperWire: document.getElementById('vpUpper').value.trim(),
+        lowerWire: document.getElementById('vpLower').value.trim(),
+        elastics: document.getElementById('vpElastics').value.trim(),
+        isEmergency: document.getElementById('vpEmerg').value === '1',
+        nextStepNote: document.getElementById('vpNote').value.trim(),
+        paymentAmount: STATE.role === 'doctor' ? (Number(document.getElementById('vpPayAmt').value) || 0) : 0,
+        paymentMethod: STATE.role === 'doctor' ? document.getElementById('vpPayMethod').value : 'كاش'
+      };
+      if (btn) btn.disabled = true;
+      showToast('⏳ جاري التنفيذ...');
+      google.script.run
+        .withSuccessHandler(function() {
+          closeModal();
+          showToast('✅ تم تنفيذ الأمر الصوتي وتحديث السجل بالكامل!');
+          loadData(false);
+        })
+        .withFailureHandler(function(err) {
+          if (btn) btn.disabled = false;
+          handleErr(err);
+        })
+        .executeVoiceAction(payload);
+    }
+
+    // ---------------------------------------------------------------------
+    // 2) خريطة الأسلاك والـ Elastics التفاعلية (Interactive Archwire Map)
+    // ---------------------------------------------------------------------
+    function openClinicalMapModal(rowNum) {
+      const p = STATE.data.patients.find(function(x) { return x.row === rowNum; });
+      if (!p) return;
+      const cm = p.clinicalMap || {};
+      STATE.clinicalMapDraft = {
+        row: p.row,
+        name: p.name,
+        upperWire: cm.upperWire || '',
+        lowerWire: cm.lowerWire || '',
+        elastics: cm.elastics || '',
+        elasticsSide: cm.elasticsSide || 'الجهتين',
+        flaggedTeeth: (cm.flaggedTeeth || []).slice(),
+        mapNote: cm.mapNote || ''
+      };
+      renderClinicalMapModal_();
+    }
+
+    function renderClinicalMapModal_() {
+      const d = STATE.clinicalMapDraft;
+      if (!d) return;
+      const wires = ['بدون', '12 NiTi', '14 NiTi', '16 NiTi', '18 NiTi', '16x22 NiTi', '17x25 NiTi', '19x25 SS', 'Retainer'];
+      const elasticsList = ['بدون', 'Class II', 'Class III', 'Box', 'Triangle', 'Crossbite'];
+      const upperOrder = ['UR7','UR6','UR5','UR4','UR3','UR2','UR1','SEP','UL1','UL2','UL3','UL4','UL5','UL6','UL7'];
+      const lowerOrder = ['LR7','LR6','LR5','LR4','LR3','LR2','LR1','SEP','LL1','LL2','LL3','LL4','LL5','LL6','LL7'];
+
+      let html = '<div class="modal-head"><div style="font-size:15.5px;font-weight:800;">🦷 خريطة الأسلاك والـ Elastics — ' + esc(d.name) + '</div><button class="btn btn-outline btn-sm" onclick="openPatientModal(' + d.row + ')">رجوع</button></div>';
+
+      html += '<div class="arch-box"><div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:6px;">⬆️ السلك العلوي (Upper Arch)</div><div class="chips-wrap" style="margin-bottom:0;">';
+      wires.forEach(function(w) {
+        const val = w === 'بدون' ? '' : w;
+        html += '<button class="chip ' + (d.upperWire === val ? 'active' : '') + '" onclick="STATE.clinicalMapDraft.upperWire=\'' + escJs(val) + '\';renderClinicalMapModal_();">' + w + '</button>';
+      });
+      html += '</div></div>';
+
+      html += '<div class="arch-box"><div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:6px;">⬇️ السلك السفلي (Lower Arch)</div><div class="chips-wrap" style="margin-bottom:0;">';
+      wires.forEach(function(w) {
+        const val = w === 'بدون' ? '' : w;
+        html += '<button class="chip ' + (d.lowerWire === val ? 'active' : '') + '" onclick="STATE.clinicalMapDraft.lowerWire=\'' + escJs(val) + '\';renderClinicalMapModal_();">' + w + '</button>';
+      });
+      html += '</div></div>';
+
+      html += '<div class="arch-box"><div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:6px;">🔗 المطاط (Elastics)</div><div class="chips-wrap">';
+      elasticsList.forEach(function(el) {
+        const val = el === 'بدون' ? '' : el;
+        html += '<button class="chip ' + (d.elastics === val ? 'active' : '') + '" onclick="STATE.clinicalMapDraft.elastics=\'' + escJs(val) + '\';renderClinicalMapModal_();">' + el + '</button>';
+      });
+      html += '</div>';
+      if (d.elastics) {
+        html += '<div class="chips-wrap" style="margin-bottom:0;">';
+        ['الجهتين', 'يمين', 'يسار'].forEach(function(sd) {
+          html += '<button class="chip ' + (d.elasticsSide === sd ? 'active' : '') + '" onclick="STATE.clinicalMapDraft.elasticsSide=\'' + sd + '\';renderClinicalMapModal_();">' + sd + '</button>';
+        });
+        html += '</div>';
+      }
+      html += '</div>';
+
+      html += '<div class="arch-box">';
+      html += '<div style="font-size:12px;font-weight:800;color:var(--red-txt);margin-bottom:4px;">🎯 علّم على أي سنة محتاجة Reposition أو متابعة براكت:</div>';
+      html += '<div style="font-size:10.5px;color:var(--muted);margin-bottom:5px;display:flex;justify-content:space-between;"><span>يمين المريض (R)</span><span>يسار المريض (L)</span></div>';
+      html += '<div class="teeth-row">';
+      upperOrder.forEach(function(t) {
+        if (t === 'SEP') { html += '<div style="text-align:center;color:var(--muted);">|</div>'; return; }
+        const on = d.flaggedTeeth.indexOf(t) !== -1;
+        html += '<button class="tooth-btn ' + (on ? 'flagged' : '') + '" onclick="toggleFlaggedTooth(\'' + t + '\')">' + t.slice(2) + '</button>';
+      });
+      html += '</div>';
+      html += '<div class="teeth-row">';
+      lowerOrder.forEach(function(t) {
+        if (t === 'SEP') { html += '<div style="text-align:center;color:var(--muted);">|</div>'; return; }
+        const on = d.flaggedTeeth.indexOf(t) !== -1;
+        html += '<button class="tooth-btn ' + (on ? 'flagged' : '') + '" onclick="toggleFlaggedTooth(\'' + t + '\')">' + t.slice(2) + '</button>';
+      });
+      html += '</div>';
+      if (d.flaggedTeeth.length) {
+        html += '<div style="font-size:11px;color:var(--red-txt);font-weight:800;margin-top:5px;">الأسنان المعلّمة: ' + esc(d.flaggedTeeth.join(' ، ')) + '</div>';
+      }
+      html += '</div>';
+
+      html += '<div class="field"><label>ملاحظة إكلينيكية للخريطة</label><input class="input" value="' + escAttr(d.mapNote) + '" oninput="STATE.clinicalMapDraft.mapNote=this.value" placeholder="مثال: Power chain UR3-UL3 / Bite turbo" /></div>';
+      html += '<button class="btn btn-primary btn-full" onclick="submitClinicalMap(this)">💾 حفظ خريطة العلاج</button>';
+      openModal(html);
+    }
+
+    function toggleFlaggedTooth(code) {
+      const arr = STATE.clinicalMapDraft.flaggedTeeth;
+      const idx = arr.indexOf(code);
+      if (idx === -1) arr.push(code);
+      else arr.splice(idx, 1);
+      renderClinicalMapModal_();
+    }
+
+    function submitClinicalMap(btn) {
+      const d = STATE.clinicalMapDraft;
+      if (!d) return;
+      if (btn) btn.disabled = true;
+      showToast('⏳ جاري حفظ الخريطة...');
+      google.script.run
+        .withSuccessHandler(function() {
+          showToast('✅ تم حفظ خريطة الأسلاك والـ Elastics');
+          closeModal();
+          loadData(false);
+        })
+        .withFailureHandler(function(err) {
+          if (btn) btn.disabled = false;
+          handleErr(err);
+        })
+        .saveClinicalMap(d);
+    }
+
+    // ---------------------------------------------------------------------
+    // 3) ألبوم صور التطور (Before / Progress / After) + مقارنة Slider
+    // ---------------------------------------------------------------------
+    function openPhotoAlbumModal(rowNum) {
+      STATE.photoAlbumRow = rowNum;
+      const p = STATE.data.patients.find(function(x) { return x.row === rowNum; });
+      if (!p) return;
+      const photos = p.photos || [];
+      if (photos.length >= 2) {
+        STATE.baLeftIdx = 0;
+        STATE.baRightIdx = photos.length - 1;
+      }
+      renderPhotoAlbumModal_();
+    }
+
+    function renderPhotoAlbumModal_() {
+      const p = STATE.data.patients.find(function(x) { return x.row === STATE.photoAlbumRow; });
+      if (!p) return;
+      const photos = p.photos || [];
+
+      let html = '<div class="modal-head"><div style="font-size:15.5px;font-weight:800;">📸 ألبوم صور: ' + esc(p.name) + '</div><button class="btn btn-outline btn-sm" onclick="openPatientModal(' + p.row + ')">رجوع</button></div>';
+
+      // شاشة مقارنة Before & After التفاعلية (تظهر تلقائياً عند وجود صورتين أو أكثر)
+      if (photos.length >= 2) {
+        const leftP = photos[STATE.baLeftIdx] || photos[0];
+        const rightP = photos[STATE.baRightIdx] || photos[photos.length - 1];
+        html += '<div class="sub-box">';
+        html += '<div style="font-size:12.5px;font-weight:800;color:var(--primary);margin-bottom:7px;">✨ مقارنة التطور (اسحب الشريط يمين وشمال)</div>';
+        html += '<div class="ba-wrap">';
+        html += '<span class="ba-lbl" style="left:8px;">' + esc(leftP.category) + ' (' + esc(leftP.date) + ')</span>';
+        html += '<span class="ba-lbl" style="right:8px;">' + esc(rightP.category) + ' (' + esc(rightP.date) + ')</span>';
+        html += '<img src="' + escAttr(leftP.thumbUrl) + '" alt="Before" />';
+        html += '<div id="baClip" class="ba-after-clip" style="clip-path:inset(0 0 0 50%);"><img src="' + escAttr(rightP.thumbUrl) + '" alt="After" /></div>';
+        html += '<div id="baLine" class="ba-divider" style="left:50%;"></div>';
+        html += '</div>';
+        html += '<input type="range" min="0" max="100" value="50" style="width:100%;accent-color:var(--primary);" oninput="updateBaSlider(this.value)" />';
+        html += '<div class="grid-2" style="margin-top:6px;">';
+        html += '<select style="font-size:11.5px;padding:6px;" onchange="STATE.baLeftIdx=Number(this.value);renderPhotoAlbumModal_();">';
+        photos.forEach(function(ph, i) { html += '<option value="' + i + '" ' + (i === STATE.baLeftIdx ? 'selected' : '') + '>قبل: ' + esc(ph.category) + ' ' + esc(ph.date) + '</option>'; });
+        html += '</select>';
+        html += '<select style="font-size:11.5px;padding:6px;" onchange="STATE.baRightIdx=Number(this.value);renderPhotoAlbumModal_();">';
+        photos.forEach(function(ph, i) { html += '<option value="' + i + '" ' + (i === STATE.baRightIdx ? 'selected' : '') + '>بعد: ' + esc(ph.category) + ' ' + esc(ph.date) + '</option>'; });
+        html += '</select></div></div>';
+      }
+
+      // رفع صورة جديدة مباشرة من كاميرا الموبايل أو الجاليري (بضغط تلقائي سريع)
+      html += '<div class="sub-box">';
+      html += '<div style="font-size:12.5px;font-weight:800;color:var(--primary);margin-bottom:7px;">➕ إضافة صورة جديدة (تُحفظ تلقائياً في Google Drive)</div>';
+      html += '<div class="grid-2 field">';
+      html += '<div><label>التصنيف</label><select id="phCat"><option value="قبل (Before)">قبل (Before)</option><option value="أثناء (Progress)" selected>أثناء (Progress)</option><option value="بعد (After)">بعد (After)</option></select></div>';
+      html += '<div><label>وصف مختصر</label><input id="phCap" class="input" placeholder="مثال: الشهر 6 - أمامي" /></div>';
+      html += '</div>';
+      html += '<input id="phFileInput" type="file" accept="image/*" style="display:none;" onchange="handlePatientPhotoSelected(this)" />';
+      html += '<button class="btn btn-primary btn-full" id="phUploadBtn" onclick="document.getElementById(\'phFileInput\').click()">📸 التقط صورة أو اختر من الجاليري</button>';
+      html += '</div>';
+
+      // عرض كل الصور
+      if (!photos.length) {
+        html += '<div class="empty-box">لا توجد صور مسجلة لهذا المريض بعد — صوّر أول لقطة «قبل» دلوقتي!</div>';
+      } else {
+        html += '<div class="photo-grid">';
+        photos.forEach(function(ph) {
+          html += '<div class="photo-tile">';
+          html += '<a href="' + escAttr(ph.viewUrl) + '" target="_blank"><img src="' + escAttr(ph.thumbUrl) + '" alt="Ortho photo" /></a>';
+          html += '<div class="photo-tile-meta"><div><b>' + esc(ph.category) + '</b><br><span style="color:var(--muted);">' + esc(ph.date) + (ph.caption ? ' • ' + esc(ph.caption) : '') + '</span></div>';
+          if (STATE.role === 'doctor') {
+            html += '<button class="btn btn-red btn-xs" onclick="onDeletePatientPhoto(\'' + escJs(ph.id) + '\')">🗑️</button>';
+          }
+          html += '</div></div>';
+        });
+        html += '</div>';
+      }
+
+      openModal(html);
+    }
+
+    function updateBaSlider(val) {
+      const clip = document.getElementById('baClip');
+      const line = document.getElementById('baLine');
+      if (clip) clip.style.clipPath = 'inset(0 0 0 ' + val + '%)';
+      if (line) line.style.left = val + '%';
+    }
+
+    function compressImageFile_(file, maxSide, cb) {
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxSide || h > maxSide) {
+            if (w > h) { h = Math.round(h * maxSide / w); w = maxSide; }
+            else { w = Math.round(w * maxSide / h); h = maxSide; }
+          }
+          const cv = document.createElement('canvas');
+          cv.width = w;
+          cv.height = h;
+          cv.getContext('2d').drawImage(img, 0, 0, w, h);
+          cb(cv.toDataURL('image/jpeg', 0.78));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handlePatientPhotoSelected(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const btn = document.getElementById('phUploadBtn');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري الضغط والرفع على Google Drive...'; }
+      const cat = document.getElementById('phCat').value;
+      const cap = document.getElementById('phCap').value.trim();
+
+      compressImageFile_(file, 1100, function(b64) {
+        google.script.run
+          .withSuccessHandler(function(res) {
+            showToast('✅ تم رفع الصورة وحفظها في فولدر المريض على Drive');
+            const p = STATE.data.patients.find(function(x) { return x.row === STATE.photoAlbumRow; });
+            if (p && res && res.photo) {
+              if (!p.photos) p.photos = [];
+              p.photos.push(res.photo);
+              if (p.photos.length >= 2) {
+                STATE.baLeftIdx = 0;
+                STATE.baRightIdx = p.photos.length - 1;
+              }
+            }
+            renderPhotoAlbumModal_();
+          })
+          .withFailureHandler(function(err) {
+            if (btn) { btn.disabled = false; btn.textContent = '📸 التقط صورة أو اختر من الجاليري'; }
+            handleErr(err);
+          })
+          .uploadPatientPhoto({
+            row: STATE.photoAlbumRow,
+            category: cat,
+            caption: cap,
+            base64Data: b64,
+            mimeType: 'image/jpeg'
+          });
+      });
+    }
+
+    function onDeletePatientPhoto(photoId) {
+      if (!confirm('حذف هذه الصورة من ألبوم المريض ومن Google Drive؟')) return;
+      showToast('⏳ جاري الحذف...');
+      google.script.run
+        .withSuccessHandler(function() {
+          const p = STATE.data.patients.find(function(x) { return x.row === STATE.photoAlbumRow; });
+          if (p && p.photos) p.photos = p.photos.filter(function(x) { return x.id !== photoId; });
+          showToast('✅ تم حذف الصورة');
+          renderPhotoAlbumModal_();
+        })
+        .withFailureHandler(handleErr)
+        .deletePatientPhoto(photoId);
+    }
+
+    // ---------------------------------------------------------------------
+    // 4) كارت المريض الشخصي (VIP Magic Link)
+    // ---------------------------------------------------------------------
+    function openPatientVipLinkModal(rowNum) {
+      const p = STATE.data.patients.find(function(x) { return x.row === rowNum; });
+      if (!p) return;
+      if (p.portalToken) {
+        showVipLinkReadyModal_(p, p.portalToken);
+        return;
+      }
+      showToast('⏳ جاري إنشاء كارت المريض الشخصي...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          p.portalToken = res.token;
+          showVipLinkReadyModal_(p, res.token);
+        })
+        .withFailureHandler(handleErr)
+        .getOrCreatePatientPortalToken(rowNum);
+    }
+
+    function showVipLinkReadyModal_(p, token) {
+      const baseUrl = window.location.origin + window.location.pathname;
+      const magicUrl = baseUrl + '?p=' + encodeURIComponent(token);
+      const waMsg = 'أهلاً يا ' + p.name + ' 👋 ده كارت متابعة التقويم الشخصي الخاص بك مع د. محمود عزمي 🦷✨\n' +
+        'تقدر منه تشوف ميعادك الجاي، عداد رحلتك، اللوكيشن، وتعليمات التقويم — وكمان تبلّغنا فوراً لو فيه أي طوارئ أو براكت وقعت:\n' + magicUrl;
+
+      let html = '<div class="modal-head"><div style="font-size:15.5px;font-weight:800;">🌟 كارت المريض الشخصي (VIP)</div><button class="btn btn-outline btn-sm" onclick="openPatientModal(' + p.row + ')">رجوع</button></div>';
+      html += '<div class="alert-box alert-green">الكارت الشخصي لـ <b>' + esc(p.name) + '</b> جاهز — يفتح من غير باسورد ولا تحميل تطبيق!</div>';
+      html += '<div class="field"><input class="input" style="direction:ltr;font-size:12px;" readonly value="' + escAttr(magicUrl) + '" /></div>';
+      if (p.waPhone) {
+        html += '<a class="btn btn-wa btn-full" style="margin-bottom:8px;" href="https://wa.me/' + p.waPhone + '?text=' + encodeURIComponent(waMsg) + '" target="_blank">📲 إرسال الكارت للمريض على واتساب</a>';
+      }
+      html += '<div class="actions-row">';
+      html += '<button class="btn btn-primary" onclick="copyText(\'' + escJs(magicUrl) + '\')">📋 نسخ الرابط</button>';
+      html += '<a class="btn btn-outline" href="' + escAttr(magicUrl) + '" target="_blank">👁️ معاينة الكارت</a>';
+      html += '</div>';
+      openModal(html);
+    }
+
+    function openVipPatientPortal_(token) {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.add('hidden');
+      const shell = document.getElementById('patientPortalShell');
+      shell.classList.remove('hidden');
+      shell.innerHTML = '<div class="loader" style="padding-top:90px;">⏳ جاري فتح كارت متابعة التقويم الشخصي...</div>';
+
+      google.script.run
+        .withSuccessHandler(function(info) {
+          renderVipPortalView_(info, token);
+        })
+        .withFailureHandler(function(err) {
+          shell.innerHTML = '<div class="vip-body" style="padding-top:60px;"><div class="alert-box alert-red">⚠️ ' + esc(err && err.message ? err.message : 'رابط الكارت غير صالح') + '</div></div>';
+        })
+        .getPatientPortal(token);
+    }
+
+    function renderVipPortalView_(info, token) {
+      window._vipToken = token;
+      window._vipPhotoB64 = '';
+      const pctMonth = info.treatmentMonth ? Math.min(100, Math.round((info.treatmentMonth / 18) * 100)) : 0;
+
+      let h = '<div class="vip-hero">';
+      h += '<img src="logo-emblem.png" style="width:54px;height:54px;border-radius:14px;border:1px solid rgba(255,255,255,0.25);margin-bottom:8px;" />';
+      h += '<div style="font-size:12px;opacity:0.85;">Dr. Mahmoud Azmy Orthodontics</div>';
+      h += '<div style="font-size:20px;font-weight:900;margin-top:4px;">أهلاً يا ' + esc(info.name) + ' 👋</div>';
+      h += '<div style="font-size:12.5px;opacity:0.9;margin-top:3px;">🏥 ' + esc(info.clinic) + (info.area ? ' • ' + esc(info.area) : '') + '</div>';
+      h += '</div>';
+
+      h += '<div class="vip-body">';
+
+      // كارت الميعاد الجاي
+      h += '<div class="card">';
+      h += '<div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:5px;">' + (info.isBooked ? '✅ ميعادك القادم المؤكد' : '📅 ميعادك المستهدف القادم') + '</div>';
+      if (info.nextDateArabic) {
+        h += '<div style="font-size:17px;font-weight:900;">' + esc(info.nextDateArabic) + '</div>';
+        const dTxt = info.daysLeft === 0 ? '🔥 النهارده!' : (info.daysLeft === 1 ? '⏰ بكرة' : (info.daysLeft > 1 ? 'متبقي ' + info.daysLeft + ' يوم' : 'حان موعد المتابعة'));
+        h += '<div class="card-meta">' + dTxt + ' • ' + (info.is30 ? '🔴 جلسة نص ساعة (تركيب/فك)' : '🟢 متابعة دورية (15 دقيقة)') + '</div>';
+      } else {
+        h += '<div class="card-meta">تقدر تحجز أقرب ميعاد مناسب لحضرتك من الرابط بالأسفل.</div>';
+      }
+      h += '<div class="actions-row">';
+      if (!info.isBooked && info.bookingUrl) {
+        h += '<a class="btn btn-primary" href="' + escAttr(info.bookingUrl) + '" target="_blank">📅 احجز ميعادك الآن</a>';
+      }
+      if (info.mapsUrl) {
+        h += '<a class="btn btn-outline" href="' + escAttr(info.mapsUrl) + '" target="_blank">📍 لوكيشن العيادة</a>';
+      }
+      h += '</div></div>';
+
+      // شريط رحلة العلاج + تذكير المطاط
+      if (info.treatmentMonth || info.elastics) {
+        h += '<div class="card">';
+        if (info.treatmentMonth) {
+          h += '<div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:5px;"><span>🦷 رحلة تقويمك</span><span style="color:var(--primary);">الشهر ' + info.treatmentMonth + '</span></div>';
+          h += '<div class="bar-track" style="margin-bottom:8px;"><div class="bar-fill" style="width:' + Math.max(8, pctMonth) + '%;"></div></div>';
+        }
+        if (info.elastics) {
+          h += '<div class="alert-box alert-green" style="margin-bottom:0;">🔗 تذكير المطاط الحالي (Elastics): <b>' + esc(info.elastics) + '</b> (' + esc(info.elasticsSide || 'الجهتين') + ') — الالتزام بيه بيسرّع النتيجة جداً 💪</div>';
+        }
+        h += '</div>';
+      }
+
+      // أدلة العناية
+      h += '<div class="card">';
+      h += '<div style="font-size:13px;font-weight:800;color:var(--primary);margin-bottom:8px;">📚 تعليمات وإرشادات العناية بالتقويم</div>';
+      h += '<div class="actions-row" style="margin-top:0;">';
+      h += '<a class="btn btn-purple" href="' + escAttr(info.afterBondingUrl) + '" target="_blank">🦷 تعليمات الأكل والعناية</a>';
+      h += '<a class="btn btn-outline" href="' + escAttr(info.retainerUrl) + '" target="_blank">😁 دليل المثبّت</a>';
+      h += '</div></div>';
+
+      // نموذج إبلاغ طوارئ بالصورة
+      h += '<div class="card" style="border-color:var(--red);">';
+      h += '<div style="font-size:14px;font-weight:900;color:var(--red);margin-bottom:6px;">🚨 إبلاغ عن طوارئ (براكت وقعت / سلك بيشك)</div>';
+      h += '<div style="font-size:12px;color:var(--muted);margin-bottom:10px;">ابعتلنا البلاغ (ولو حابب صوّرها بالموبايل) وهنرد عليك فوراً بأقرب ميعاد.</div>';
+      h += '<div class="field"><label>نوع المشكلة</label><select id="vipEmIssue"><option value="براكت وقعت">براكت وقعت</option><option value="سلك بيشك">سلك بيشك</option><option value="مشكلة في المثبّت">مشكلة في المثبّت</option><option value="ألم أو طوارئ أخرى">ألم أو طوارئ أخرى</option></select></div>';
+      h += '<div class="field"><label>تفاصيل إضافية (اختياري)</label><input id="vipEmNote" class="input" placeholder="مثال: البراكت اللي فوق على اليمين..." /></div>';
+      h += '<input id="vipEmFile" type="file" accept="image/*" style="display:none;" onchange="handleVipEmPhoto(this)" />';
+      h += '<div class="actions-row" style="margin-bottom:10px;">';
+      h += '<button class="btn btn-outline btn-sm" id="vipEmPhotoBtn" onclick="document.getElementById(\'vipEmFile\').click()">📸 إرفاق صورة (اختياري)</button>';
+      h += '</div>';
+      h += '<button class="btn btn-red btn-full" id="vipEmSubmitBtn" onclick="submitVipEmergencyReport()">🚨 إرسال بلاغ الطوارئ لدكتور محمود</button>';
+      h += '<div id="vipEmDone" class="alert-box alert-green hidden" style="margin-top:10px;"></div>';
+      h += '</div>';
+
+      h += '</div>';
+      document.getElementById('patientPortalShell').innerHTML = h;
+    }
+
+    function handleVipEmPhoto(inputEl) {
+      const f = inputEl.files && inputEl.files[0];
+      if (!f) return;
+      const b = document.getElementById('vipEmPhotoBtn');
+      if (b) b.textContent = '⏳ جاري تجهيز الصورة...';
+      compressImageFile_(f, 900, function(b64) {
+        window._vipPhotoB64 = b64;
+        if (b) b.textContent = '✅ تم تجهيز الصورة للإرسال';
+      });
+    }
+
+    function submitVipEmergencyReport() {
+      const btn = document.getElementById('vipEmSubmitBtn');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري إرسال البلاغ...'; }
+      google.script.run
+        .withSuccessHandler(function() {
+          if (btn) btn.classList.add('hidden');
+          const d = document.getElementById('vipEmDone');
+          if (d) {
+            d.textContent = '✅ تم استلام بلاغك بنجاح! د. محمود وفريق العيادة هيتواصلوا معاك في أقرب وقت 🦷';
+            d.classList.remove('hidden');
+          }
+        })
+        .withFailureHandler(function(err) {
+          if (btn) { btn.disabled = false; btn.textContent = '🚨 إرسال بلاغ الطوارئ لدكتور محمود'; }
+          handleErr(err);
+        })
+        .submitPatientEmergency({
+          token: window._vipToken,
+          issueType: document.getElementById('vipEmIssue').value,
+          note: document.getElementById('vipEmNote').value.trim(),
+          photoBase64: window._vipPhotoB64 || '',
+          photoMime: 'image/jpeg'
+        });
+    }
+
+    // ---------------------------------------------------------------------
+    // 5) العقل المالي — تقفيل اليوم والنِسَب والأقساط (سري للدكتور فقط)
+    // ---------------------------------------------------------------------
+    function renderFinanceDashboard_(fin) {
+      if (!fin) return '<div class="empty-box">قسم الحسابات متاح لدكتور محمود فقط.</div>';
+      const td = fin.todaySummary;
+      const mo = fin.monthSummary;
+      const pm = fin.prevMonthSummary;
+
+      let h = '<div class="fin-card">';
+      h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;">';
+      h += '<div style="font-size:13px;font-weight:800;opacity:0.92;">💵 تقفيل حسابات اليوم (' + esc(STATE.data.todayDisplay) + ')</div>';
+      h += '<button class="btn btn-outline btn-xs" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.3);" onclick="copyTodaySettlement()">📋 نسخ التقفيل</button>';
+      h += '</div>';
+      h += '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">';
+      h += '<div><div style="font-size:20px;font-weight:900;">' + td.totalPaid.toLocaleString() + '</div><div style="font-size:10.5px;opacity:0.86;">إجمالي التحصيل</div></div>';
+      h += '<div><div style="font-size:20px;font-weight:900;color:#86efac;">' + td.doctorShare.toLocaleString() + '</div><div style="font-size:10.5px;opacity:0.86;">نصيب الدكتور</div></div>';
+      h += '<div><div style="font-size:20px;font-weight:900;color:#fde68a;">' + td.clinicShare.toLocaleString() + '</div><div style="font-size:10.5px;opacity:0.86;">نصيب العيادة</div></div>';
+      h += '</div>';
+      const methodsStr = Object.keys(td.byMethod || {}).map(function(m) { return m + ': ' + td.byMethod[m].toLocaleString(); }).join(' | ');
+      if (methodsStr) h += '<div style="font-size:11px;margin-top:9px;opacity:0.9;border-top:1px solid rgba(255,255,255,0.2);padding-top:6px;">💳 ' + esc(methodsStr) + '</div>';
+      h += '</div>';
+
+      // أزرار سريعة لتسجيل دفعة أو تعديل نسب العيادات
+      h += '<div class="actions-row" style="margin-bottom:12px;">';
+      h += '<button class="btn btn-primary btn-sm" onclick="openQuickPaymentPickerModal()">➕ تسجيل دفعة جديدة</button>';
+      h += '<button class="btn btn-outline btn-sm" onclick="openClinicSharesModal()">⚙️ نسب العيادات (%)</button>';
+      h += '</div>';
+
+      // تفاصيل تحصيلات اليوم
+      if (td.items && td.items.length) {
+        h += '<div class="section-title"><span>🧾 تحصيلات اليوم (' + td.items.length + ')</span></div>';
+        td.items.forEach(function(it) {
+          h += '<div class="card" style="padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;">';
+          h += '<div><div style="font-weight:800;font-size:13.5px;">' + esc(it.name) + ' — <span style="color:var(--green);">' + it.amount.toLocaleString() + ' ج.م</span></div>';
+          h += '<div class="card-meta">' + esc(it.clinic.replace(' Dental Clinic', '')) + ' • ' + esc(it.method) + ' • نصيبك: <b>' + it.docAmt.toLocaleString() + '</b> | العيادة: ' + it.clnAmt.toLocaleString() + '</div></div>';
+          h += '<button class="btn btn-red btn-xs" onclick="onDeletePayment(\'' + escJs(it.id) + '\')">🗑️</button>';
+          h += '</div>';
+        });
+      }
+
+      // ملخص الشهر الحالي مقابل السابق
+      h += '<div class="section-title"><span>📅 الملخص الشهري (' + esc(mo.monthLabel) + ')</span></div>';
+      h += '<div class="kpi-grid">';
+      h += '<div class="kpi-card"><div class="kpi-val" style="font-size:20px;color:var(--green);">' + mo.doctorShare.toLocaleString() + '</div><div class="kpi-lbl">صافي نصيبك هذا الشهر</div></div>';
+      h += '<div class="kpi-card"><div class="kpi-val" style="font-size:20px;">' + mo.totalPaid.toLocaleString() + '</div><div class="kpi-lbl">إجمالي التحصيل (' + mo.count + ' دفعة)</div></div>';
+      h += '</div>';
+      if (pm.count > 0) {
+        h += '<div class="card" style="padding:10px 12px;font-size:12px;font-weight:700;color:var(--muted);">الشهر الماضي (' + esc(pm.monthLabel) + '): إجمالي ' + pm.totalPaid.toLocaleString() + ' ج.م — نصيبك: <b>' + pm.doctorShare.toLocaleString() + ' ج.م</b></div>';
+      }
+
+      const moClinics = Object.keys(mo.byClinic || {});
+      if (moClinics.length) {
+        h += '<div class="card">';
+        h += '<div style="font-size:12.5px;font-weight:800;color:var(--primary);margin-bottom:8px;">🏥 صافي نصيبك هذا الشهر حسب العيادة:</div>';
+        moClinics.sort(function(a, b) { return mo.byClinic[b].doctorShare - mo.byClinic[a].doctorShare; }).forEach(function(c) {
+          const item = mo.byClinic[c];
+          h += '<div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px dashed var(--border);">';
+          h += '<span><b>' + esc(c.replace(' Dental Clinic', '')) + '</b> (' + item.count + ')</span>';
+          h += '<span>إجمالي: ' + item.totalPaid.toLocaleString() + ' • نصيبك: <b style="color:var(--green);">' + item.doctorShare.toLocaleString() + '</b></span>';
+          h += '</div>';
+        });
+        h += '</div>';
+      }
+
+      // متابعة الأقساط والمتبقي
+      h += '<div class="section-title"><span>💳 متابعة الأقساط والمتبقي على المرضى</span><span class="badge b-amber">' + (fin.balancesList || []).length + '</span></div>';
+      if (!fin.balancesList || !fin.balancesList.length) {
+        h += '<div class="empty-box">لا توجد أرصدة متبقية مسجلة حالياً — سجل «إجمالي التكلفة» داخل كارت أي مريض لتتبّع أقساطه أوتوماتيك.</div>';
+      } else {
+        fin.balancesList.slice(0, 20).forEach(function(b) {
+          h += '<div class="card" style="cursor:pointer;padding:10px 12px;" onclick="openRecordPaymentModal(' + b.row + ')">';
+          h += '<div class="card-head" style="margin-bottom:2px;"><div><div class="card-name">' + esc(b.name) + '</div>';
+          h += '<div class="card-meta">' + esc(b.clinic) + ' • مدفوع ' + b.totalPaid.toLocaleString() + ' من ' + b.totalFee.toLocaleString() + '</div></div>';
+          h += '<span class="badge b-red">متبقي ' + b.remaining.toLocaleString() + ' ج</span></div></div>';
+        });
+      }
+
+      return h;
+    }
+
+    function copyTodaySettlement() {
+      const td = STATE.data.finance && STATE.data.finance.todaySummary;
+      if (!td) return;
+      let txt = '💰 تقفيل حسابات يوم ' + STATE.data.todayDisplay + ':\n\n';
+      txt += '• إجمالي التحصيل: ' + td.totalPaid.toLocaleString() + ' ج.م (' + td.count + ' حالة)\n';
+      txt += '• نصيب الدكتور: ' + td.doctorShare.toLocaleString() + ' ج.م\n';
+      txt += '• نصيب العيادة: ' + td.clinicShare.toLocaleString() + ' ج.م\n\n';
+      if (td.items && td.items.length) {
+        txt += 'التفاصيل:\n';
+        td.items.forEach(function(it, i) {
+          txt += (i + 1) + '- ' + it.name + ' (' + it.clinic.replace(' Dental Clinic', '') + '): ' + it.amount.toLocaleString() + ' ج.م (' + it.method + ')\n';
+        });
+      }
+      copyText(txt);
+    }
+
+    function openQuickPaymentPickerModal() {
+      const opts = (STATE.data.patients || []).map(function(p) {
+        return '<option value="' + p.row + '">' + esc(p.name) + ' (' + esc(p.clinic.replace(' Dental Clinic', '')) + ')</option>';
+      }).join('');
+      let html = '<div class="modal-head"><div style="font-size:15.5px;font-weight:800;">💰 تسجيل دفعة مالية</div><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div>';
+      html += '<div class="field"><label>اختر المريض</label><select id="payPickRow">' + opts + '</select></div>';
+      html += '<div class="grid-2 field">';
+      html += '<div><label>المبلغ المدفوع اليوم (ج.م)</label><input id="payAmt" class="input" type="number" inputmode="numeric" placeholder="1000" /></div>';
+      html += '<div><label>طريقة الدفع</label><select id="payMethod"><option value="كاش">كاش</option><option value="إنستاباي">إنستاباي</option><option value="فودافون كاش">فودافون كاش</option><option value="فيزا">فيزا</option></select></div>';
+      html += '</div>';
+      html += '<div class="field"><label>ملاحظة (اختياري)</label><input id="payNote" class="input" placeholder="مثال: قسط شهري / مقدم تركيب" /></div>';
+      html += '<button class="btn btn-primary btn-full" onclick="submitQuickPayment(null, this)">💾 حفظ الدفعة وحساب النسبة</button>';
+      openModal(html);
+    }
+
+    function openRecordPaymentModal(rowNum) {
+      const p = STATE.data.patients.find(function(x) { return x.row === rowNum; });
+      if (!p) return;
+      const fin = p.finance || { totalFee: 0, totalPaid: 0, remaining: 0 };
+      let html = '<div class="modal-head"><div style="font-size:15.5px;font-weight:800;">💰 حسابات: ' + esc(p.name) + '</div><button class="btn btn-outline btn-sm" onclick="openPatientModal(' + p.row + ')">رجوع</button></div>';
+      html += '<div class="alert-box alert-green">الإجمالي: <b>' + fin.totalFee.toLocaleString() + '</b> | المدفوع: <b>' + fin.totalPaid.toLocaleString() + '</b> | المتبقي: <b>' + fin.remaining.toLocaleString() + ' ج.م</b></div>';
+      html += '<div class="field"><label>إجمالي تكلفة خطة العلاج (ج.م — اختياري لتتبع الأقساط)</label><input id="payTotalFee" class="input" type="number" inputmode="numeric" value="' + (fin.totalFee || '') + '" placeholder="مثال: 25000" /></div>';
+      html += '<div class="grid-2 field">';
+      html += '<div><label>الدفعة المدفوعة اليوم (ج.م)</label><input id="payAmt" class="input" type="number" inputmode="numeric" placeholder="1000" /></div>';
+      html += '<div><label>طريقة الدفع</label><select id="payMethod"><option value="كاش">كاش</option><option value="إنستاباي">إنستاباي</option><option value="فودافون كاش">فودافون كاش</option><option value="فيزا">فيزا</option></select></div>';
+      html += '</div>';
+      html += '<div class="field"><label>ملاحظة</label><input id="payNote" class="input" placeholder="مثال: قسط شهري" /></div>';
+      html += '<button class="btn btn-primary btn-full" onclick="submitQuickPayment(' + p.row + ', this)">💾 حفظ وحساب نصيب الدكتور والعيادة</button>';
+      openModal(html);
+    }
+
+    function submitQuickPayment(fixedRow, btn) {
+      const row = fixedRow || Number(document.getElementById('payPickRow').value);
+      const amt = Number(document.getElementById('payAmt').value) || 0;
+      const totalEl = document.getElementById('payTotalFee');
+      const totalFee = totalEl ? totalEl.value.trim() : '';
+      if (amt <= 0 && totalFee === '') { showToast('⚠️ أدخل المبلغ المدفوع أو إجمالي التكلفة'); return; }
+      if (btn) btn.disabled = true;
+      showToast('⏳ جاري تسجيل الحساب...');
+      google.script.run
+        .withSuccessHandler(function() {
+          closeModal();
+          showToast('✅ تم تسجيل الدفعة وحساب النسب بنجاح');
+          loadData(false);
+        })
+        .withFailureHandler(function(err) {
+          if (btn) btn.disabled = false;
+          handleErr(err);
+        })
+        .recordPayment({
+          row: row,
+          amount: amt,
+          totalFee: totalFee !== '' ? Number(totalFee) : undefined,
+          method: document.getElementById('payMethod').value,
+          note: document.getElementById('payNote').value.trim()
+        });
+    }
+
+    function onDeletePayment(payId) {
+      if (!confirm('حذف هذه الدفعة من سجل الحسابات؟')) return;
+      showToast('⏳ جاري الحذف...');
+      google.script.run
+        .withSuccessHandler(function() {
+          showToast('✅ تم حذف الدفعة');
+          loadData(false);
+        })
+        .withFailureHandler(handleErr)
+        .deletePayment(payId);
+    }
+
+    function openClinicSharesModal() {
+      const shares = (STATE.data.finance && STATE.data.finance.clinicShares) || {};
+      let html = '<div class="modal-head"><div style="font-size:15.5px;font-weight:800;">⚙️ نسبة الدكتور (%) في كل عيادة</div><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div>';
+      (STATE.data.clinics || []).forEach(function(c, idx) {
+        const pct = shares[c.name] !== undefined ? shares[c.name] : 50;
+        html += '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px;">';
+        html += '<label style="font-size:12.5px;font-weight:700;flex:1;">' + esc(c.name.replace(' Dental Clinic', '')) + '</label>';
+        html += '<input id="cshare_' + idx + '" data-clinic="' + escAttr(c.name) + '" class="input" style="width:90px;text-align:center;" type="number" min="0" max="100" value="' + pct + '" />';
+        html += '</div>';
+      });
+      html += '<button class="btn btn-primary btn-full" onclick="submitClinicShares(this)">💾 حفظ نسب العيادات</button>';
+      openModal(html);
+    }
+
+    function submitClinicShares(btn) {
+      const shares = {};
+      (STATE.data.clinics || []).forEach(function(c, idx) {
+        const el = document.getElementById('cshare_' + idx);
+        if (el) shares[c.name] = Number(el.value) || 0;
+      });
+      if (btn) btn.disabled = true;
+      showToast('⏳ جاري حفظ النسب...');
+      google.script.run
+        .withSuccessHandler(function() {
+          closeModal();
+          showToast('✅ تم حفظ نسب العيادات بنجاح');
+          loadData(false);
+        })
+        .withFailureHandler(function(err) {
+          if (btn) btn.disabled = false;
+          handleErr(err);
+        })
+        .saveFinanceSettings({ clinicShares: shares });
     }
 
     function confirmAction(msg, fn) { if (confirm(msg)) fn(); }
