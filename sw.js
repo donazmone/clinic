@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dr-mahmoud-azmy-pwa-v2';
+const CACHE_NAME = 'dr-mahmoud-azmy-pwa-v3';
 const ASSETS = [
   './',
   './index.html',
