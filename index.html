@@ -509,6 +509,87 @@
       border-radius: 10px;
       margin: 14px 0 8px;
     }
+    /* بطاقات العيادات القادمة (مين جاي أكيد ومين لسه) */
+    .clinic-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .clinic-card-head {
+      padding: 13px 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .clinic-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .clinic-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+      align-items: center;
+    }
+    .clinic-prog {
+      height: 6px;
+      background: var(--soft);
+      border-radius: 999px;
+      margin-top: 9px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .clinic-prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), var(--primary));
+      border-radius: 999px;
+    }
+    .clinic-card-body {
+      border-top: 1px solid var(--border);
+      background: var(--soft);
+      padding: 12px 13px;
+    }
+    .roster-group-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      margin: 4px 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .roster-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 11px;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .roster-row-main { min-width: 0; flex: 1; }
+    .roster-row-name { font-size: 13.5px; font-weight: 800; }
+    .roster-row-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .roster-row-acts { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .next-clinic-hero {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(0,106,97,0.22);
+    }
+    .next-clinic-hero .hero-kicker { font-size: 11px; opacity: 0.88; font-weight: 700; }
+    .next-clinic-hero .hero-title { font-size: 16px; font-weight: 900; margin: 4px 0; }
+    .next-clinic-hero .hero-meta { font-size: 12px; opacity: 0.94; }
+
     .loader { text-align: center; padding: 40px 16px; color: var(--primary); font-weight: 800; }
     .hidden { display: none !important; }
   </style>
@@ -577,8 +658,8 @@
       <button class="nav-item" id="navPatients" onclick="switchTab('patients')">
         <span class="ico">👥</span><span>المرضى</span>
       </button>
-      <button class="nav-item hidden" id="navCalendar" onclick="switchTab('calendar')">
-        <span class="ico">📅</span><span>الجدول</span>
+      <button class="nav-item" id="navCalendar" onclick="switchTab('calendar')">
+        <span class="ico">📅</span><span>المواعيد</span>
       </button>
       <button class="nav-item hidden" id="navStats" onclick="switchTab('stats')">
         <span class="ico">📊</span><span>الملخص</span>
@@ -674,7 +755,9 @@
       clinicFilter: 'الكل',
       quickFilter: 'all',
       tasksPendingOnly: false,
-      calView: 'today',
+      calView: 'clinics',
+      schedFilter: 'all',
+      openSchedKeys: null,
       busy: false,
       smartBook: null,
       chairside: null,
@@ -734,8 +817,9 @@
       document.getElementById('appShell').classList.remove('hidden');
       document.getElementById('hdrUser').textContent = (role === 'doctor') ? 'Dr.Mahmoud Azmy' : name;
       const isDoc = role === 'doctor';
-      document.getElementById('navCalendar').classList.toggle('hidden', !isDoc);
+      document.getElementById('navCalendar').classList.remove('hidden');
       document.getElementById('navStats').classList.toggle('hidden', !isDoc);
+      STATE.calView = isDoc ? 'today' : 'clinics';
       loadData(false);
     }
 
@@ -798,8 +882,8 @@
       renderReviews();
       renderPatientChips();
       renderPatientsListOnly();
+      renderCalendar();
       if (STATE.role === 'doctor') {
-        renderCalendar();
         renderStats();
       }
     }
@@ -831,6 +915,7 @@
         html += '<button class="btn btn-outline btn-full" onclick="closeModal();switchTab(\'calendar\');STATE.calView=\'blocks\';renderCalendar();">🔒 قفل أو فتح ساعات إضافية على Cal.com</button>';
         html += '<button class="btn btn-outline btn-full" onclick="closeModal();onSendMorningReport(null)">📧 إرسال التقرير اليومي لبريد الدكتور</button>';
       }
+      html += '<button class="btn btn-outline btn-full" onclick="closeModal();switchTab('calendar');STATE.calView='clinics';renderCalendar();">🏥 جدول العيادات القادمة (مين جاي ومين لسه)</button>';
       html += '<button class="btn btn-outline btn-full" onclick="closeModal();openQuickLinksModal()">🔗 الروابط السريعة (العيادات + التعليمات)</button>';
       html += '</div>';
       openModal(html);
@@ -1044,18 +1129,29 @@
     function renderCalendar() {
       const cal = STATE.data.calendarDays || { today: [], tomorrow: [], week: [] };
       const blocks = STATE.data.blockedSlots || [];
+      const sched = STATE.data.upcomingSchedule || [];
+      const isDoc = STATE.role === 'doctor';
 
       const tPatients = cal.today.filter(function(e) { return !e.isClinicHeader; });
       const mPatients = cal.tomorrow.filter(function(e) { return !e.isClinicHeader; });
 
       let html = '<div class="chips">';
+      html += '<button class="chip ' + (STATE.calView === 'clinics' ? 'active' : '') + '" onclick="STATE.calView=\'clinics\';renderCalendar();">🏥 العيادات القادمة (' + sched.length + ')</button>';
       html += '<button class="chip ' + (STATE.calView === 'today' ? 'active' : '') + '" onclick="STATE.calView=\'today\';renderCalendar();">📅 النهارده (' + tPatients.length + ')</button>';
       html += '<button class="chip ' + (STATE.calView === 'tomorrow' ? 'active' : '') + '" onclick="STATE.calView=\'tomorrow\';renderCalendar();">📆 بكرة (' + mPatients.length + ')</button>';
       html += '<button class="chip ' + (STATE.calView === 'week' ? 'active' : '') + '" onclick="STATE.calView=\'week\';renderCalendar();">🗓️ 7 أيام</button>';
-      html += '<button class="chip ' + (STATE.calView === 'blocks' ? 'active' : '') + '" onclick="STATE.calView=\'blocks\';renderCalendar();">🔒 قفل/فتح وقت (' + blocks.length + ')</button>';
+      if (isDoc) {
+        html += '<button class="chip ' + (STATE.calView === 'blocks' ? 'active' : '') + '" onclick="STATE.calView=\'blocks\';renderCalendar();">🔒 قفل/فتح وقت (' + blocks.length + ')</button>';
+      }
       html += '</div>';
 
-      if (STATE.calView === 'blocks') {
+      if (STATE.calView === 'clinics') {
+        html += renderUpcomingClinicsRoster_(sched);
+        document.getElementById('tabCalendar').innerHTML = html;
+        return;
+      }
+
+      if (STATE.calView === 'blocks' && isDoc) {
         html += renderBlocksManager_(blocks);
         document.getElementById('tabCalendar').innerHTML = html;
         return;
@@ -1074,7 +1170,7 @@
         html += '<span>📊 ' + patientEvents.length + ' مريض (🟢 ' + c15 + ' | 🔴 ' + c30 + ') • ⏱️ ' + hrsText + '</span>';
         html += '<div style="display:flex;gap:5px;">';
         html += '<button class="btn btn-outline btn-xs" onclick="copyDaySchedule(\'' + STATE.calView + '\')">📋 نسخ الجدول</button>';
-        if (STATE.calView === 'today') {
+        if (isDoc && STATE.calView === 'today') {
           html += '<button class="btn btn-amber btn-xs" onclick="openCloseDayModal()">🏁 تقفيل اليوم</button>';
         }
         html += '</div></div>';
@@ -1102,12 +1198,16 @@
 
             if (matchedP) {
               html += '<div class="actions-row">';
-              html += '<button class="btn btn-primary btn-xs" onclick="openChairsideCheckoutModal(' + matchedP.row + ')">🪑 إنهاء الجلسة</button>';
+              if (isDoc) {
+                html += '<button class="btn btn-primary btn-xs" onclick="openChairsideCheckoutModal(' + matchedP.row + ')">🪑 إنهاء الجلسة</button>';
+              } else if (matchedP.waPhone) {
+                html += '<a class="btn btn-wa btn-xs" href="https://wa.me/' + matchedP.waPhone + '" target="_blank">📲 واتساب</a>';
+              }
               html += '<button class="btn btn-amber btn-xs" onclick="openSmartBookingModal(' + matchedP.row + ', true, \'' + escJs(ev.dateStr) + '\')">🔄 نقل</button>';
               html += '<button class="btn btn-red btn-xs" onclick="confirmAction(\'إلغاء ميعاد ' + escJs(matchedP.name) + ' ومسحه من الشيت ومن Clinics System لفتح الوقت على Cal.com؟\', function(){ quickUpdate(' + matchedP.row + ', {action:\'cancel_booked\', cancelDateFallback:\'' + escJs(ev.dateStr) + '\'}); })">❌ إلغاء</button>';
-              html += '<button class="btn btn-outline btn-xs" onclick="openPatientModal(' + matchedP.row + ')">👤</button>';
+              html += '<button class="btn btn-outline btn-xs" onclick="openPatientModal(' + matchedP.row + ')">👤 الملف</button>';
               html += '</div>';
-            } else {
+            } else if (isDoc) {
               html += '<div class="actions-row">';
               html += '<button class="btn btn-red btn-xs" onclick="onDeleteCalEvent(\'' + escJs(ev.eventId) + '\',' + ev.startMs + ',\'' + escJs(ev.dateStr) + '\',\'حذف هذا الحدث من الكالندر وفتح وقته على Cal.com؟\')">🗑️ حذف من الكالندر</button>';
               html += '</div>';
@@ -1117,6 +1217,227 @@
         });
       }
       document.getElementById('tabCalendar').innerHTML = html;
+    }
+
+    // =====================================================================
+    // 🏥 عرض العيادات القادمة — عيادة إيه ومين جاي أكيد ومين لسه ما حجزش
+    // =====================================================================
+    function formatDaysFromNow_(days) {
+      if (days <= 0) return '🔥 النهارده';
+      if (days === 1) return '⏰ بكرة';
+      if (days === 2) return 'بعد بكرة';
+      if (days <= 10) return 'بعد ' + days + ' أيام';
+      return 'بعد ' + days + ' يوم';
+    }
+
+    function toggleSchedCard(key) {
+      if (!STATE.openSchedKeys) STATE.openSchedKeys = {};
+      STATE.openSchedKeys[key] = !STATE.openSchedKeys[key];
+      renderCalendar();
+    }
+
+    function renderUpcomingClinicsRoster_(sched) {
+      if (!sched || !sched.length) {
+        return '<div class="empty-box">لا توجد عيادات مجدولة خلال الـ 30 يوم القادمة</div>';
+      }
+
+      // فتح أقرب عيادتين تلقائياً أول مرة
+      if (STATE.openSchedKeys === null) {
+        STATE.openSchedKeys = {};
+        sched.slice(0, 2).forEach(function(d) {
+          STATE.openSchedKeys[d.dateStr + '|' + d.clinic] = true;
+        });
+      }
+
+      // بطاقة بارزة لأقرب عيادة جاية
+      const nextC = sched[0];
+      let html = '<div class="next-clinic-hero">';
+      html += '<div class="hero-kicker">🏥 العيادة الجاية الأقرب (' + formatDaysFromNow_(nextC.daysFromNow) + ')</div>';
+      html += '<div class="hero-title">' + esc(nextC.title) + '</div>';
+      html += '<div class="hero-meta">📅 ' + esc(nextC.dayLabel) + ' &nbsp;•&nbsp; ✅ جاي أكيد: <b>' + nextC.confirmed.length + '</b> &nbsp;|&nbsp; ⏳ لسه: <b>' + nextC.pending.length + '</b></div>';
+      html += '</div>';
+
+      // فلاتر سريعة للعيادات القادمة
+      const seenClinics = [];
+      sched.forEach(function(d) {
+        if (seenClinics.indexOf(d.clinic) === -1) seenClinics.push(d.clinic);
+      });
+      const sf = STATE.schedFilter || 'all';
+      html += '<div class="chips">';
+      html += '<button class="chip ' + (sf === 'all' ? 'active' : '') + '" onclick="STATE.schedFilter=\'all\';renderCalendar();">الكل (' + sched.length + ')</button>';
+      html += '<button class="chip ' + (sf === 'week' ? 'active' : '') + '" onclick="STATE.schedFilter=\'week\';renderCalendar();">🗓️ الـ 7 أيام الجاية</button>';
+      html += '<button class="chip ' + (sf === 'has_pending' ? 'active' : '') + '" onclick="STATE.schedFilter=\'has_pending\';renderCalendar();">⏳ فيها ناس لسه ما حجزتش</button>';
+      seenClinics.forEach(function(cName) {
+        const shortC = cName.replace(' Dental Clinic', '').replace('سرور لطب الأسنان • ', 'سرور ');
+        html += '<button class="chip ' + (sf === cName ? 'active' : '') + '" onclick="STATE.schedFilter=\'' + escJs(cName) + '\';renderCalendar();">' + esc(shortC) + '</button>';
+      });
+      html += '</div>';
+
+      const filtered = sched.filter(function(d) {
+        if (sf === 'week') return d.daysFromNow <= 7;
+        if (sf === 'has_pending') return d.pending.length > 0;
+        if (sf !== 'all') return d.clinic === sf;
+        return true;
+      });
+
+      if (!filtered.length) {
+        html += '<div class="empty-box">لا توجد عيادات مطابقة لهذا الفلتر 👍</div>';
+        return html;
+      }
+
+      filtered.forEach(function(day) {
+        const key = day.dateStr + '|' + day.clinic;
+        const isOpen = Boolean(STATE.openSchedKeys && STATE.openSchedKeys[key]);
+        const cCount = day.confirmed.length;
+        const pCount = day.pending.length;
+        const totalExpected = cCount + pCount;
+        const pct = totalExpected > 0 ? Math.round((cCount / totalExpected) * 100) : 0;
+
+        html += '<div class="clinic-card">';
+        html += '<div class="clinic-card-head" onclick="toggleSchedCard(\'' + escJs(key) + '\')">';
+        html += '<div class="clinic-card-top">';
+        html += '<div>';
+        html += '<div class="card-name">🏥 ' + esc(day.title) + '</div>';
+        html += '<div class="card-meta">📅 ' + esc(day.dayLabel) + (day.area ? ' • 📍 ' + esc(day.area) : '') + '</div>';
+        html += '</div>';
+        html += '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">';
+        html += '<span class="badge ' + (day.daysFromNow <= 2 ? 'b-red' : 'b-gray') + '">' + formatDaysFromNow_(day.daysFromNow) + '</span>';
+        html += '<span style="font-size:11px;color:var(--muted);font-weight:800;">' + (isOpen ? '▲ إخفاء' : '▼ تفاصيل') + '</span>';
+        html += '</div></div>';
+
+        html += '<div class="clinic-pills">';
+        html += '<span class="badge b-green">✅ جاي أكيد: ' + cCount + '</span>';
+        if (pCount > 0) {
+          html += '<span class="badge b-amber">⏳ لسه ما حجزش: ' + pCount + '</span>';
+        } else if (cCount > 0) {
+          html += '<span class="badge b-green">🎉 الكل حاجز</span>';
+        } else {
+          html += '<span class="badge b-gray">لا يوجد مستحقين</span>';
+        }
+        if (totalExpected > 0) {
+          html += '<span style="font-size:11px;color:var(--muted);font-weight:700;margin-right:auto;">اكتمال الحجز: ' + pct + '%</span>';
+        }
+        html += '</div>';
+
+        if (totalExpected > 0) {
+          html += '<div class="clinic-prog"><div class="clinic-prog-fill" style="width:' + pct + '%;"></div></div>';
+        }
+        html += '</div>'; // end head
+
+        if (isOpen) {
+          html += '<div class="clinic-card-body">';
+
+          // أولاً: قائمة اللي جاي أكيد (حاجز)
+          html += '<div class="roster-group-title" style="color:var(--green-txt);">';
+          html += '<span>✅ جاي أكيد (' + cCount + ')</span>';
+          if (cCount > 0) {
+            html += '<button class="btn btn-outline btn-xs" onclick="copyClinicConfirmed(\'' + escJs(key) + '\')">📋 نسخ الحاضرين</button>';
+          }
+          html += '</div>';
+
+          if (!cCount) {
+            html += '<div class="empty-box" style="padding:11px;margin-bottom:10px;font-size:12px;">مفيش حد حجز لليوم ده لسه</div>';
+          } else {
+            day.confirmed.forEach(function(item) {
+              const clickRow = item.patientRow ? ' style="cursor:pointer;" onclick="openPatientModal(' + item.patientRow + ')"' : '';
+              html += '<div class="roster-row">';
+              html += '<div class="roster-row-main"' + clickRow + '>';
+              html += '<div class="roster-row-name">' + (item.is30 ? '🔴 ' : '🟢 ') + esc(item.name) + (item.unmatched ? ' <span class="badge b-red" style="font-size:10px;">⚠️ مراجعة</span>' : '') + '</div>';
+              html += '<div class="roster-row-sub">🕒 ' + esc(item.time) + (item.endTime ? ' – ' + esc(item.endTime) : '') + ' (' + item.duration + ' د) • ' + esc(item.source) + '</div>';
+              html += '</div>';
+              html += '<div class="roster-row-acts">';
+              if (item.waPhone) {
+                html += '<a class="btn btn-wa btn-xs" href="https://wa.me/' + item.waPhone + '" target="_blank">📲</a>';
+              }
+              if (item.patientRow) {
+                html += '<button class="btn btn-outline btn-xs" onclick="openPatientModal(' + item.patientRow + ')">👤</button>';
+              }
+              html += '</div></div>';
+            });
+          }
+
+          // ثانياً: قائمة اللي لسه ما حجزش
+          html += '<div class="roster-group-title" style="color:var(--amber-txt);margin-top:12px;">';
+          html += '<span>⏳ لسه ما حجزش (' + pCount + ')</span>';
+          if (pCount > 0) {
+            html += '<button class="btn btn-outline btn-xs" onclick="copyClinicPending(\'' + escJs(key) + '\')">📋 نسخ المتبقيين</button>';
+          }
+          html += '</div>';
+
+          if (!pCount) {
+            html += '<div class="empty-box" style="padding:11px;font-size:12px;">🎉 كل المرضى المستحقين لليوم ده حجزوا بالفعل!</div>';
+          } else {
+            day.pending.forEach(function(pt) {
+              html += '<div class="roster-row">';
+              html += '<div class="roster-row-main" style="cursor:pointer;" onclick="openPatientModal(' + pt.row + ')">';
+              html += '<div class="roster-row-name">' + (pt.is30 ? '🔴 ' : '🟢 ') + esc(pt.name) + (pt.isOverdue ? ' <span class="badge b-red" style="font-size:10px;">متأخر ' + pt.daysLate + ' ي</span>' : '') + '</div>';
+              html += '<div class="roster-row-sub">' + (pt.is30 ? 'نص ساعة (30 د)' : 'متابعة (15 د)') + (pt.phone ? ' • ' + esc(pt.phone) : ' • تواصل عبر السكرتيرة') + '</div>';
+              html += '</div>';
+              html += '<div class="roster-row-acts">';
+              if (pt.waReminderUrl) {
+                html += '<a class="btn btn-wa btn-xs" href="' + pt.waReminderUrl + '" target="_blank">📲 تذكير</a>';
+              }
+              html += '<button class="btn btn-primary btn-xs" onclick="openSmartBookingModal(' + pt.row + ', false, \'\', \'' + escJs(day.dateStr) + '\')">📅 حجز</button>';
+              html += '</div></div>';
+            });
+
+            // زرار استعجال السكرتيرة مباشرة بقائمة اللي لسه ما حجزوش بس
+            if (day.secretaryWa) {
+              const secUrl = buildSecretaryFollowupWa_(day);
+              html += '<div class="actions-row" style="margin-top:8px;">';
+              html += '<a class="btn btn-wa btn-sm" href="' + secUrl + '" target="_blank">📲 استعجال سكرتيرة العيادة باللي لسه ما حجزش (' + pCount + ')</a>';
+              html += '</div>';
+            }
+          }
+
+          html += '</div>'; // end body
+        }
+        html += '</div>'; // end clinic-card
+      });
+
+      return html;
+    }
+
+    function findScheduleDayByKey_(key) {
+      return (STATE.data.upcomingSchedule || []).find(function(d) {
+        return (d.dateStr + '|' + d.clinic) === key;
+      }) || null;
+    }
+
+    function copyClinicConfirmed(key) {
+      const day = findScheduleDayByKey_(key);
+      if (!day) return;
+      let txt = '✅ المؤكد حضورهم — ' + day.title + ' (' + day.dayLabel + ') — الإجمالي ' + day.confirmed.length + ':\n\n';
+      day.confirmed.forEach(function(item, i) {
+        txt += (i + 1) + '- ' + (item.is30 ? '🔴' : '🟢') + ' ' + item.time + ' — ' + item.name + ' (' + item.duration + ' د)\n';
+      });
+      copyText(txt);
+    }
+
+    function copyClinicPending(key) {
+      const day = findScheduleDayByKey_(key);
+      if (!day) return;
+      const greens = day.pending.filter(function(p) { return !p.is30; });
+      const reds = day.pending.filter(function(p) { return p.is30; });
+      let txt = '⏳ المرضى اللي لسه ما حجزوش — ' + day.clinic + ' (' + day.dayLabel + ') — الإجمالي ' + day.pending.length + ':\n\n';
+      txt += '🟢 متابعة 15 د (' + greens.length + '):\n';
+      txt += greens.length ? greens.map(function(p, i) { return (i + 1) + '- ' + p.name; }).join('\n') : 'لا يوجد';
+      txt += '\n\n🔴 جلسة نص ساعة 30 د (' + reds.length + '):\n';
+      txt += reds.length ? reds.map(function(p, i) { return (i + 1) + '- ' + p.name; }).join('\n') : 'لا يوجد';
+      if (day.bookingUrl) txt += '\n\n🔗 رابط الحجز:\n' + day.bookingUrl;
+      copyText(txt);
+    }
+
+    function buildSecretaryFollowupWa_(day) {
+      const greens = day.pending.filter(function(p) { return !p.is30; });
+      const reds = day.pending.filter(function(p) { return p.is30; });
+      let msg = 'مساء الخير، بخصوص عيادة ' + day.clinic + ' يوم ' + day.dayLabel + ' — دول الحالات اللي لسه ما حجزوش ميعادهم حتى الآن (' + day.pending.length + ' حالة):\n\n';
+      msg += '🟢 متابعة — 15 دقيقة (' + greens.length + '):\n';
+      msg += greens.length ? greens.map(function(p, i) { return (i + 1) + '- ' + p.name; }).join('\n') : 'لا يوجد';
+      msg += '\n\n🔴 جلسة نص ساعة — تركيب/فك تقويم (' + reds.length + '):\n';
+      msg += reds.length ? reds.map(function(p, i) { return (i + 1) + '- ' + p.name; }).join('\n') : 'لا يوجد';
+      if (day.bookingUrl) msg += '\n\n🔗 رابط الحجز الموحّد للعيادة:\n' + day.bookingUrl;
+      return 'https://wa.me/' + day.secretaryWa + '?text=' + encodeURIComponent(msg);
     }
 
     function copyDaySchedule(which) {
@@ -1244,14 +1565,16 @@
     // =====================================================================
     // 🎯 مودال الحجز والنقل الذكي بالخانات الفاضية (Smart Visual Slot Picker)
     // =====================================================================
-    function openSmartBookingModal(rowNum, isReschedule, oldDateFallback) {
+    function openSmartBookingModal(rowNum, isReschedule, oldDateFallback, forcedDate) {
       const p = STATE.data.patients.find(function(x) { return x.row === rowNum; });
       if (!p) return;
 
       const clinicDays = (STATE.data.clinicUpcomingDays && STATE.data.clinicUpcomingDays[p.clinic]) || [];
-      const defaultDate = (clinicDays.length && !isReschedule)
-        ? clinicDays[0].dateStr
-        : (p.bookedDate || (clinicDays.length ? clinicDays[0].dateStr : STATE.data.todayStr));
+      const defaultDate = forcedDate
+        ? forcedDate
+        : ((clinicDays.length && !isReschedule)
+          ? clinicDays[0].dateStr
+          : (p.bookedDate || (clinicDays.length ? clinicDays[0].dateStr : STATE.data.todayStr)));
 
       STATE.smartBook = {
         patient: p,
