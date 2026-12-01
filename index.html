@@ -374,15 +374,16 @@
     /* الزر العائم السريع FAB */
     .fab {
       position: fixed;
-      bottom: calc(76px + env(safe-area-inset-bottom));
-      left: 16px;
-      width: 52px;
-      height: 52px;
+      bottom: calc(68px + env(safe-area-inset-bottom));
+      left: 10px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
       border: none;
-      font-size: 22px;
+      font-size: 19px;
+      opacity: 0.92;
       font-weight: 900;
       cursor: pointer;
       z-index: 35;
@@ -1193,8 +1194,9 @@
     function openFabMenu() {
       let html = '<div class="modal-head"><div style="font-size:16px;font-weight:800;">⚡ إجراءات سريعة</div><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div>';
       html += '<div style="display:flex;flex-direction:column;gap:9px;">';
-      html += '<button class="btn btn-purple btn-full" onclick="closeModal();openVoiceAssistantModal()">🎙️ المساعد الصوتي الذكي (Voice-to-Action)</button>';
+      html += '<button class="btn btn-purple btn-full" onclick="closeModal();openVoiceAssistantModal()">🎙️ Gemini Voice — المساعد الصوتي الذكي</button>';
       if (STATE.role === 'doctor') {
+        html += '<button class="btn btn-blue btn-full" onclick="closeModal();openDrivePhotosSyncModal()">📸 مزامنة صور المرضى من Google Drive</button>';
         html += '<button class="btn btn-primary btn-full" onclick="closeModal();switchTab(\'stats\');STATE.statsView=\'planner\';renderStats();">⏱️ مخطط ساعات Cal.com (قاعدة الهارموني)</button>';
         html += '<button class="btn btn-green btn-full" onclick="closeModal();switchTab(\'stats\');STATE.statsView=\'finance\';renderStats();">💰 الحسابات وتقفيل العيادة اليوم</button>';
       }
@@ -1892,6 +1894,13 @@
       }
       html += '<button class="btn btn-outline btn-sm" onclick="onSendEveningPrepNow(this)">📧 جرّب إرسال تحضير بكرة الآن</button>';
       html += '</div></div>';
+
+      // بطاقة مزامنة صور المرضى من Drive + Gemini Voice
+      html += '<div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">';
+      html += '<div><div style="font-weight:800;font-size:13px;">📸 صور الحالات على Google Drive (Orthodontics)</div>';
+      html += '<div class="card-meta">سحب تلقائي لصور كل مريض وربطها بكارته في التطبيق بدون نقل ملفات.</div></div>';
+      html += '<button class="btn btn-blue btn-sm" onclick="openDrivePhotosSyncModal()">🔄 مزامنة الصور الآن</button>';
+      html += '</div>';
 
       // نسبة إشغال كل عيادة (Occupancy %)
       const occData = STATE.data.occupancy || { upcoming30: [], past30: [] };
@@ -3216,21 +3225,60 @@
     }
 
     // ---------------------------------------------------------------------
-    // 1) المساعد الصوتي الذكي (Voice-to-Action)
+    // 1) Gemini Voice — المساعد الصوتي الذكي (تسجيل صوتي مباشر لـ Gemini + إملاء)
     // ---------------------------------------------------------------------
+    let _geminiRec = null;
+    let _geminiChunks = [];
+    let _geminiStream = null;
+    let _geminiRecMime = 'audio/webm';
+    let _geminiRecording = false;
+
+    function stopGeminiRecCleanup_() {
+      _geminiRecording = false;
+      try { if (_geminiRec && _geminiRec.state !== 'inactive') _geminiRec.stop(); } catch (e) {}
+      try { if (_geminiStream) _geminiStream.getTracks().forEach(function(t) { t.stop(); }); } catch (e) {}
+      _geminiRec = null;
+      _geminiStream = null;
+      _geminiChunks = [];
+    }
+
     function openVoiceAssistantModal() {
+      stopGeminiRecCleanup_();
       STATE.voiceParsed = null;
       renderVoiceAssistantModal_('');
     }
 
     function renderVoiceAssistantModal_(transcriptVal) {
       const vp = STATE.voiceParsed;
-      const aiLabel = (STATE.data && STATE.data.hasGeminiKey) ? 'مدعوم بـ Gemini AI ✨' : 'المحلل الذكي المدمج ⚡';
+      const hasGem = Boolean(STATE.data && STATE.data.hasGeminiKey);
 
-      let html = '<div class="modal-head"><div style="font-size:15.5px;font-weight:800;">🎙️ المساعد الصوتي الذكي</div><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div>';
-      html += '<div style="text-align:center;font-size:11.5px;color:var(--muted);margin-bottom:6px;">' + aiLabel + ' — اتكلم جملة واحدة طبيعية بعد الجلسة وأنا هظبط الشيت والخريطة والحسابات!</div>';
-      html += '<button id="voiceBigMic" class="voice-mic-btn" onclick="startSmartVoiceCapture()">🎙️</button>';
-      html += '<div class="field"><textarea id="voiceTextInput" class="input" rows="3" placeholder="مثال: سارة في سرور ركبلها 16x22 نايتي فوق، والمرة الجاية نص ساعة عشان Lower Bonding ودفع 1500 كاش">' + esc(transcriptVal || (vp ? vp.transcript : '')) + '</textarea></div>';
+      let html = '<div class="modal-head"><div style="font-size:15.5px;font-weight:800;">🎙️ Gemini Voice — المساعد الصوتي</div>';
+      html += '<div style="display:flex;gap:5px;">';
+      if (STATE.role === 'doctor') {
+        html += '<button class="btn ' + (hasGem ? 'btn-green' : 'btn-amber') + ' btn-xs" onclick="openGeminiKeyModal()">' + (hasGem ? '✨ Gemini مفعّل' : '🔑 ربط Gemini') + '</button>';
+      }
+      html += '<button class="btn btn-outline btn-sm" onclick="stopGeminiRecCleanup_();closeModal()">✕</button></div></div>';
+
+      if (hasGem) {
+        html += '<div class="alert-box alert-green" style="font-size:11.5px;margin-bottom:8px;">✨ <b>Gemini Voice شغّال!</b> اضغط المايك واتكلم براحتك بالعامية المصرية + مصطلحات التقويم الإنجليزية (سلك، بوند، إلاستكس، دفعة)، واضغط تاني للإرسال.</div>';
+      } else {
+        html += '<div class="alert-box alert-amber" style="font-size:11.5px;margin-bottom:8px;">⚡ شغّال حالياً على <b>المحلل المدمج</b>. فعّل <b>Gemini Voice</b> بمفتاح مجاني من زر <b>🔑 ربط Gemini</b> فوق عشان يسمع صوتك مباشرة ويفهم المصطلحات الإنجليزية بدقة 100%!</div>';
+      }
+
+      const recBtnCls = _geminiRecording ? 'voice-mic-btn recording' : 'voice-mic-btn';
+      const recIcon = _geminiRecording ? '⏹️' : '🎙️';
+      const recHint = _geminiRecording
+        ? '🔴 جاري التسجيل لـ Gemini Voice... اضغط للإيقاف والتحليل'
+        : (hasGem ? 'اضغط للتسجيل الصوتي المباشر لـ Gemini' : 'اضغط للإملاء الصوتي');
+
+      html += '<button id="voiceBigMic" class="' + recBtnCls + '" onclick="' + (hasGem ? 'toggleGeminiAudioRecording()' : 'startSmartVoiceCapture()') + '">' + recIcon + '</button>';
+      html += '<div id="voiceRecStatus" style="text-align:center;font-size:11.5px;font-weight:800;color:' + (_geminiRecording ? 'var(--red)' : 'var(--muted)') + ';margin-bottom:8px;">' + recHint + '</div>';
+
+      if (hasGem) {
+        html += '<div style="text-align:center;margin-bottom:8px;"><button class="btn btn-outline btn-xs" onclick="startSmartVoiceCapture()">🗣️ أو استخدم الإملاء السريع للنص</button></div>';
+      }
+
+      html += '<div class="field"><textarea id="voiceTextInput" class="input" rows="3" placeholder="مثال: سارة في سرور ركبلها 16x22 نايتي فوق، والمرة الجاية نص ساعة عشان Lower Bonding ودفعت 1500 إنستاباي">' + esc(transcriptVal || (vp ? vp.transcript : '')) + '</textarea></div>';
       html += '<button class="btn btn-primary btn-full" style="margin-bottom:12px;" onclick="analyzeVoiceCommandNow(this)">✨ تحليل الجملة وتجهيز التنفيذ</button>';
 
       if (vp) {
@@ -3240,7 +3288,16 @@
         const steps = ['Alignment', 'Leveling', 'Upper Bonding', 'Lower Bonding', 'Space Closure', 'Finishing', 'Debonding', 'Bracket/Wire Emergency'];
 
         html += '<div class="sub-box" style="border-color:var(--primary);">';
-        html += '<div style="font-size:12.5px;font-weight:800;color:var(--primary);margin-bottom:8px;">📋 مراجعة وتأكيد التنفيذ (' + esc(vp.source) + ')</div>';
+        html += '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;">';
+        html += '<span style="font-size:12.5px;font-weight:800;color:var(--primary);">📋 مراجعة التنفيذ (' + esc(vp.source) + ')</span>';
+        if (vp.summaryAr) {
+          html += '<button class="btn btn-outline btn-xs" onclick="speakArabicSummary_(\'' + escJs(vp.summaryAr) + '\')">🔊 اسمع</button>';
+        }
+        html += '</div>';
+        if (vp.summaryAr) {
+          html += '<div style="font-size:11.5px;background:var(--primary-light);color:var(--primary);padding:7px 9px;border-radius:9px;margin-bottom:8px;font-weight:700;">💡 ' + esc(vp.summaryAr) + '</div>';
+        }
+
         html += '<div class="field"><label>المريض المستهدف</label><select id="vpRow">' + (vp.patientRow ? '' : '<option value="0">— اختر المريض —</option>') + pOpts + '</select></div>';
         html += '<div class="grid-2 field">';
         html += '<div><label>الخطوة اليوم</label><select id="vpStep">';
@@ -3280,6 +3337,139 @@
       }
 
       openModal(html);
+    }
+
+    function openGeminiKeyModal() {
+      const hasGem = Boolean(STATE.data && STATE.data.hasGeminiKey);
+      let html = '<div class="modal-head"><div style="font-size:15.5px;font-weight:800;">🔑 تفعيل Gemini Voice AI</div><button class="btn btn-outline btn-sm" onclick="openVoiceAssistantModal()">رجوع</button></div>';
+      html += '<div class="sub-box" style="font-size:12px;line-height:1.65;">';
+      html += '<b>إزاي تجيب مفتاح Gemini المجاني في 15 ثانية:</b><br>';
+      html += '1- افتح <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--primary);font-weight:800;">aistudio.google.com/apikey</a><br>';
+      html += '2- اضغط <b>Create API Key</b> وانسخ المفتاح (يبدأ بـ <code>AIza</code>)<br>';
+      html += '3- الصقه هنا تحت — هيُحفظ بسرية في Google Apps Script ويشغّل التسجيل الصوتي المباشر بـ Gemini فوراً!';
+      html += '</div>';
+      html += '<div class="field"><label>مفتاح Gemini API Key</label><input id="geminiKeyInput" class="input" type="password" style="direction:ltr;" placeholder="AIzaSy..." /></div>';
+      html += '<button class="btn btn-primary btn-full" onclick="submitGeminiKey(false, this)">✨ حفظ واختبار Gemini Voice</button>';
+      if (hasGem) {
+        html += '<button class="btn btn-red btn-full" style="margin-top:8px;" onclick="submitGeminiKey(true, this)">🗑️ حذف المفتاح</button>';
+      }
+      openModal(html);
+    }
+
+    function submitGeminiKey(removeKey, btn) {
+      const val = removeKey ? '' : (document.getElementById('geminiKeyInput').value || '').trim();
+      if (!removeKey && !val) { showToast('⚠️ الصق مفتاح Gemini API أولاً'); return; }
+      if (removeKey && !confirm('حذف مفتاح Gemini والعودة للمحلل المدمج؟')) return;
+      if (btn) btn.disabled = true;
+      showToast(removeKey ? '⏳ جاري الحذف...' : '⏳ جاري اختبار الاتصال بـ Gemini AI...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          if (btn) btn.disabled = false;
+          if (removeKey) {
+            if (STATE.data) STATE.data.hasGeminiKey = false;
+            showToast('✅ تم حذف المفتاح');
+            openVoiceAssistantModal();
+            return;
+          }
+          if (res && res.connected) {
+            if (STATE.data) STATE.data.hasGeminiKey = true;
+            showToast(res.message || '✨ تم تفعيل Gemini Voice بنجاح!');
+            openVoiceAssistantModal();
+          } else {
+            showToast('⚠️ ' + ((res && res.error) ? res.error : 'المفتاح غير صالح'));
+          }
+        })
+        .withFailureHandler(function(err) {
+          if (btn) btn.disabled = false;
+          handleErr(err);
+        })
+        .saveGeminiApiKey(val);
+    }
+
+    function toggleGeminiAudioRecording() {
+      if (_geminiRecording) {
+        const stEl = document.getElementById('voiceRecStatus');
+        if (stEl) stEl.textContent = '⏳ جاري إرسال الصوت لـ Gemini Voice للتحليل...';
+        try { if (_geminiRec && _geminiRec.state !== 'inactive') _geminiRec.stop(); } catch (e) {}
+        _geminiRecording = false;
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+        showToast('⚠️ التسجيل الصوتي المباشر غير مدعوم هنا — تم التحويل للإملاء السريع');
+        startSmartVoiceCapture();
+        return;
+      }
+
+      navigator.mediaDevices.getUserMedia({ audio: true })
+        .then(function(stream) {
+          _geminiStream = stream;
+          _geminiChunks = [];
+          const prefs = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg'];
+          _geminiRecMime = '';
+          for (let i = 0; i < prefs.length; i++) {
+            if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(prefs[i])) {
+              _geminiRecMime = prefs[i];
+              break;
+            }
+          }
+          _geminiRec = _geminiRecMime ? new MediaRecorder(stream, { mimeType: _geminiRecMime }) : new MediaRecorder(stream);
+          _geminiRecMime = _geminiRec.mimeType || _geminiRecMime || 'audio/mp4';
+
+          _geminiRec.ondataavailable = function(ev) {
+            if (ev.data && ev.data.size > 0) _geminiChunks.push(ev.data);
+          };
+          _geminiRec.onstop = function() {
+            const chunks = _geminiChunks.slice();
+            const mime = (_geminiRecMime || 'audio/mp4').split(';')[0];
+            try { stream.getTracks().forEach(function(t) { t.stop(); }); } catch (e) {}
+            _geminiStream = null;
+            _geminiRec = null;
+            _geminiChunks = [];
+            if (!chunks.length) { showToast('⚠️ لم يتم التقاط صوت'); renderVoiceAssistantModal_(''); return; }
+
+            const blob = new Blob(chunks, { type: mime });
+            const reader = new FileReader();
+            reader.onloadend = function() {
+              const b64 = String(reader.result || '');
+              showToast('✨ Gemini Voice بيسمع صوتك ويحلله...');
+              google.script.run
+                .withSuccessHandler(function(res) {
+                  STATE.voiceParsed = res;
+                  renderVoiceAssistantModal_(res.transcript || '');
+                  showToast(res.patientRow ? ('✨ تم التعرف على: ' + res.patientName) : '✅ تم التفريغ — اختر اسم المريض');
+                })
+                .withFailureHandler(function(err) {
+                  renderVoiceAssistantModal_('');
+                  handleErr(err);
+                })
+                .parseVoiceAudio({ audioBase64: b64, mimeType: mime });
+            };
+            reader.readAsDataURL(blob);
+          };
+
+          _geminiRec.start();
+          _geminiRecording = true;
+          const btn = document.getElementById('voiceBigMic');
+          if (btn) { btn.classList.add('recording'); btn.textContent = '⏹️'; }
+          const stEl = document.getElementById('voiceRecStatus');
+          if (stEl) { stEl.style.color = 'var(--red)'; stEl.textContent = '🔴 جاري التسجيل لـ Gemini Voice... اتكلم واضغط ⏹️ لما تخلص'; }
+          showToast('🎙️ اتكلم الآن — واضغط ⏹️ عند الانتهاء');
+        })
+        .catch(function() {
+          showToast('⚠️ يرجى السماح بإذن الميكروفون للتطبيق من إعدادات المتصفح');
+        });
+    }
+
+    function speakArabicSummary_(txt) {
+      if (!txt || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(txt);
+        u.lang = 'ar-EG';
+        u.rate = 1.0;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
     }
 
     function startSmartVoiceCapture() {
@@ -3364,6 +3554,123 @@
           handleErr(err);
         })
         .executeVoiceAction(payload);
+    }
+
+    // ---------------------------------------------------------------------
+    // V6.4: مودال مزامنة صور المرضى التلقائية من فولدر Orthodontics على Drive
+    // ---------------------------------------------------------------------
+    let _driveSyncStats = null;
+
+    function openDrivePhotosSyncModal() {
+      _driveSyncStats = { running: false, totalAdded: 0, batches: 0, lastRes: null };
+      renderDrivePhotosSyncModal_();
+    }
+
+    function renderDrivePhotosSyncModal_() {
+      const st = _driveSyncStats || { running: false, totalAdded: 0, batches: 0, lastRes: null };
+      const res = st.lastRes;
+
+      let html = '<div class="modal-head"><div style="font-size:15.5px;font-weight:800;">📸 مزامنة صور المرضى من Drive</div><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div>';
+      html += '<div class="sub-box" style="font-size:12px;line-height:1.6;">';
+      html += 'يمسح فولدر <b>Orthodontics</b> (بما فيه <code>New Waiting</code> و <code>Aligners</code> و <code>Growth</code> و <code>Dental</code>) ويستبعد <code>Work</code> و <code>Dismissed</code> — يطابق اسم كل مريض وعيادته أوتوماتيك ويسجّل صوره في التطبيق بدون نقل ولا تكرار أي ملف.';
+      html += '</div>';
+
+      if (st.running) {
+        html += '<div class="loader" style="padding:20px;">⏳ جاري فحص فولدرات Drive وربط الصور (دفعة #' + (st.batches + 1) + ')...<br><span style="font-size:12px;color:var(--muted);">' + (st.totalAdded ? ('تمت إضافة ' + st.totalAdded + ' صورة حتى الآن...') : 'انتظر ثواني قليلة...') + '</span></div>';
+      } else {
+        html += '<button class="btn btn-primary btn-full" style="margin-bottom:10px;" onclick="runDrivePhotosSyncBatch(true)">🔄 ابدأ المزامنة التلقائية الآن</button>';
+      }
+
+      if (res) {
+        html += '<div class="alert-box ' + (res.done ? 'alert-green' : 'alert-amber') + '">';
+        html += '<b>' + (res.done ? '✅ اكتملت المزامنة بنجاح!' : '⏳ تم جزء ومتبقي ' + res.remainingFolders + ' فولدر...') + '</b><br>';
+        html += '• فولدرات مرضى تم فحصها: <b>' + res.totalCandidateFolders + '</b><br>';
+        html += '• فولدرات اتطابقت تلقائياً: <b>' + res.matchedFoldersCount + '</b><br>';
+        html += '• صور جديدة أُضيفت للأبلكيشن: <b>' + st.totalAdded + '</b> صورة';
+        html += '</div>';
+
+        if (!res.done && !st.running) {
+          html += '<button class="btn btn-amber btn-full" style="margin-bottom:10px;" onclick="runDrivePhotosSyncBatch(false)">⏭️ استكمال باقي الفولدرات (' + res.remainingFolders + ')</button>';
+        }
+
+        if (res.matchedSummary && res.matchedSummary.length) {
+          html += '<div class="sub-box" style="font-size:11.5px;">';
+          html += '<div style="font-weight:800;color:var(--green-txt);margin-bottom:5px;">✅ حالات أُضيفت صورها في الدفعة الأخيرة:</div>';
+          res.matchedSummary.forEach(function(m) {
+            html += '<div>• <b>' + esc(m.patientName) + '</b> (' + esc(m.clinic.replace(' Dental Clinic', '')) + ') ← +' + m.added + ' صورة</div>';
+          });
+          html += '</div>';
+        }
+
+        if (res.unmatchedFolders && res.unmatchedFolders.length) {
+          const pOpts = (STATE.data.patients || []).map(function(p) {
+            return '<option value="' + p.row + '">' + esc(p.name) + ' (' + esc(p.clinic.replace(' Dental Clinic', '')) + ')</option>';
+          }).join('');
+          html += '<div class="section-title" style="margin-top:8px;"><span>🔗 فولدرات لم تتطابق تلقائياً (' + res.unmatchedTotal + ')</span></div>';
+          html += '<div style="font-size:11px;color:var(--muted);margin-bottom:6px;">لو أي فولدر منهم لمريض موجود في الشيت باسم مختلف، اختار اسمه واضغط «ربط»:</div>';
+          res.unmatchedFolders.slice(0, 20).forEach(function(uf, idx) {
+            html += '<div class="card" style="padding:9px 10px;margin-bottom:7px;">';
+            html += '<div style="font-weight:800;font-size:12.5px;margin-bottom:5px;">📁 ' + esc(uf.folderName) + '</div>';
+            html += '<div style="display:flex;gap:5px;align-items:center;">';
+            html += '<select id="ufSel_' + idx + '" style="font-size:11.5px;padding:6px;flex:1;"><option value="0">— اختر المريض —</option>' + pOpts + '</select>';
+            html += '<button class="btn btn-primary btn-xs" onclick="onLinkManualDriveFolder(\'' + escJs(uf.folderId) + '\', ' + idx + ', this)">🔗 ربط</button>';
+            html += '</div></div>';
+          });
+        }
+      }
+
+      openModal(html);
+    }
+
+    function runDrivePhotosSyncBatch(resetCounters) {
+      if (!_driveSyncStats || resetCounters) {
+        _driveSyncStats = { running: true, totalAdded: 0, batches: 0, lastRes: null };
+      } else {
+        _driveSyncStats.running = true;
+      }
+      renderDrivePhotosSyncModal_();
+
+      google.script.run
+        .withSuccessHandler(function(res) {
+          _driveSyncStats.batches++;
+          _driveSyncStats.totalAdded += Number(res.addedPhotos || 0);
+          _driveSyncStats.lastRes = res;
+          if (!res.done && _driveSyncStats.batches < 8) {
+            // استكمال تلقائي سلس حتى اكتمال كل الفولدرات بدون Timeout
+            renderDrivePhotosSyncModal_();
+            runDrivePhotosSyncBatch(false);
+            return;
+          }
+          _driveSyncStats.running = false;
+          renderDrivePhotosSyncModal_();
+          showToast('✅ تمت مزامنة ' + _driveSyncStats.totalAdded + ' صورة من Google Drive!');
+          loadData(false);
+        })
+        .withFailureHandler(function(err) {
+          _driveSyncStats.running = false;
+          renderDrivePhotosSyncModal_();
+          handleErr(err);
+        })
+        .syncDrivePatientPhotos({ maxSeconds: 32 });
+    }
+
+    function onLinkManualDriveFolder(folderId, idx, btn) {
+      const sel = document.getElementById('ufSel_' + idx);
+      const pRow = sel ? Number(sel.value) : 0;
+      if (!pRow) { showToast('⚠️ اختر المريض أولاً'); return; }
+      if (btn) { btn.disabled = true; btn.textContent = '⏳...'; }
+      showToast('⏳ جاري سحب صور الفولدر وربطها بالمريض...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          if (btn) { btn.textContent = '✅ تم'; }
+          showToast('✅ تم ربط +' + (res.added || 0) + ' صورة بـ ' + (res.patientName || 'المريض'));
+          loadData(false);
+        })
+        .withFailureHandler(function(err) {
+          if (btn) { btn.disabled = false; btn.textContent = '🔗 ربط'; }
+          handleErr(err);
+        })
+        .linkDriveFolderToPatient(folderId, pRow);
     }
 
     // ---------------------------------------------------------------------
@@ -3532,6 +3839,9 @@
       html += '</div>';
       html += '<input id="phFileInput" type="file" accept="image/*" style="display:none;" onchange="handlePatientPhotoSelected(this)" />';
       html += '<button class="btn btn-primary btn-full" id="phUploadBtn" onclick="document.getElementById(\'phFileInput\').click()">📸 التقط صورة أو اختر من الجاليري</button>';
+      if (STATE.role === 'doctor') {
+        html += '<button class="btn btn-outline btn-full btn-sm" style="margin-top:7px;" onclick="openDrivePhotosSyncModal()">🔄 مزامنة صور المرضى من فولدر Orthodontics على Drive</button>';
+      }
       html += '</div>';
 
       // عرض كل الصور
@@ -4065,10 +4375,13 @@
         ? Number(day.workMinPending)
         : (day.pending || []).reduce(function(acc, x) { return acc + (x.is30 ? 30 : 15); }, 0);
       const workMin = wConf + wPend;
-      const openMin = Number(day.openMin) || Number(day.rawOpenMin) || 180;
+      const isCalUnavail = Boolean(day.calUnavailable || day.hoursSource === 'cal_unavailable');
+      const hasExplicitOpen = (day.openMin !== undefined && day.openMin !== null);
+      const openMin = isCalUnavail ? 0 : (hasExplicitOpen ? Number(day.openMin) : (Number(day.rawOpenMin) || 180));
       const startMin = Number(day.startMin) || (15 * 60);
       const calc = calcHarmonyTarget_(workMin, ratio);
       const diff = calc.totalMin - openMin; // موجب = عجز (محتاج تزوّد)، سالب = فائض (تقدر توفّر)
+      const isLiveCal = (day.hoursSource === 'cal_override' || day.hoursSource === 'cal_weekly' || isCalUnavail);
 
       let statusType = 'ok';
       let statusLabel = '✅ الساعات مظبوطة';
@@ -4077,9 +4390,14 @@
 
       if (workMin === 0) {
         statusType = 'empty';
-        statusLabel = 'لا توجد حالات مترحّلة بعد';
+        statusLabel = isCalUnavail ? '🔒 غير مفتوح في Cal.com' : 'لا توجد حالات مترحّلة بعد';
         badgeClass = 'b-gray';
-        shortPill = 'لم يترحّل بعد';
+        shortPill = isCalUnavail ? 'مقفول في Cal' : 'لم يترحّل بعد';
+      } else if (isCalUnavail || openMin === 0) {
+        statusType = 'short';
+        statusLabel = '🚨 مقفول في Cal.com — افتح ' + fmtDurationAr_(calc.totalMin);
+        badgeClass = 'b-red';
+        shortPill = 'مقفول! افتح ' + fmtDurationAr_(calc.totalMin);
       } else if (diff >= 15) {
         statusType = 'short';
         statusLabel = '⬆️ زوّد ' + fmtDurationAr_(diff) + ' في Cal.com';
@@ -4106,7 +4424,9 @@
         statusType: statusType,
         statusLabel: statusLabel,
         badgeClass: badgeClass,
-        shortPill: shortPill
+        shortPill: shortPill,
+        isLiveCal: isLiveCal,
+        isCalUnavail: isCalUnavail
       };
     }
 
@@ -4187,7 +4507,7 @@
         h += '<div class="harmony-stats-grid">';
         h += '<div class="harmony-stat"><div class="harmony-stat-v">' + fmtDurationAr_(hInfo.workMin) + '</div><div class="harmony-stat-l">شغل فعلي (' + casesCount + ' حالة)</div></div>';
         h += '<div class="harmony-stat"><div class="harmony-stat-v">+' + fmtDurationAr_(hInfo.bufferMin) + '</div><div class="harmony-stat-l">أمان (' + hInfo.bufferPct + '%)</div></div>';
-        h += '<div class="harmony-stat"><div class="harmony-stat-v" style="color:var(--primary);">' + fmtDurationAr_(hInfo.totalMin) + '</div><div class="harmony-stat-l">المطلوب (حالياً ' + fmtDurationAr_(hInfo.openMin) + ')</div></div>';
+        h += '<div class="harmony-stat"><div class="harmony-stat-v" style="color:var(--primary);">' + fmtDurationAr_(hInfo.totalMin) + '</div><div class="harmony-stat-l">المطلوب (' + (hInfo.isLiveCal ? '⚡ Cal: ' : 'حالياً: ') + fmtDurationAr_(hInfo.openMin) + ')</div></div>';
         h += '</div>';
       } else {
         h += '<div style="font-size:11.5px;color:var(--muted);margin:6px 0;">لم يترحّل مرضى لليوم ده بعد — التقدير المبدئي بناءً على متوسط العيادة (' + fmtDurationAr_(effectiveWork) + ' شغل ← ' + fmtDurationAr_(effectiveCalc.totalMin) + ').</div>';
@@ -4247,6 +4567,9 @@
       h += '<button class="btn btn-xs" style="background:#86efac;color:#052e16;" onclick="saveHarmonyRatioToSheet_(' + ratio + ', this)">💾 حفظ كافتراضي</button>';
       h += '</div></div>';
 
+      // بطاقة حالة الربط المباشر بـ Cal.com API
+      h += renderCalApiStatusCard_();
+
       // القسم الأول: أيام العيادات القادمة حسب المترحّل الفعلي لكل يوم
       const pf = STATE.plannerFilter || 'all';
       const needsEditCount = sched.filter(function(d) {
@@ -4296,7 +4619,10 @@
           h += '<div class="card">';
           h += '<div class="card-head">';
           h += '<div><div class="card-name">🏥 ' + esc(day.clinic.replace(' Dental Clinic', '')) + ' — ' + esc(day.shortLabel) + '</div>';
-          h += '<div class="card-meta">📅 ' + esc(day.dayLabel) + ' (' + formatDaysFromNow_(day.daysFromNow) + ') • المفتوح حالياً: <b>' + fmtDurationAr_(hInfo.openMin) + '</b></div>';
+          const openSrcTag = hInfo.isLiveCal
+            ? (hInfo.isCalUnavail ? '<span style="color:var(--red-txt);font-weight:800;">🚨 غير مفتوح في Cal.com (0 س)</span>' : '⚡ Cal.com الفعلي: <b>' + fmtDurationAr_(hInfo.openMin) + '</b>' + (day.calHoursLabel ? ' (' + esc(day.calHoursLabel) + ')' : ''))
+            : ('📅 من الكالندر: <b>' + fmtDurationAr_(hInfo.openMin) + '</b>');
+          h += '<div class="card-meta">📅 ' + esc(day.dayLabel) + ' (' + formatDaysFromNow_(day.daysFromNow) + ') • ' + openSrcTag + '</div>';
           if (totCases > 0) {
             h += '<div class="card-meta">👥 ' + totCases + ' حالة (✅ ' + cCount + ' محجوز | ⏳ ' + pCount + ' مترحّل) • 🟢 ' + totGreen + ' | 🔴 ' + totRed + '</div>';
           }
@@ -4356,6 +4682,112 @@
       }
 
       return h;
+    }
+
+
+    function renderCalApiStatusCard_() {
+      const st = (STATE.data && STATE.data.calApiStatus) || { configured: false, connected: false, mappedCount: 0, totalClinics: 9, error: '' };
+      let h = '';
+      if (st.connected) {
+        h += '<div class="card" style="border-color:var(--green);background:var(--green-bg);padding:10px 12px;">';
+        h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">';
+        h += '<div style="font-size:12px;font-weight:800;color:var(--green-txt);">⚡ مربوط بـ Cal.com API مباشرة (' + st.mappedCount + '/' + st.totalClinics + ' عيادات • ' + esc(st.apiVersion) + ')</div>';
+        h += '<div style="display:flex;gap:5px;">';
+        h += '<button class="btn btn-primary btn-xs" onclick="onRefreshCalAvailability(this)">🔄 تحديث الساعات</button>';
+        h += '<button class="btn btn-outline btn-xs" onclick="openCalApiKeyModal()">⚙️ المفتاح</button>';
+        h += '</div></div>';
+        h += '<div style="font-size:11px;color:var(--green-txt);margin-top:4px;opacity:0.9;">الساعات المفتوحة والـ Date Overrides تتقرأ أوتوماتيك من Cal.com لكل يوم.</div>';
+        h += '</div>';
+      } else if (st.configured && st.error) {
+        h += '<div class="card" style="border-color:var(--red);background:var(--red-bg);padding:10px 12px;">';
+        h += '<div style="font-size:12px;font-weight:800;color:var(--red-txt);margin-bottom:5px;">⚠️ خطأ في ربط Cal.com API: ' + esc(st.error) + '</div>';
+        h += '<button class="btn btn-red btn-xs" onclick="openCalApiKeyModal()">🔑 تعديل مفتاح Cal.com API</button>';
+        h += '</div>';
+      } else {
+        h += '<div class="card" style="border-color:var(--amber);background:var(--amber-bg);padding:10px 12px;">';
+        h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">';
+        h += '<div><div style="font-size:12.5px;font-weight:800;color:var(--amber-txt);">🔌 اربط Cal.com API لقراءة ساعاتك الفعلية أوتوماتيك</div>';
+        h += '<div style="font-size:11px;color:var(--amber-txt);opacity:0.9;">حالياً بيقرأ من عناوين Google Calendar — اربط المفتاح مرة واحدة عشان يقرأ Date Overrides مباشرة من Cal.com.</div></div>';
+        h += '<button class="btn btn-primary btn-xs" onclick="openCalApiKeyModal()">🔑 إدخال المفتاح</button>';
+        h += '</div></div>';
+      }
+      return h;
+    }
+
+    function openCalApiKeyModal() {
+      const st = (STATE.data && STATE.data.calApiStatus) || {};
+      let html = '<div class="modal-head"><div style="font-size:15.5px;font-weight:800;">🔑 ربط Cal.com API المباشر</div><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div>';
+      html += '<div class="sub-box" style="font-size:12px;line-height:1.65;">';
+      html += '<b>إزاي تجيب المفتاح في 20 ثانية:</b><br>';
+      html += '1- افتح <a href="https://app.cal.com/settings/developer/api-keys" target="_blank" style="color:var(--primary);font-weight:800;">app.cal.com/settings/developer/api-keys</a><br>';
+      html += '2- اضغط <b>+ Add</b> واكتب أي اسم (مثلاً <code>Ortho App</code>) واختار <b>Never expires</b><br>';
+      html += '3- انسخ المفتاح (يبدأ بـ <code>cal_live_</code>) والصقه هنا تحت.';
+      html += '</div>';
+
+      if (st.connected && st.mappedDetails && st.mappedDetails.length) {
+        html += '<div class="alert-box alert-green" style="font-size:11.5px;">';
+        html += '<b>✅ متصل حالياً (' + st.mappedCount + '/' + st.totalClinics + ' عيادات):</b><br>';
+        st.mappedDetails.forEach(function(m) {
+          html += '• ' + esc(m.clinic.replace(' Dental Clinic', '')) + ' ← <b>' + esc(m.scheduleName) + '</b><br>';
+        });
+        html += '</div>';
+      }
+
+      html += '<div class="field"><label>مفتاح Cal.com API Key (يُحفظ بسرية في Google Apps Script فقط)</label>';
+      html += '<input id="calApiKeyInput" class="input" type="password" style="direction:ltr;" placeholder="cal_live_xxxxxxxxxxxxxxxx" /></div>';
+      html += '<button class="btn btn-primary btn-full" onclick="submitCalApiKey(false, this)">⚡ حفظ واختبار الربط مع Cal.com</button>';
+      if (st.configured) {
+        html += '<button class="btn btn-red btn-full" style="margin-top:8px;" onclick="submitCalApiKey(true, this)">🗑️ فصل الربط وحذف المفتاح</button>';
+      }
+      openModal(html);
+    }
+
+    function submitCalApiKey(disconnect, btn) {
+      const val = disconnect ? '' : (document.getElementById('calApiKeyInput').value || '').trim();
+      if (!disconnect && !val) {
+        showToast('⚠️ الصق مفتاح Cal.com API أولاً');
+        return;
+      }
+      if (disconnect && !confirm('فصل ربط Cal.com API وحذف المفتاح؟')) return;
+      if (btn) btn.disabled = true;
+      showToast(disconnect ? '⏳ جاري فصل الربط...' : '⏳ جاري اختبار الاتصال بـ Cal.com وقراءة الجداول...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          if (btn) btn.disabled = false;
+          if (disconnect) {
+            closeModal();
+            showToast('✅ تم فصل الربط');
+            loadData(false);
+            return;
+          }
+          if (res && res.connected) {
+            closeModal();
+            showToast('⚡ تم الربط بنجاح! (' + res.mappedCount + '/' + res.totalClinics + ' عيادات)');
+            loadData(false);
+          } else {
+            showToast('⚠️ ' + ((res && res.error) ? res.error : 'تأكد من صحة المفتاح'));
+          }
+        })
+        .withFailureHandler(function(err) {
+          if (btn) btn.disabled = false;
+          handleErr(err);
+        })
+        .saveCalApiKey(val);
+    }
+
+    function onRefreshCalAvailability(btn) {
+      if (btn) { btn.disabled = true; btn.textContent = '⏳...'; }
+      showToast('⏳ جاري سحب أحدث ساعات الـ Overrides من Cal.com...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          showToast(res && res.connected ? ('⚡ تم تحديث ساعات ' + res.mappedCount + ' عيادات من Cal.com') : ('⚠️ ' + (res && res.error ? res.error : 'تعذر التحديث')));
+          loadData(false);
+        })
+        .withFailureHandler(function(err) {
+          if (btn) { btn.disabled = false; btn.textContent = '🔄 تحديث الساعات'; }
+          handleErr(err);
+        })
+        .refreshCalAvailabilityNow();
     }
 
     function confirmAction(msg, fn) { if (confirm(msg)) fn(); }
