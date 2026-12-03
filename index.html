@@ -1204,6 +1204,201 @@
       box-shadow: var(--vip-shadow);
     }
 
+
+    /* =====================================================================
+       V7.0: STREAK DOTS, CONCIERGE CHIPS, GOLDEN REFERRAL PASS
+       ===================================================================== */
+    .streak-days-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin: 10px 0 12px;
+    }
+    .streak-day-cell {
+      text-align: center;
+      padding: 6px 2px;
+      border-radius: 10px;
+      background: var(--vip-accent-soft);
+      border: 1px solid var(--vip-card-border);
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--vip-muted);
+    }
+    .streak-day-cell.done {
+      background: linear-gradient(135deg, #15803d, #16a34a);
+      color: #ffffff;
+      border-color: #16a34a;
+      box-shadow: 0 3px 10px rgba(22, 163, 74, 0.25);
+    }
+    .streak-day-cell.today:not(.done) {
+      border: 1.5px dashed var(--vip-accent);
+      color: var(--vip-accent-txt);
+    }
+    .streak-dot {
+      font-size: 13px;
+      margin-top: 2px;
+      display: block;
+    }
+    .vip-quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+    .vip-qchip {
+      background: var(--vip-accent-soft);
+      color: var(--vip-accent-txt);
+      border: 1px solid var(--vip-card-border);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .vip-qchip:active { transform: scale(0.96); }
+    .vip-ai-reply {
+      background: var(--vip-accent-soft);
+      border: 1px solid var(--vip-card-border);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-top: 10px;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--vip-text);
+    }
+    .vip-referral-card {
+      background: linear-gradient(150deg, #12100d 0%, #211a10 55%, #2f2414 100%) !important;
+      border: 1.5px solid rgba(212, 175, 55, 0.55) !important;
+      color: #faf5ea !important;
+      box-shadow: 0 12px 30px rgba(28, 20, 8, 0.25) !important;
+    }
+    .vip-ref-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 10px 0 11px;
+    }
+    .vip-ref-tile {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 12px;
+      padding: 9px 8px;
+      text-align: center;
+    }
+    .vip-ref-tile-big {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #f3dc98;
+      margin-bottom: 2px;
+    }
+    .vip-ref-tile-sub {
+      font-size: 10.5px;
+      color: rgba(250, 245, 234, 0.85);
+      font-weight: 700;
+    }
+    .vip-btn-gold {
+      background: linear-gradient(135deg, #c59b27 0%, #ebd07a 100%) !important;
+      color: #120f08 !important;
+      border: none !important;
+      font-weight: 900 !important;
+    }
+    .vip-voucher-box {
+      background: rgba(212, 175, 55, 0.14);
+      border: 1.5px dashed #d4af37;
+      border-radius: 14px;
+      padding: 13px;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+
+    /* =====================================================================
+       V7.1: ALIGNER REMOTE MONITORING + STORY VIDEO MAKER + PROFIT COMPASS
+       ===================================================================== */
+    .aligner-vip-card {
+      border: 1.5px solid var(--vip-accent) !important;
+      position: relative;
+      overflow: hidden;
+    }
+    .aligner-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin: 10px 0;
+    }
+    .aligner-photo-slot {
+      border: 1.5px dashed var(--vip-card-border);
+      border-radius: 12px;
+      padding: 10px 4px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--vip-accent-soft);
+      color: var(--vip-accent-txt);
+      font-size: 10.5px;
+      font-weight: 800;
+      position: relative;
+      overflow: hidden;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+    .aligner-photo-slot.ready {
+      border-style: solid;
+      border-color: #16a34a;
+      background: rgba(22, 163, 74, 0.14);
+      color: #15803d;
+    }
+    .aligner-photo-slot img {
+      width: 100%;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 2px;
+    }
+    .compass-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+    .compass-row {
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .compass-row:last-child { border-bottom: none; padding-bottom: 2px; }
+    .compass-fill-gold { background: linear-gradient(90deg, #b58d4c, #e6c667); }
+    .compass-fill-green { background: linear-gradient(90deg, #0d9488, #16a34a); }
+    .compass-fill-amber { background: linear-gradient(90deg, #d97706, #f59e0b); }
+    .story-stage-box {
+      width: 100%;
+      max-width: 270px;
+      aspect-ratio: 9 / 16;
+      margin: 8px auto 12px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #08080a;
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .story-stage-box video, .story-stage-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .today-done-card {
+      opacity: 0.72;
+      border-color: var(--green) !important;
+      background: var(--green-bg) !important;
+    }
+
   </style>
 </head>
 <body>
@@ -1248,6 +1443,7 @@
       <div id="tabPatients" class="hidden">
         <div class="search-bar">
           <input id="patientSearchInput" class="input" type="search" placeholder="🔍 ابحث بالاسم أو رقم الموبايل..." oninput="STATE.search=this.value;renderPatientsListOnly();" />
+          <button class="btn btn-amber" style="white-space:nowrap;" title="إرسال كارت الـ VIP لجميع المرضى" onclick="openBulkVipSendModal()">🌟 الكروت</button>
           <button class="btn btn-primary" style="white-space:nowrap;" onclick="openAddPatientModal()">➕ جديد</button>
         </div>
         <div id="patientChips" class="chips"></div>
@@ -1370,6 +1566,8 @@
       clinicFilter: 'الكل',
       quickFilter: 'all',
       tasksPendingOnly: false,
+      todayPendingOnly: false,
+      compassView: 'last30',
       calView: 'clinics',
       schedFilter: 'all',
       occView: 'upcoming30',
@@ -1402,6 +1600,11 @@
       const portalToken = urlParams.get('p');
       if (portalToken) {
         openVipPatientPortal_(portalToken);
+        return;
+      }
+      const refToken = urlParams.get('ref');
+      if (refToken) {
+        openVipReferralLanding_(refToken);
         return;
       }
       const saved = localStorage.getItem('ortho_app_auth');
@@ -1531,7 +1734,13 @@
       const d = STATE.data;
       const bRemaining = d.bendaryTasks.filter(function(x) { return !x.done; }).length;
       const emCount = (d.emergencies || []).length;
-      const totalTasks = bRemaining + d.secretaryTasks.length + d.reviews.length + emCount;
+      const inqCount = (d.inquiries || []).length;
+      const newRefCount = (d.referrals || []).filter(function(r) { return r.status === 'جديد'; }).length;
+      const alCheckCnt = (STATE.role === 'doctor' && d.alignerCheckins) ? d.alignerCheckins.length : 0;
+      const alUrgent = (d.alignerLeads || []).filter(function(l) {
+        return (STATE.role === 'doctor' && l.status === 'بانتظار تقييم الدكتور') || l.needsFollowUp;
+      }).length;
+      const totalTasks = bRemaining + d.secretaryTasks.length + d.reviews.length + emCount + inqCount + newRefCount + alUrgent + alCheckCnt;
 
       const bt = document.getElementById('badgeTasks');
       bt.textContent = totalTasks;
@@ -1549,6 +1758,15 @@
       let html = '<div class="modal-head"><div style="font-size:16px;font-weight:800;">⚡ إجراءات سريعة</div><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div>';
       html += '<div style="display:flex;flex-direction:column;gap:9px;">';
       html += '<button class="btn btn-purple btn-full" onclick="closeModal();openVoiceAssistantModal()">🎙️ Gemini Voice — المساعد الصوتي الذكي</button>';
+      const alCnt = (STATE.data && STATE.data.alignerLeads) ? STATE.data.alignerLeads.length : 0;
+      html += '<button class="btn btn-amber btn-full" onclick="closeModal();openAlignerLeadsModal()">✨ تقييمات الألاينر الرقمية (' + alCnt + ')</button>';
+      html += '<button class="btn btn-wa btn-full" onclick="closeModal();openBulkVipSendModal()">🌟 إرسال كارت الـ VIP لجميع المرضى</button>';
+      const refCnt = (STATE.data && STATE.data.referrals) ? STATE.data.referrals.length : 0;
+      html += '<button class="btn btn-amber btn-full" onclick="closeModal();openReferralsModal()">🎁 ترشيحات الـ VIP — خصم القسطين (' + refCnt + ')</button>';
+      if (STATE.role === 'doctor') {
+        const acCnt = (STATE.data && STATE.data.alignerCheckins) ? STATE.data.alignerCheckins.length : 0;
+        html += '<button class="btn btn-primary btn-full" onclick="closeModal();openAlignerCheckinsModal()">😁 فحص قوالب الألاينر عن بُعد (' + acCnt + ')</button>';
+      }
       if (STATE.role === 'doctor') {
         html += '<button class="btn btn-amber btn-full" onclick="closeModal();openVipDesignerModal()">🎨 تخصيص كارت المريض الفاخر (6 ثيمات)</button>';
         html += '<button class="btn btn-blue btn-full" onclick="closeModal();openDrivePhotosSyncModal()">📸 مزامنة صور المرضى من Google Drive</button>';
@@ -1597,6 +1815,10 @@
       html += '<button class="btn btn-primary btn-sm" style="white-space:nowrap;" onclick="runSyncNow(this)">⚡ مزامنة Cal.com</button>';
       html += '</div>';
 
+      html += renderAlignerCheckinsBanner_(d.alignerCheckins || []);
+      html += renderAlignerLeadsBanner_(d.alignerLeads || []);
+      html += renderReferralsBanner_(d.referrals || []);
+      html += renderInquiriesBanner_(d.inquiries || []);
       html += renderEmergenciesBanner_(d.emergencies || []);
       html += renderWaitlistMatchesBanner_(d.waitlistMatches || []);
       html += renderDuplicateAlertBanner_(d.duplicateBookings || []);
@@ -1823,6 +2045,7 @@
       html += '</div>';
 
       if (STATE.calView === 'clinics') {
+        html += renderAlignerCheckinsBanner_(STATE.data.alignerCheckins || []);
         html += renderEmergenciesBanner_(STATE.data.emergencies || []);
         html += renderWaitlistMatchesBanner_(STATE.data.waitlistMatches || []);
         html += renderDuplicateAlertBanner_(STATE.data.duplicateBookings || []);
@@ -1862,11 +2085,38 @@
         html += '</div></div>';
       }
 
+      if (STATE.calView === 'today' && patientEvents.length > 0) {
+        const doneTodayCnt = patientEvents.filter(function(ev) {
+          const mp = (ev.patientRow ? STATE.data.patients.find(function(x){ return x.row === ev.patientRow; }) : null) || findPatientByTitle_(ev.title);
+          return Boolean(mp && mp.lastVisit === STATE.data.todayStr);
+        }).length;
+        if (doneTodayCnt > 0) {
+          html += '<div class="chips" style="margin-bottom:8px;">';
+          html += '<button class="chip ' + (!STATE.todayPendingOnly ? 'active' : '') + '" onclick="STATE.todayPendingOnly=false;renderCalendar();">الكل (' + patientEvents.length + ')</button>';
+          html += '<button class="chip ' + (STATE.todayPendingOnly ? 'active' : '') + '" onclick="STATE.todayPendingOnly=true;renderCalendar();">🎯 المتبقي فقط (' + (patientEvents.length - doneTodayCnt) + ')</button>';
+          html += '<span class="badge b-green" style="align-self:center;">✅ تم إنهاء: ' + doneTodayCnt + '</span>';
+          html += '</div>';
+        }
+      }
+
       if (!list.length) {
         html += '<div class="empty-box">لا توجد مواعيد مسجلة على Clinics System في هذه الفترة</div>';
       } else {
+        let renderList = list.slice();
+        if (STATE.calView === 'today') {
+          const headersToday = renderList.filter(function(e) { return e.isClinicHeader; });
+          const ptsToday = renderList.filter(function(e) { return !e.isClinicHeader; });
+          const remainingToday = [];
+          const finishedToday = [];
+          ptsToday.forEach(function(ev) {
+            const mp = (ev.patientRow ? STATE.data.patients.find(function(x){ return x.row === ev.patientRow; }) : null) || findPatientByTitle_(ev.title);
+            if (mp && mp.lastVisit === STATE.data.todayStr) finishedToday.push(ev);
+            else remainingToday.push(ev);
+          });
+          renderList = headersToday.concat(remainingToday).concat(STATE.todayPendingOnly ? [] : finishedToday);
+        }
         let lastDay = '';
-        list.forEach(function(ev) {
+        renderList.forEach(function(ev) {
           if (STATE.calView === 'week' && ev.dayLabel !== lastDay) {
             lastDay = ev.dayLabel;
             html += '<div class="day-divider">📅 ' + esc(ev.dayLabel) + '</div>';
@@ -1875,12 +2125,13 @@
             html += '<div class="card" style="background:var(--primary-light);border-color:var(--primary);"><div class="card-name" style="color:var(--primary);">🏥 ' + esc(ev.title) + '</div></div>';
           } else {
             const matchedP = (ev.patientRow ? STATE.data.patients.find(function(x){ return x.row === ev.patientRow; }) : null) || findPatientByTitle_(ev.title);
+            const isDoneToday = Boolean(STATE.calView === 'today' && matchedP && matchedP.lastVisit === STATE.data.todayStr);
             const targetDur = ev.is30 ? 15 : 30;
-            html += '<div class="card">';
+            html += '<div class="card ' + (isDoneToday ? 'today-done-card' : '') + '">';
             html += '<div class="card-head" ' + (matchedP ? 'style="cursor:pointer;" onclick="openPatientModal(' + matchedP.row + ')"' : '') + '>';
             const isHighRisk = (ev.riskLevel === 'high') || (matchedP && matchedP.riskLevel === 'high');
             const riskWhy = ev.riskReason || (matchedP ? matchedP.riskReason : '');
-            html += '<div><div class="card-name">' + esc(ev.title) + (isHighRisk ? ' <span class="risk-badge">⚠️ تأكيد تليفوني</span>' : '') + '</div>';
+            html += '<div><div class="card-name">' + esc(ev.title) + (isDoneToday ? ' <span class="badge b-green" style="font-size:10px;">✅ تم الإنهاء</span>' : '') + (isHighRisk ? ' <span class="risk-badge">⚠️ تأكيد تليفوني</span>' : '') + '</div>';
             html += '<div class="card-meta">🕒 ' + esc(ev.time) + ' – ' + esc(ev.endTime) + ' (' + ev.duration + ' د)' + (ev.isCalBooking ? ' • Cal.com' : '') + (isHighRisk && riskWhy ? ' • ' + esc(riskWhy) : '') + '</div></div>';
             html += '<span class="badge ' + (ev.is30 ? 'b-red' : 'b-green') + '">' + (ev.is30 ? '🔴 30 د' : '🟢 15 د') + '</span>';
             html += '</div>';
@@ -2262,7 +2513,7 @@
       html += '<div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-color:#c5a265;">';
       html += '<div><div style="font-weight:800;font-size:13px;">🎨 كارت المريض الفاخر (VIP Luxury Pass)</div>';
       html += '<div class="card-meta">الثيم الحالي: <b>' + esc(curVipMeta.label) + '</b> • تقدر تغيّر الثيم والأقسام في أي وقت أو أعدّلهولك من Drive.</div></div>';
-      html += '<button class="btn btn-amber btn-sm" onclick="openVipDesignerModal()">✨ تخصيص الكارت</button>';
+      html += '<div style="display:flex;gap:5px;"><button class="btn btn-wa btn-sm" onclick="openBulkVipSendModal()">📤 إرسال للكل</button><button class="btn btn-amber btn-sm" onclick="openVipDesignerModal()">✨ تخصيص</button></div>';
       html += '</div>';
 
       // نسبة إشغال كل عيادة (Occupancy %)
@@ -2982,10 +3233,21 @@
       html += '<div class="sub-box">';
       html += '<div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:6px;">✨ الملف الإكلينيكي وتجربة المريض (VIP)</div>';
       if (mapBadge) html += '<div style="font-size:11.5px;margin-bottom:7px;color:var(--text);font-weight:700;">' + esc(mapBadge) + '</div>';
+      if (p.elasticsStats && p.elasticsStats.totalDays > 0) {
+        const es = p.elasticsStats;
+        html += '<div style="font-size:11.5px;margin-bottom:7px;"><span class="badge ' + (es.compliancePct >= 75 ? 'b-green' : 'b-amber') + '">🔥 التزام المطاط: ' + es.compliancePct + '% • سلسلة ' + es.streak + ' يوم' + (es.checkedToday ? ' (التزم النهارده ✅)' : '') + '</span></div>';
+      }
+      if (p.alignerPlan) {
+        const ap = p.alignerPlan;
+        html += '<div style="font-size:11.5px;margin-bottom:7px;"><span class="badge b-green">😁 ألاينر شفاف: القالب ' + ap.currentTray + ' / ' + ap.totalTrays + ' (' + ap.progressPct + '%) • متبقي ' + ap.daysLeft + ' ي</span></div>';
+      }
       html += '<div class="actions-row" style="margin-top:0;">';
-      html += '<button class="btn btn-outline btn-xs" onclick="openClinicalMapModal(' + p.row + ')">🦷 خريطة الأسلاك</button>';
+      html += '<button class="btn btn-outline btn-xs" onclick="openClinicalMapModal(' + p.row + ')">🦷 الأسلاك</button>';
       html += '<button class="btn btn-outline btn-xs" onclick="openPhotoAlbumModal(' + p.row + ')">📸 الصور (' + phCount + ')</button>';
-      html += '<button class="btn btn-primary btn-xs" onclick="openPatientVipLinkModal(' + p.row + ')">🌟 كارت المريض</button>';
+      if (STATE.role === 'doctor') {
+        html += '<button class="btn btn-outline btn-xs" onclick="openPatientAlignerPlanModal(' + p.row + ')">😁 ألاينر</button>';
+      }
+      html += '<button class="btn btn-primary btn-xs" onclick="openPatientVipLinkModal(' + p.row + ')">🌟 الكارت VIP</button>';
       html += '</div></div>';
 
       // ملخص الحسابات (للدكتور فقط — مخفي عن إسراء)
@@ -3551,11 +3813,13 @@
       let h = '<div class="alert-box alert-red">';
       h += '<div style="margin-bottom:7px;font-size:13px;">🚨 بلاغات طوارئ جديدة من كارت المرضى (' + list.length + ')!</div>';
       list.forEach(function(em) {
+        const uCls = (em.triageUrgency && em.triageUrgency.indexOf('عاجل') !== -1) ? 'b-red' : ((em.triageUrgency && em.triageUrgency.indexOf('ينتظر') !== -1) ? 'b-green' : 'b-amber');
         h += '<div style="background:var(--card);color:var(--text);border:1px solid var(--red);border-radius:10px;padding:9px 10px;margin-bottom:7px;">';
         h += '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px;">';
-        h += '<div><div style="font-weight:800;font-size:13px;">' + esc(em.name) + ' — <span style="color:var(--red);">' + esc(em.issueType) + '</span></div>';
+        h += '<div><div style="font-weight:800;font-size:13px;">' + esc(em.name) + ' — <span style="color:var(--red);">' + esc(em.issueType) + '</span>' + (em.triageUrgency ? ' <span class="badge ' + uCls + '" style="font-size:9.5px;">🧠 ' + esc(em.triageUrgency) + '</span>' : '') + '</div>';
         h += '<div style="font-size:11px;color:var(--muted);">🏥 ' + esc(em.clinic) + ' • 🕒 ' + esc(em.timestamp) + '</div>';
         if (em.note) h += '<div style="font-size:11.5px;margin-top:4px;">📝 ' + esc(em.note) + '</div>';
+        if (em.triageSummary) h += '<div style="font-size:11px;margin-top:4px;color:var(--primary);font-weight:700;">🧠 فرز ذكي: ' + esc(em.triageSummary) + '</div>';
         h += '</div>';
         if (em.photoThumb) {
           h += '<a href="' + escAttr(em.photoView) + '" target="_blank"><img src="' + escAttr(em.photoThumb) + '" style="width:52px;height:52px;object-fit:cover;border-radius:8px;border:1px solid var(--border);" /></a>';
@@ -3563,8 +3827,8 @@
         h += '</div>';
         h += '<div class="actions-row" style="margin-top:7px;">';
         if (em.waPhone) {
-          const reply = 'أهلاً يا ' + em.name + ' 👋 وصلنا بلاغ الطوارئ (' + em.issueType + ') — ولا يهمك خالص، هنظبطلك أقرب ميعاد طوارئ في عيادة ' + em.clinic + ' 🦷';
-          h += '<a class="btn btn-wa btn-xs" href="https://wa.me/' + em.waPhone + '?text=' + encodeURIComponent(reply) + '" target="_blank">📲 رد واتساب</a>';
+          const reply = em.suggestedWaReply || ('أهلاً يا ' + em.name + ' 👋 وصلنا بلاغ الطوارئ (' + em.issueType + ') — ولا يهمك خالص، هنظبطلك أقرب ميعاد طوارئ في عيادة ' + em.clinic + ' 🦷');
+          h += '<a class="btn btn-wa btn-xs" href="https://wa.me/' + em.waPhone + '?text=' + encodeURIComponent(reply) + '" target="_blank">📲 رد واتساب جاهز</a>';
         }
         if (em.patientRow) {
           h += '<button class="btn btn-primary btn-xs" onclick="openSmartBookingModal(' + em.patientRow + ', false, \'\')">📅 حجز طوارئ</button>';
@@ -4190,7 +4454,11 @@
         html += '</select>';
         html += '<select style="font-size:11.5px;padding:6px;" onchange="STATE.baRightIdx=Number(this.value);renderPhotoAlbumModal_();">';
         photos.forEach(function(ph, i) { html += '<option value="' + i + '" ' + (i === STATE.baRightIdx ? 'selected' : '') + '>بعد: ' + esc(ph.category) + ' ' + esc(ph.date) + '</option>'; });
-        html += '</select></div></div>';
+        html += '</select></div>';
+        if (STATE.role === 'doctor') {
+          html += '<button class="btn btn-amber btn-full btn-sm" style="margin-top:8px;" onclick="openStoryVideoMakerModal(\'doctor\', ' + p.row + ')">🎬 اصنع فيديو رحلة الابتسامة للـ Instagram Stories (6 ثواني)</button>';
+        }
+        html += '</div>';
       }
 
       // رفع صورة جديدة مباشرة من كاميرا الموبايل أو الجاليري (بضغط تلقائي سريع)
@@ -4394,6 +4662,8 @@
         showWhatsapp: true,
         showReview: true,
         showEmergency: true,
+        showConcierge: true,
+        showReferral: true,
         customCss: ''
       };
       const src = overrideCfg || (STATE.data && STATE.data.vipDesign) || {};
@@ -4438,9 +4708,11 @@
       if (isPreviewMode) {
         const tm = getVipThemeMeta_(cfg.theme);
         h += '<div class="vip-preview-bar">';
-        h += '<span>👁️ معاينة حية: ' + esc(tm.label) + '</span>';
-        h += '<button class="btn btn-amber btn-xs" onclick="exitVipFullPreview()">✕ إنهاء المعاينة</button>';
-        h += '</div>';
+        h += '<span>👁️ معاينة: ' + esc(tm.label) + '</span>';
+        h += '<div style="display:flex;gap:5px;">';
+        h += '<button class="btn btn-outline btn-xs" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);" onclick="toggleVipPreviewModeType()">' + (info.alignerPlan ? '🦷 عرض تقويم ثابت' : '😁 عرض ألاينر') + '</button>';
+        h += '<button class="btn btn-amber btn-xs" onclick="exitVipFullPreview()">✕ إغلاق</button>';
+        h += '</div></div>';
       }
 
       // 1) الهيرو الفاخر مع الحفاظ على اللوجو الأصلي واسم Dr.Mahmoud Azmy زي السايت بالظبط
@@ -4475,8 +4747,9 @@
         h += '<span class="vip-pill-accent">' + dPill + '</span>';
       }
       h += '</div>';
+      window._vipInfo = info;
       if (info.nextDateArabic) {
-        h += '<div style="font-size:18px;font-weight:900;margin-bottom:4px;">' + esc(info.nextDateArabic) + '</div>';
+        h += '<div style="font-size:18px;font-weight:900;margin-bottom:4px;">' + esc(info.nextDateArabic) + (info.bookedTimeAr ? (' <span style="color:var(--vip-accent-txt);font-size:15px;">• 🕒 ' + esc(info.bookedTimeAr) + '</span>') : '') + '</div>';
         h += '<div style="font-size:12px;color:var(--vip-muted);font-weight:700;">' + (info.is30 ? '🔴 جلسة متخصصة — 30 دقيقة (تركيب / فك)' : '🟢 جلسة متابعة دورية — 15 دقيقة') + '</div>';
       } else {
         h += '<div style="font-size:13px;color:var(--vip-muted);font-weight:700;">تقدر تختار وتأكد أقرب ميعاد مناسب لحضرتك بضغطة واحدة.</div>';
@@ -4484,6 +4757,9 @@
       h += '<div class="actions-row" style="margin-top:12px;">';
       if (!info.isBooked && info.bookingUrl) {
         h += '<a class="btn vip-btn-primary" href="' + escAttr(info.bookingUrl) + '" target="_blank">📅 احجز ميعادك الآن</a>';
+      }
+      if (info.nextDate) {
+        h += '<button class="btn vip-btn-primary" onclick="downloadVipAppointmentIcs()">📅 أضف لتقويم موبايلك</button>';
       }
       if (info.mapsUrl) {
         h += '<a class="btn vip-btn-outline" href="' + escAttr(info.mapsUrl) + '" target="_blank">📍 اللوكيشن</a>';
@@ -4493,6 +4769,43 @@
         h += '<a class="btn btn-wa" href="https://wa.me/' + conciergeWa + '?text=' + encodeURIComponent(waHello) + '" target="_blank">📲 واتساب</a>';
       }
       h += '</div></div>';
+
+      // 2.5) بطاقة المتابعة الرقمية للتقويم الشفاف (تظهر فقط لمرضى الألاينر!)
+      if (info.alignerPlan) {
+        const ap = info.alignerPlan;
+        window._alignerCheckPhotos = [null, null, null];
+        h += '<div class="vip-card-lux aligner-vip-card">';
+        h += '<div class="vip-card-kicker">';
+        h += '<span>😁 متابعة التقويم الشفاف عن بُعد</span>';
+        h += '<span class="vip-pill-accent">القالب ' + ap.currentTray + ' من ' + ap.totalTrays + '</span>';
+        h += '</div>';
+        h += '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px;">';
+        h += '<div style="font-size:17px;font-weight:900;">' + (ap.isFinalTray ? '🎉 أنت في القالب الأخير!' : (ap.daysLeft <= 1 ? '🔥 حان وقت الفحص قبل القالب ' + ap.nextTray : 'باقي ' + ap.daysLeft + ' يوم على القالب ' + ap.nextTray)) + '</div>';
+        h += '<span style="font-size:12px;font-weight:900;color:var(--vip-accent-txt);">' + ap.progressPct + '%</span>';
+        h += '</div>';
+        h += '<div class="vip-bar-track" style="margin-bottom:9px;"><div class="vip-bar-fill" style="width:' + Math.max(8, ap.progressPct) + '%;"></div></div>';
+        if (ap.lastDecision) {
+          h += '<div style="font-size:11.5px;background:rgba(22,163,74,0.12);border:1px solid rgba(22,163,74,0.35);color:#15803d;border-radius:11px;padding:8px 10px;margin-bottom:9px;font-weight:800;">🩺 آخر قرار من د. محمود' + (ap.lastDecisionDate ? ' (' + esc(ap.lastDecisionDate) + ')' : '') + ':<br>' + esc(ap.lastDecision) + '</div>';
+        }
+        if (ap.hasPendingCheckin) {
+          h += '<div style="text-align:center;padding:10px;border-radius:12px;background:var(--vip-accent-soft);color:var(--vip-accent-txt);font-size:12px;font-weight:800;">⏳ تم إرسال صور فحص القالب ' + ap.currentTray + ' — بانتظار مراجعة وقرار د. محمود 🦷</div>';
+        } else {
+          h += '<button class="btn vip-btn-primary btn-full" id="vipAlignerOpenBtn" onclick="toggleVipAlignerCheckBox()">📸 فحص القالب ' + ap.currentTray + ' قبل التغيير (3 صور سريعة)</button>';
+          h += '<div id="vipAlignerCheckBox" class="hidden" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--vip-card-border);">';
+          h += '<div style="font-size:11.5px;color:var(--vip-muted);margin-bottom:4px;font-weight:700;">صوّر أسنانك وإنت لابس القالب الحالي عشان د. محمود يطمن على الانطباق ويقولك تنقل للتالي:</div>';
+          h += '<div class="aligner-photo-grid">';
+          ['أمامي بالعضّة', 'الجانب الأيمن', 'الجانب الأيسر'].forEach(function(lbl, si) {
+            h += '<div class="aligner-photo-slot" id="alSlot_' + si + '" onclick="document.getElementById(\'alFile_' + si + '\').click()"><span style="font-size:20px;">📸</span><span>' + lbl + '</span></div>';
+            h += '<input id="alFile_' + si + '" type="file" accept="image/*" style="display:none;" onchange="handleVipAlignerPhoto(' + si + ', this)" />';
+          });
+          h += '</div>';
+          h += '<div class="field" style="margin-bottom:8px;"><input id="vipAlignerNote" class="input" placeholder="ملاحظة لدكتور محمود (مثلاً: القالب مريح / فيه فراغ بسيط)..." /></div>';
+          h += '<button class="btn btn-wa btn-full" id="vipAlignerSubmitBtn" ' + (isPreviewMode ? 'onclick="showToast(\'👁️ ده وضع المعاينة فقط\')"' : 'onclick="submitVipAlignerCheckinNow()"') + '>🚀 إرسال الفحص لدكتور محمود الآن</button>';
+          h += '<div id="vipAlignerDone" class="alert-box alert-green hidden" style="margin-top:9px;"></div>';
+          h += '</div>';
+        }
+        h += '</div>';
+      }
 
       // 3) رحلة العلاج + تذكير المطاط (Elastics)
       if ((cfg.showJourney && info.treatmentMonth) || (cfg.showElastics && info.elastics)) {
@@ -4505,8 +4818,24 @@
           }
         }
         if (cfg.showElastics && info.elastics) {
-          h += '<div style="margin-top:' + (cfg.showJourney && info.treatmentMonth ? '10px' : '0') + ';background:var(--vip-accent-soft);border:1px solid var(--vip-card-border);border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:700;color:var(--vip-accent-txt);">';
-          h += '🔗 تذكير المطاط الحالي (Elastics): <b>' + esc(info.elastics) + '</b> (' + esc(info.elasticsSide || 'الجهتين') + ') — التزامك بيه بيسرّع النتيجة جداً ✨';
+          const es = info.elasticsStats || { checkedToday: false, streak: 0, compliancePct: 0, last7: [] };
+          h += '<div id="vipElasticsBox" style="margin-top:' + (cfg.showJourney && info.treatmentMonth ? '12px' : '0') + ';background:var(--vip-accent-soft);border:1px solid var(--vip-card-border);border-radius:15px;padding:12px;">';
+          h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">';
+          h += '<span style="font-size:12.5px;font-weight:900;color:var(--vip-accent-txt);">🔗 مطاط التقويم: ' + esc(info.elastics) + ' (' + esc(info.elasticsSide || 'الجهتين') + ')</span>';
+          h += '<span class="vip-pill-accent">🔥 ' + es.streak + ' يوم متواصل</span>';
+          h += '</div>';
+          if (es.last7 && es.last7.length) {
+            h += '<div class="streak-days-row">';
+            es.last7.forEach(function(dy) {
+              h += '<div class="streak-day-cell ' + (dy.done ? 'done' : '') + ' ' + (dy.isToday ? 'today' : '') + '">' + esc(dy.label) + '<span class="streak-dot">' + (dy.done ? '✓' : '•') + '</span></div>';
+            });
+            h += '</div>';
+          }
+          if (es.checkedToday) {
+            h += '<div style="text-align:center;padding:9px;border-radius:11px;background:rgba(22,163,74,0.14);color:#15803d;font-size:12.5px;font-weight:900;">🎉 عاش! سجّلت التزامك بالمطاط النهارده' + (es.compliancePct ? (' • التزامك ' + es.compliancePct + '%') : '') + '</div>';
+          } else {
+            h += '<button class="btn vip-btn-primary btn-full" id="vipElasticsBtn" ' + (isPreviewMode ? 'onclick="showToast(\'🔥 التزام مسجل في المعاينة!\')"' : 'onclick="onVipElasticsCheckin(this)"') + '>✅ التزمت بالمطاط النهارده (+1 يوم 🔥)</button>';
+          }
           h += '</div>';
         }
         h += '</div>';
@@ -4529,6 +4858,7 @@
           h += '</div>';
           h += '<input type="range" min="0" max="100" value="50" style="width:100%;accent-color:var(--vip-accent);" oninput="updateVipBaSlider(this.value)" />';
           h += '<div style="text-align:center;font-size:11px;color:var(--vip-muted);font-weight:700;margin-top:3px;">اسحب الشريط للمقارنة بين أول زيارة وأحدث تطور</div>';
+          h += '<button class="btn vip-btn-gold btn-full" style="margin-top:10px;font-size:13px;" ' + (isPreviewMode ? 'onclick="showToast(\'👁️ في الكارت الحقيقي بيصنع فيديو 6 ثواني بالصور الحقيقية!\')"' : 'onclick="openStoryVideoMakerModal(\'patient\', null)"') + '>🎬 اصنع فيديو رحلة ابتسامتك (6 ثواني للـ Stories ✨)</button>';
         } else {
           h += '<img src="' + escAttr(patPhotos[0].thumbUrl) + '" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-top:6px;" />';
         }
@@ -4553,6 +4883,54 @@
         h += '<div style="font-size:13.5px;font-weight:900;margin-bottom:4px;">' + (isPostDebond ? 'مبروك ابتسامتك الجديدة! شاركنا رأيك' : 'رأيك يهمنا جداً') + '</div>';
         h += '<div style="font-size:11.5px;color:var(--vip-muted);margin-bottom:10px;">تقييمك في دقيقة واحدة على Google Maps بيسعدنا وبيساعد غيرك يختار بثقة.</div>';
         h += '<a class="btn vip-btn-primary" style="width:100%;" href="' + escAttr(info.reviewUrl) + '" target="_blank">⭐ اكتب تقييمك على Google Maps</a>';
+        h += '</div>';
+      }
+
+      // 6.5) مساعد العيادة الذكي + التحويل المباشر لإيميل د. محمود
+      if (cfg.showConcierge !== false) {
+        h += '<div class="vip-card-lux">';
+        h += '<div class="vip-card-kicker"><span>💬 عندك سؤال عن التقويم؟</span><span class="vip-pill-accent">رد فوري أو د. محمود</span></div>';
+        h += '<div style="font-size:11.5px;color:var(--vip-muted);margin-bottom:4px;">اضغط على سؤال جاهز أو اكتب سؤالك — وبضغطة تقدر تحوّله لدكتور محمود مباشرة:</div>';
+        h += '<div class="vip-quick-chips">';
+        ['ينفع آكل إيه وممنوع إيه؟', 'حاسس بشد بعد الجلسة', 'المطاط خلص أعمل إيه؟', 'ميعادي الجاي إمتى؟'].forEach(function(qTxt) {
+          h += '<button class="vip-qchip" onclick="onVipQuickQuestion(\'' + escJs(qTxt) + '\',' + (isPreviewMode ? 'true' : 'false') + ')">' + esc(qTxt) + '</button>';
+        });
+        h += '</div>';
+        h += '<div class="field" style="margin-bottom:8px;"><input id="vipAskInput" class="input" placeholder="اكتب سؤالك هنا بالعامية..." /></div>';
+        h += '<div class="actions-row" style="margin-top:0;">';
+        h += '<button class="btn vip-btn-primary btn-sm" id="vipAskBtn" ' + (isPreviewMode ? 'onclick="showToast(\'👁️ ده وضع المعاينة فقط\')"' : 'onclick="onVipAskConcierge(false)"') + '>✨ إجابة فورية</button>';
+        h += '<button class="btn vip-btn-outline btn-sm" id="vipEscBtn" ' + (isPreviewMode ? 'onclick="showToast(\'👁️ ده وضع المعاينة فقط\')"' : 'onclick="onVipAskConcierge(true)"') + '>📩 ابعت لدكتور محمود</button>';
+        h += '</div>';
+        h += '<div id="vipConciergeReply" class="vip-ai-reply hidden"></div>';
+        h += '</div>';
+      }
+
+      // 6.8) كارت «الدعوة الذهبية» — VIP Golden Referral Pass (خصم قسطين + 10% على المقدم)
+      if (cfg.showReferral !== false) {
+        const refBase = window.location.origin + window.location.pathname;
+        const refLink = refBase + '?ref=' + encodeURIComponent(token);
+        const refWaMsg = 'أهلاً 👋 عشان تجربتي مع د. محمود عزمي في التقويم ممتازة، جبتلك *دعوة VIP ذهبية* 🎁✨\n' +
+          'بمجرد ما تسجل منها هتاخد *خصم 10% على مقدم التقويم + أولوية حجز* في أي عيادة من عيادات د. محمود:\n' + refLink;
+        const rSt = info.referralStats || { total: 0, earned: 0 };
+
+        h += '<div class="vip-card-lux vip-referral-card">';
+        h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">';
+        h += '<span style="font-size:13.5px;font-weight:900;color:#f3dc98;">🎁 الدعوة الذهبية — اكسب خصم قسطين!</span>';
+        h += '<span style="font-size:10px;background:rgba(212,175,55,0.2);color:#f3dc98;padding:3px 9px;border-radius:999px;font-weight:800;border:1px solid rgba(212,175,55,0.4);">VIP PASS</span>';
+        h += '</div>';
+        h += '<div style="font-size:11.5px;color:rgba(250,245,234,0.85);line-height:1.55;">رشّح أي صاحب أو قريب عايز يعمل تقويم مع Dr.Mahmoud Azmy، والاتنين بتكسبوا فوراً:</div>';
+        h += '<div class="vip-ref-grid">';
+        h += '<div class="vip-ref-tile"><div class="vip-ref-tile-big">🎁 خصم قسطين</div><div class="vip-ref-tile-sub">ليك إنت كصاحب الدعوة</div></div>';
+        h += '<div class="vip-ref-tile"><div class="vip-ref-tile-big">✨ خصم 10%</div><div class="vip-ref-tile-sub">على مقدم الحالة الجديدة</div></div>';
+        h += '</div>';
+        if (rSt.total > 0) {
+          h += '<div style="font-size:11px;color:#86efac;font-weight:800;text-align:center;margin-bottom:8px;">🌟 دعوت ' + rSt.total + ' صديق حتى الآن' + (rSt.earned > 0 ? (' — مبروك! استحقيت خصم ' + (rSt.earned * 2) + ' قسط 🎉') : '') + '</div>';
+        }
+        h += '<div class="actions-row" style="margin-top:0;">';
+        h += '<a class="btn vip-btn-gold" href="https://wa.me/?text=' + encodeURIComponent(refWaMsg) + '" target="_blank">📲 ابعت دعوتك الذهبية على واتساب</a>';
+        h += '<button class="btn" style="background:rgba(255,255,255,0.12);color:#faf5ea;border:1px solid rgba(212,175,55,0.35);max-width:110px;" onclick="copyText(\'' + escJs(refLink) + '\')">📋 نسخ</button>';
+        h += '</div>';
+        h += '<div style="font-size:10px;color:rgba(250,245,234,0.62);text-align:center;margin-top:7px;">يُفعّل خصم القسطين تلقائياً بمجرد بدء وتركيب الحالة الجديدة.</div>';
         h += '</div>';
       }
 
@@ -4592,7 +4970,8 @@
       const d = _vipDraft || getActiveVipDesign_(null);
       const tMeta = getVipThemeMeta_(d.theme);
 
-      let html = '<div class="modal-head"><div style="font-size:15.5px;font-weight:800;">🎨 استوديو كارت المريض VIP</div><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div>';
+      let html = '<div class="modal-head"><div style="font-size:15.5px;font-weight:800;">🎨 استوديو الكارت والسايت (VIP)</div><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div>';
+      html += '<div style="font-size:11.5px;color:var(--muted);margin-bottom:9px;font-weight:700;">أي تغيير هنا يتطبّق فوراً على <b>كارت المريض VIP</b> وعلى <b>الموقع الرسمي (site.html)</b> معاً!</div>';
 
       // معاينة مصغّرة فورية باللوجو الأصلي والألوان الحالية
       html += '<div class="vip-mini-preview vip-theme-' + escAttr(d.theme) + ' vip-finish-' + escAttr(d.finish) + '">';
@@ -4647,6 +5026,8 @@
         { k: 'showPhotos', lbl: '✨ سلايدر الصور' },
         { k: 'showGuides', lbl: '📚 التعليمات' },
         { k: 'showWhatsapp', lbl: '📲 زر واتساب' },
+        { k: 'showConcierge', lbl: '💬 مساعد العيادة' },
+        { k: 'showReferral', lbl: '🎁 الدعوة الذهبية' },
         { k: 'showReview', lbl: '⭐ تقييم جوجل' },
         { k: 'showEmergency', lbl: '🚨 خط الطوارئ' }
       ].forEach(function(tg) {
@@ -4665,9 +5046,13 @@
       html += '<div class="field"><label>رقم واتساب موحّد للتواصل من الكارت (اختياري — لو فاضي بيستخدم رقم سكرتيرة العيادة)</label>';
       html += '<input class="input" inputmode="tel" value="' + escAttr(d.whatsappNumber || '') + '" oninput="_vipDraft.whatsappNumber=this.value" placeholder="01xxxxxxxxx" /></div>';
 
-      html += '<button class="btn btn-primary btn-full" style="margin-bottom:8px;" onclick="saveVipDesignNow(this)">💾 حفظ وتطبيق التصميم على كل المرضى فوراً</button>';
+      html += '<button class="btn btn-primary btn-full" style="margin-bottom:8px;" onclick="saveVipDesignNow(this)">💾 حفظ وتطبيق على الكارت والسايت فوراً</button>';
       html += '<div class="actions-row">';
-      html += '<button class="btn btn-amber btn-sm" onclick="openVipFullPreview()">👁️ معاينة كاملة بالشاشة</button>';
+      html += '<button class="btn btn-amber btn-sm" onclick="openVipFullPreview()">👁️ معاينة الكارت</button>';
+      html += '<a class="btn btn-blue btn-sm" href="site.html?preview=1" target="_blank">🌐 معاينة السايت</a>';
+      html += '<button class="btn btn-outline btn-sm" onclick="copyOfficialSiteUrl()">📋 رابط السايت</button>';
+      html += '</div>';
+      html += '<div class="actions-row">';
       html += '<button class="btn btn-outline btn-sm" onclick="onRefreshVipDesignFromDrive(this)">🔄 سحب آخر تصميم من Drive</button>';
       html += '</div>';
       openModal(html);
@@ -4686,8 +5071,24 @@
         daysLeft: 3,
         startDate: '2026-04-01',
         treatmentMonth: 8,
+        bookedTimeAr: '05:30 م',
         elastics: 'Class II',
         elasticsSide: 'الجهتين',
+        elasticsStats: {
+          checkedToday: false,
+          streak: 6,
+          compliancePct: 86,
+          last7: [
+            { label: 'سبت', done: true, isToday: false },
+            { label: 'أحد', done: true, isToday: false },
+            { label: 'اثنين', done: true, isToday: false },
+            { label: 'ثلاثاء', done: true, isToday: false },
+            { label: 'أربعاء', done: true, isToday: false },
+            { label: 'خميس', done: true, isToday: false },
+            { label: 'جمعة', done: false, isToday: true }
+          ]
+        },
+        referralStats: { total: 1, earned: 0 },
         bookingUrl: 'https://sites.google.com/view/drmahmoudazmy/perla',
         mapsUrl: 'https://maps.google.com',
         reviewUrl: 'https://maps.google.com',
@@ -4713,6 +5114,11 @@
       document.getElementById('patientPortalShell').classList.add('hidden');
       document.getElementById('appShell').classList.remove('hidden');
       renderVipDesignerModal_();
+    }
+
+    function copyOfficialSiteUrl() {
+      const dir = window.location.origin + window.location.pathname.replace(/[^/]*$/, '');
+      copyText(dir + 'site.html');
     }
 
     function saveVipDesignNow(btn) {
@@ -4769,11 +5175,16 @@
       const btn = document.getElementById('vipEmSubmitBtn');
       if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري إرسال البلاغ...'; }
       google.script.run
-        .withSuccessHandler(function() {
+        .withSuccessHandler(function(res) {
           if (btn) btn.classList.add('hidden');
           const d = document.getElementById('vipEmDone');
           if (d) {
-            d.textContent = '✅ تم استلام بلاغك بنجاح! د. محمود وفريق العيادة هيتواصلوا معاك في أقرب وقت 🦷';
+            const tr = res && res.triage;
+            let msgHtml = '<b>✅ تم استلام بلاغك وإرساله فوراً لدكتور محمود!</b>';
+            if (tr && tr.patientTip) {
+              msgHtml += '<div style="margin-top:7px;padding-top:7px;border-top:1px dashed rgba(22,101,52,0.3);font-weight:700;line-height:1.6;">🩺 <b>نصيحة سريعة لحد ما نتواصل معاك:</b><br>' + esc(tr.patientTip) + '</div>';
+            }
+            d.innerHTML = msgHtml;
             d.classList.remove('hidden');
           }
         })
@@ -4852,6 +5263,37 @@
           h += '<span>إجمالي: ' + item.totalPaid.toLocaleString() + ' • نصيبك: <b style="color:var(--green);">' + item.doctorShare.toLocaleString() + '</b></span>';
           h += '</div>';
         });
+        h += '</div>';
+      }
+
+      // 🧭 بوصلة ربحية الساعة (Profit Per Chair-Hour — صافي بدون تعقيد المواصلات)
+      const comp = fin.profitabilityCompass;
+      if (comp) {
+        const cList = (STATE.compassView === 'curMonth') ? (comp.curMonth || []) : (comp.last30 || []);
+        h += '<div class="section-title"><span>🧭 بوصلة ربحية الساعة (Profit / Chair-Hour)</span></div>';
+        h += '<div class="chips" style="margin-bottom:8px;">';
+        h += '<button class="chip ' + (STATE.compassView !== 'curMonth' ? 'active' : '') + '" onclick="STATE.compassView=\'last30\';renderStats();">آخر 30 يوم</button>';
+        h += '<button class="chip ' + (STATE.compassView === 'curMonth' ? 'active' : '') + '" onclick="STATE.compassView=\'curMonth\';renderStats();">الشهر الحالي (' + esc(mo.monthLabel) + ')</button>';
+        h += '</div>';
+        h += '<div class="compass-card">';
+        if (!cList.length) {
+          h += '<div style="font-size:12px;color:var(--muted);text-align:center;padding:8px;">سجّل دفعات العيادات عشان تظهرلك ربحية كل ساعة كرسي أوتوماتيك.</div>';
+        } else {
+          const maxPph = Math.max.apply(null, cList.map(function(x) { return x.profitPerHour || 0; }).concat([1]));
+          cList.forEach(function(it, cIdx) {
+            const pct = it.profitPerHour > 0 ? Math.max(8, Math.round((it.profitPerHour / maxPph) * 100)) : 4;
+            const fillCls = cIdx === 0 && it.profitPerHour > 0 ? 'compass-fill-gold' : (pct >= 55 ? 'compass-fill-green' : 'compass-fill-amber');
+            const rankTag = cIdx === 0 && it.profitPerHour > 0 ? '🏆 الأعلى ربحية' : (pct >= 60 ? '⚡ كفاءة ممتازة' : (it.chairHours > 0 ? '💡 راجع النسبة/الضغط' : '📌 بدون ساعات كالندر'));
+            h += '<div class="compass-row">';
+            h += '<div class="bar-top"><span><b>' + (cIdx + 1) + '. ' + esc(it.clinic.replace(' Dental Clinic', '')) + '</b> <span class="badge ' + (cIdx === 0 && it.profitPerHour > 0 ? 'b-amber' : 'b-gray') + '" style="font-size:9.5px;">' + rankTag + '</span></span><span style="color:var(--green-txt);font-weight:900;">' + (it.profitPerHour > 0 ? (it.profitPerHour.toLocaleString() + ' ج/ساعة') : '—') + '</span></div>';
+            h += '<div class="bar-track" style="margin:4px 0 5px;"><div class="bar-fill ' + fillCls + '" style="width:' + pct + '%;"></div></div>';
+            h += '<div style="font-size:11px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;">';
+            h += '<span>نصيبك: <b style="color:var(--text);">' + it.doctorShare.toLocaleString() + ' ج</b></span>';
+            h += '<span>ساعات كرسي: <b style="color:var(--text);">' + it.chairHours + ' س</b> (' + it.patientsCount + ' حالة)</span>';
+            h += '<span>متوسط الحالة: <b style="color:var(--text);">' + it.avgPerPatient.toLocaleString() + ' ج</b></span>';
+            h += '</div></div>';
+          });
+        }
         h += '</div>';
       }
 
@@ -5470,6 +5912,1435 @@
           handleErr(err);
         })
         .refreshCalAvailabilityNow();
+    }
+
+
+    // =====================================================================
+    // V6.7: رادار تقييمات التقويم الشفاف (Clear Aligners Leads + تقييم بـ 3 ضغطات)
+    // =====================================================================
+    function getAlignersPortalBaseUrl_() {
+      return window.location.origin + window.location.pathname.replace(/[^/]*$/, '') + 'aligners.html';
+    }
+
+    function renderAlignerLeadsBanner_(leads) {
+      if (!leads || !leads.length) return '';
+      const awaitingDoc = leads.filter(function(l) { return l.status === 'بانتظار تقييم الدكتور'; });
+      const needFollow = leads.filter(function(l) { return l.needsFollowUp; });
+      if (!awaitingDoc.length && !needFollow.length) return '';
+
+      let h = '<div class="alert-box alert-amber" style="border-color:#c5a265;">';
+      h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">';
+      h += '<div><b>✨ رادار الألاينر (Clear Aligners):</b> ' +
+           (awaitingDoc.length ? ('ملفات تنتظر تقييمك: <b>' + awaitingDoc.length + '</b>') : '') +
+           (awaitingDoc.length && needFollow.length ? ' | ' : '') +
+           (needFollow.length ? ('متابعات مستحقة (+3 أيام): <b>' + needFollow.length + '</b>') : '') + '</div>';
+      h += '<button class="btn btn-primary btn-xs" onclick="openAlignerLeadsModal()">فتح التقييمات ←</button>';
+      h += '</div></div>';
+      return h;
+    }
+
+    function openAlignerLeadsModal() {
+      const leads = (STATE.data && STATE.data.alignerLeads) || [];
+      const portalUrl = getAlignersPortalBaseUrl_();
+
+      let html = '<div class="modal-head"><div style="font-size:15.5px;font-weight:800;">✨ تقييمات التقويم الشفاف (Leads)</div><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div>';
+
+      html += '<div class="sub-box" style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">';
+      html += '<div style="font-size:11.5px;font-weight:700;">رابط بوابة التقييم المجاني (للإعلانات وGoogle Sites):</div>';
+      html += '<div style="display:flex;gap:5px;">';
+      html += '<button class="btn btn-primary btn-xs" onclick="copyText(\'' + escJs(portalUrl) + '\')">📋 نسخ الرابط</button>';
+      html += '<a class="btn btn-outline btn-xs" href="' + escAttr(portalUrl) + '" target="_blank">🌐 فتح</a>';
+      html += '</div></div>';
+
+      if (!leads.length) {
+        html += '<div class="empty-box">لا توجد طلبات تقييم ألاينر مفتوحة حالياً — بمجرد ما أي مريض يرفع Ortho File أو يستخرج روشتة أشعة هيظهر هنا فوراً.</div>';
+        openModal(html);
+        return;
+      }
+
+      leads.forEach(function(l) {
+        const badgeCls = l.status === 'بانتظار تقييم الدكتور' ? 'b-red' : (l.status === 'تم التقييم' ? 'b-green' : 'b-amber');
+        const repUrl = portalUrl + '?r=' + encodeURIComponent(l.token);
+
+        html += '<div class="card" style="padding:11px 12px;">';
+        html += '<div class="card-head"><div>';
+        html += '<div class="card-name">' + esc(l.name) + '</div>';
+        html += '<div class="card-meta">📍 ' + esc(l.area || '—') + ' • ' + esc(l.modeLabel) + ' • ' + esc(l.createdDate) + '</div>';
+        if (l.concern) html += '<div class="card-meta">🎯 الهدف: <b>' + esc(l.concern) + '</b></div>';
+        if (l.suitability || l.estDuration) {
+          html += '<div class="card-meta" style="color:var(--green-txt);">✦ ' + esc(l.suitability) + (l.estDuration ? ' • المدة: ' + esc(l.estDuration) : '') + '</div>';
+        }
+        html += '</div><span class="badge ' + badgeCls + '">' + esc(l.status) + '</span></div>';
+
+        html += '<div class="actions-row">';
+        if (l.driveFolderUrl) {
+          html += '<a class="btn btn-blue btn-xs" href="' + escAttr(l.driveFolderUrl) + '" target="_blank">📂 ملفات Drive</a>';
+        }
+        if (l.externalLink) {
+          html += '<a class="btn btn-outline btn-xs" href="' + escAttr(l.externalLink) + '" target="_blank">🔗 رابط الأشعة</a>';
+        }
+        if (STATE.role === 'doctor') {
+          html += '<button class="btn btn-primary btn-xs" onclick="openEvaluateAlignerLeadModal(\'' + escJs(l.id) + '\')">🩺 تقييم سريع</button>';
+        }
+        if (l.waPhone) {
+          let waText = '';
+          if (l.status === 'بانتظار الأشعة') {
+            waText = 'أهلاً يا ' + l.name + ' 👋 بنطمن عليك من عيادة د. محمود عزمي — لو عملت الـ Ortho File في ' + (l.center || 'مركز الأشعة') + ' تقدر ترفعه مباشرة من هنا للتقييم المجاني:\n' + portalUrl + '?name=' + encodeURIComponent(l.name) + '&phone=' + encodeURIComponent(l.phone);
+          } else if (l.status === 'تم التقييم') {
+            waText = 'أهلاً يا ' + l.name + ' 👋 د. محمود عزمي راجع الـ Ortho File الخاص بك وتقرير التقييم الرقمي للتقويم الشفاف جاهز دلوقتي ✨\nتقدر تشوف التقييم وتحجز جلسة الـ 3D Scan من هنا:\n' + repUrl;
+          } else {
+            waText = 'أهلاً يا ' + l.name + ' 👋 بخصوص طلب التقييم الرقمي للتقويم الشفاف مع د. محمود عزمي';
+          }
+          html += '<a class="btn btn-wa btn-xs" href="https://wa.me/' + l.waPhone + '?text=' + encodeURIComponent(waText) + '" target="_blank">📲 واتساب</a>';
+        }
+        html += '</div>';
+        if (l.status === 'تم التقييم' || l.status === 'حجز 3D Scan') {
+          html += '<div class="actions-row" style="margin-top:6px;">';
+          html += '<button class="btn btn-green btn-xs" onclick="onQuickAlignerStatus(\'' + escJs(l.id) + '\', \'حجز 3D Scan\')">📅 حجز Scan</button>';
+          html += '<button class="btn btn-outline btn-xs" onclick="onQuickAlignerStatus(\'' + escJs(l.id) + '\', \'مغلق\')">✕ إغلاق</button>';
+          html += '</div>';
+        }
+        html += '</div>';
+      });
+
+      openModal(html);
+    }
+
+    function openEvaluateAlignerLeadModal(leadId) {
+      const l = (STATE.data.alignerLeads || []).find(function(x) { return x.id === leadId; });
+      if (!l) return;
+
+      const clinicOpts = (STATE.data.clinics || []).map(function(c) {
+        return '<option value="' + escAttr(c.name) + '" ' + (c.name === l.recommendedClinic ? 'selected' : '') + '>' + esc(c.name) + ' (' + esc(c.area) + ')</option>';
+      }).join('');
+
+      let html = '<div class="modal-head"><div style="font-size:15.5px;font-weight:800;">🩺 تقييم حالة: ' + esc(l.name) + '</div><button class="btn btn-outline btn-sm" onclick="openAlignerLeadsModal()">رجوع</button></div>';
+      if (l.driveFolderUrl || l.externalLink) {
+        html += '<div class="actions-row" style="margin-bottom:10px;">';
+        if (l.driveFolderUrl) html += '<a class="btn btn-blue btn-sm" href="' + escAttr(l.driveFolderUrl) + '" target="_blank">📂 فتح الأشعة والصور على Drive</a>';
+        if (l.externalLink) html += '<a class="btn btn-outline btn-sm" href="' + escAttr(l.externalLink) + '" target="_blank">🔗 فتح رابط المريض</a>';
+        html += '</div>';
+      }
+
+      html += '<div class="field"><label>1️⃣ ملاءمة الحالة للتقويم الشفاف</label><select id="alSuit">';
+      ['مثالية للتقويم الشفاف', 'مناسبة للتقويم الشفاف', 'تحتاج تقييم إكلينيكي قبل القرار', 'الأفضل تقويم ثابت'].forEach(function(opt) {
+        html += '<option value="' + opt + '" ' + (l.suitability === opt ? 'selected' : '') + '>' + opt + '</option>';
+      });
+      html += '</select></div>';
+
+      html += '<div class="field"><label>2️⃣ المدة التقديرية المتوقعة</label><select id="alDur">';
+      ['4 – 6 شهور', '6 – 9 شهور', '8 – 12 شهر', '12 – 16 شهر', '16 – 20 شهر', 'تُحدد بدقة بعد الـ 3D Scan'].forEach(function(dOpt) {
+        html += '<option value="' + dOpt + '" ' + (l.estDuration === dOpt ? 'selected' : '') + '>' + dOpt + '</option>';
+      });
+      html += '</select></div>';
+
+      html += '<div class="field"><label>3️⃣ العيادة المقترحة لجلسة الـ 3D Scan</label><select id="alClinic">' + clinicOpts + '</select></div>';
+      html += '<div class="field"><label>4️⃣ ملاحظة إكلينيكية مختصرة تظهر للمريض في التقرير (اختياري)</label>';
+      html += '<textarea id="alNote" class="input" rows="3" placeholder="مثال: الحالة ممتازة للتقويم الشفاف وهتحقق نتيجة رائعة بدون خلع — تنورنا في جلسة الـ 3D Scan لمشاهدة محاكاة النتيجة النهائية.">' + esc(l.doctorNote || '') + '</textarea></div>';
+
+      html += '<button class="btn btn-primary btn-full" onclick="submitAlignerEvaluation(\'' + escJs(l.id) + '\', this)">💾 حفظ التقييم وتجهيز رابط التقرير</button>';
+      openModal(html);
+    }
+
+    function submitAlignerEvaluation(leadId, btn) {
+      const l = (STATE.data.alignerLeads || []).find(function(x) { return x.id === leadId; });
+      if (!l) return;
+      if (btn) btn.disabled = true;
+      showToast('⏳ جاري حفظ التقييم وتجهيز التقرير الرقمي...');
+
+      const payload = {
+        id: leadId,
+        status: 'تم التقييم',
+        suitability: document.getElementById('alSuit').value,
+        estDuration: document.getElementById('alDur').value,
+        recommendedClinic: document.getElementById('alClinic').value,
+        doctorNote: document.getElementById('alNote').value.trim()
+      };
+
+      google.script.run
+        .withSuccessHandler(function(res) {
+          const repUrl = getAlignersPortalBaseUrl_() + '?r=' + encodeURIComponent(res.token || l.token);
+          const waMsg = 'أهلاً يا ' + l.name + ' 👋 د. محمود عزمي راجع الـ Ortho File الخاص بك وتقرير التقييم الرقمي للتقويم الشفاف جاهز دلوقتي ✨\n' +
+            'تقدر تطلع على التقييم والمدة التقديرية وتحجز جلسة الـ 3D Scan مباشرة من هنا:\n' + repUrl;
+
+          let h = '<div class="modal-head"><div style="font-size:15.5px;font-weight:800;color:var(--green);">✅ التقرير الرقمي جاهز للإرسال!</div><button class="btn btn-outline btn-sm" onclick="closeModal();loadData(false);">إغلاق</button></div>';
+          h += '<div class="alert-box alert-green">تم حفظ تقييم <b>' + esc(l.name) + '</b> (' + esc(payload.suitability) + ' • ' + esc(payload.estDuration) + ').</div>';
+          if (l.waPhone) {
+            h += '<a class="btn btn-wa btn-full" style="margin-bottom:8px;" href="https://wa.me/' + l.waPhone + '?text=' + encodeURIComponent(waMsg) + '" target="_blank">📲 إرسال تقرير التقييم للمريض على واتساب</a>';
+          }
+          h += '<div class="actions-row">';
+          h += '<button class="btn btn-primary" onclick="copyText(\'' + escJs(repUrl) + '\')">📋 نسخ رابط التقرير</button>';
+          h += '<a class="btn btn-outline" href="' + escAttr(repUrl) + '" target="_blank">👁️ معاينة التقرير</a>';
+          h += '</div>';
+          openModal(h);
+          loadData(false);
+        })
+        .withFailureHandler(function(err) {
+          if (btn) btn.disabled = false;
+          handleErr(err);
+        })
+        .updateAlignerLead(payload);
+    }
+
+    function onQuickAlignerStatus(leadId, newStatus) {
+      showToast('⏳ جاري تحديث الحالة...');
+      google.script.run
+        .withSuccessHandler(function() {
+          showToast('✅ تم التحديث');
+          loadData(false);
+          closeModal();
+        })
+        .withFailureHandler(handleErr)
+        .updateAlignerLead({ id: leadId, status: newStatus });
+    }
+
+
+
+    // =====================================================================
+    // V6.8: الإرسال الجماعي لكارت المريض VIP (توليد الكل + طابور واتساب + أوتوماتيك API وإيميل)
+    // =====================================================================
+    let _bulkVip = {
+      clinic: 'الكل',
+      onlyUnsent: true,
+      onlyActive: true,
+      lastAutoRes: null
+    };
+
+    function getAppBaseUrl_() {
+      return window.location.origin + window.location.pathname;
+    }
+
+    function buildVipCardWaMessage_(p, magicUrl) {
+      return 'أهلاً يا ' + p.name + ' 👋 ده كارت متابعة التقويم الشخصي الخاص بك مع د. محمود عزمي 🦷✨\n' +
+        'تقدر منه تشوف ميعادك الجاي، عداد رحلتك، اللوكيشن، وتعليمات التقويم — وكمان تبلّغنا فوراً لو فيه أي طوارئ أو براكت وقعت:\n' +
+        magicUrl;
+    }
+
+    function getFilteredBulkVipPatients_() {
+      const all = (STATE.data && STATE.data.patients) || [];
+      return all.filter(function(p) {
+        if (_bulkVip.onlyActive && p.status !== 'نشط') return false;
+        if (_bulkVip.clinic !== 'الكل' && p.clinic !== _bulkVip.clinic) return false;
+        return true;
+      });
+    }
+
+    function openBulkVipSendModal() {
+      _bulkVip.lastAutoRes = null;
+      renderBulkVipSendModal_();
+    }
+
+    function renderBulkVipSendModal_() {
+      const baseUrl = getAppBaseUrl_();
+      const allInScope = getFilteredBulkVipPatients_();
+      const missingTokens = allInScope.filter(function(p) { return !p.portalToken; });
+      const sentInScope = allInScope.filter(function(p) { return Boolean(p.portalSentAt); });
+      const targets = _bulkVip.onlyUnsent
+        ? allInScope.filter(function(p) { return !p.portalSentAt; })
+        : allInScope;
+
+      const targetsWithWa = targets.filter(function(p) { return Boolean(p.waPhone); });
+      const targetsWithEmail = targets.filter(function(p) { return Boolean(p.email && p.email.indexOf('@') !== -1); });
+      const nextWa = targetsWithWa.find(function(p) { return Boolean(p.portalToken); }) || targetsWithWa[0] || null;
+      const waCfg = (STATE.data && STATE.data.waCloudConfig) || { configured: false, templateName: 'vip_card_pass', templateLang: 'ar' };
+
+      const clinicOpts = '<option value="الكل"' + (_bulkVip.clinic === 'الكل' ? ' selected' : '') + '>كل العيادات (' + ((STATE.data && STATE.data.patients) || []).filter(function(x){ return !_bulkVip.onlyActive || x.status === 'نشط'; }).length + ')</option>' +
+        ((STATE.data && STATE.data.clinics) || []).map(function(c) {
+          const cnt = ((STATE.data && STATE.data.patients) || []).filter(function(x) {
+            return x.clinic === c.name && (!_bulkVip.onlyActive || x.status === 'نشط');
+          }).length;
+          return '<option value="' + escAttr(c.name) + '"' + (_bulkVip.clinic === c.name ? ' selected' : '') + '>' + esc(c.name.replace(' Dental Clinic', '')) + ' (' + cnt + ')</option>';
+        }).join('');
+
+      let html = '<div class="modal-head"><div style="font-size:15.5px;font-weight:800;">🌟 إرسال كارت الـ VIP لجميع المرضى</div><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div>';
+
+      // فلاتر العيادة والحالة
+      html += '<div class="sub-box">';
+      html += '<div class="field" style="margin-bottom:8px;"><label>اختار العيادة المستهدفة</label><select onchange="_bulkVip.clinic=this.value;_bulkVip.lastAutoRes=null;renderBulkVipSendModal_();">' + clinicOpts + '</select></div>';
+      html += '<div class="chips-wrap" style="margin-bottom:8px;">';
+      html += '<button class="chip ' + (_bulkVip.onlyUnsent ? 'active' : '') + '" onclick="_bulkVip.onlyUnsent=!_bulkVip.onlyUnsent;renderBulkVipSendModal_();">' + (_bulkVip.onlyUnsent ? '✅ ' : '') + 'اللي لسه ما اتبعتلهمش فقط</button>';
+      html += '<button class="chip ' + (_bulkVip.onlyActive ? 'active' : '') + '" onclick="_bulkVip.onlyActive=!_bulkVip.onlyActive;renderBulkVipSendModal_();">' + (_bulkVip.onlyActive ? '✅ ' : '') + 'المرضى النشطين فقط</button>';
+      html += '</div>';
+      html += '<div style="display:flex;flex-wrap:wrap;gap:6px;font-size:11px;font-weight:800;">';
+      html += '<span class="badge b-gray">المستهدفين: ' + targets.length + '</span>';
+      html += '<span class="badge b-green">📲 بواتساب: ' + targetsWithWa.length + '</span>';
+      html += '<span class="badge b-amber">📧 بإيميل: ' + targetsWithEmail.length + '</span>';
+      html += '<span class="badge b-green">✅ اتبعتلهم سابقاً: ' + sentInScope.length + '/' + allInScope.length + '</span>';
+      html += '</div></div>';
+
+      // الخطوة 1: توليد كل الكروت الناقصة بضغطة واحدة
+      if (missingTokens.length > 0) {
+        html += '<div class="alert-box alert-amber">';
+        html += '<div style="margin-bottom:7px;">⚡ فيه <b>' + missingTokens.length + ' مريض</b> لسه ما اتعملهمش رابط كارت VIP — اضغط هنا نجهّزهم كلهم في ثانية واحدة:</div>';
+        html += '<button class="btn btn-primary btn-full btn-sm" onclick="onGenerateAllVipTokens(this)">⚡ توليد وتجهيز كل الكروت الناقصة (' + missingTokens.length + ' مريض)</button>';
+        html += '</div>';
+      }
+
+      // نتيجة آخر إرسال أوتوماتيك إن وجدت
+      if (_bulkVip.lastAutoRes) {
+        const r = _bulkVip.lastAutoRes;
+        html += '<div class="alert-box ' + (r.failedCount > 0 ? 'alert-amber' : 'alert-green') + '">';
+        html += '<b>' + (r.channel === 'email' ? '📧 نتيجة الإرسال بالإيميل:' : '🤖 نتيجة الإرسال عبر WhatsApp API:') + '</b><br>';
+        html += '✅ تم الإرسال بنجاح: <b>' + r.sentCount + '</b>';
+        if (r.failedCount) html += ' &nbsp;|&nbsp; ⚠️ فشل: <b>' + r.failedCount + '</b>';
+        if (r.skippedMissingContact) html += ' &nbsp;|&nbsp; بدون رقم/إيميل: <b>' + r.skippedMissingContact + '</b>';
+        if (r.remainingCount > 0) html += '<br>⏳ متبقي <b>' + r.remainingCount + '</b> مريض في الدفعة التالية — اضغط زر الإرسال تاني لاستكمالهم.';
+        if (r.errors && r.errors.length) {
+          html += '<div style="font-size:11px;margin-top:5px;">تفاصيل: ' + esc(r.errors.join(' | ')) + '</div>';
+        }
+        html += '</div>';
+      }
+
+      // -----------------------------------------------------------------
+      // الطريقة 1: الإرسال الأوتوماتيك الحقيقي بضغطة واحدة (WhatsApp Cloud API + إيميل)
+      // -----------------------------------------------------------------
+      if (STATE.role === 'doctor') {
+        html += '<div class="sub-box" style="border-color:var(--primary);">';
+        html += '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:7px;">';
+        html += '<span style="font-size:12.5px;font-weight:800;color:var(--primary);">🤖 1) إرسال أوتوماتيك بضغطة واحدة (من السيرفر)</span>';
+        html += '<button class="btn btn-outline btn-xs" onclick="openWaCloudConfigModal()">' + (waCfg.configured ? '⚙️ Meta مربوط' : '🔑 ربط Meta API') + '</button>';
+        html += '</div>';
+
+        if (waCfg.configured) {
+          html += '<button class="btn btn-primary btn-full" style="margin-bottom:7px;" ' + (!targetsWithWa.length ? 'disabled' : '') + ' onclick="onSendBulkVipAuto(\'whatsapp_api\', this)">🤖 إرسال أوتوماتيك على واتساب للجميع الآن (' + targetsWithWa.length + ' مريض)</button>';
+        } else {
+          html += '<div style="font-size:11.5px;color:var(--muted);margin-bottom:7px;">لإرسال واتساب للجميع أوتوماتيك بضغطة واحدة بدون فتح تطبيق واتساب: اربط <b>WhatsApp Cloud API</b> من الزرار فوق (أو استخدم الإيميل وطابور واتساب السريع تحت فوراً).</div>';
+        }
+
+        if (targetsWithEmail.length > 0) {
+          html += '<button class="btn btn-blue btn-full btn-sm" onclick="onSendBulkVipAuto(\'email\', this)">📧 إرسال أوتوماتيك بالإيميل الآن — مجاني (' + targetsWithEmail.length + ' مريض)</button>';
+        } else {
+          html += '<div style="font-size:11px;color:var(--muted);">📧 لا يوجد مرضى بإيميل مسجّل ضمن هذه القائمة.</div>';
+        }
+        html += '</div>';
+      }
+
+      // -----------------------------------------------------------------
+      // الطريقة 2: طابور الإرسال السريع على واتسابك العادي (شغّال فوراً ومجاناً)
+      // -----------------------------------------------------------------
+      html += '<div class="sub-box" style="border-color:var(--wa);">';
+      html += '<div style="font-size:12.5px;font-weight:800;color:var(--green-txt);margin-bottom:7px;">🚀 2) طابور واتساب السريع (شغّال دلوقتي على واتسابك العادي)</div>';
+
+      if (!targetsWithWa.length) {
+        html += '<div class="empty-box" style="padding:12px;font-size:12px;">🎉 كل المرضى اللي ليهم رقم واتساب في القائمة دي اتبعتلهم الكارت بالفعل!</div>';
+      } else if (missingTokens.length > 0) {
+        html += '<div style="font-size:12px;color:var(--amber-txt);font-weight:700;">اضغط أولاً على زر <b>«⚡ توليد وتجهيز كل الكروت الناقصة»</b> فوق عشان يفتحلك طابور الإرسال السريع فوراً.</div>';
+      } else if (nextWa) {
+        const nextUrl = baseUrl + '?p=' + encodeURIComponent(nextWa.portalToken);
+        const nextMsg = buildVipCardWaMessage_(nextWa, nextUrl);
+        const nextHref = 'https://wa.me/' + nextWa.waPhone + '?text=' + encodeURIComponent(nextMsg);
+        html += '<div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">كل ضغطة بتفتح واتساب المريض الجاهز بالرابط وتعلّم عليه <b>✅ تم</b> أوتوماتيك وتجهّزلك اللي بعده فوراً:</div>';
+        html += '<a class="btn btn-wa btn-full" style="margin-bottom:8px;font-size:13.5px;" href="' + escAttr(nextHref) + '" target="_blank" onclick="onMarkVipSentFast(' + nextWa.row + ')">📲 إرسال للتالي (متبقي ' + targetsWithWa.length + '): ' + esc(nextWa.name) + '</a>';
+      }
+
+      // زر نسخ أو إرسال اللستة لسكرتيرة العيادة المختارة (ممتاز للـ 8 عيادات الشريكة!)
+      if (_bulkVip.clinic !== 'الكل' && targets.length > 0 && missingTokens.length === 0) {
+        const cObj = ((STATE.data && STATE.data.clinics) || []).find(function(c) { return c.name === _bulkVip.clinic; });
+        const secWa = (cObj && cObj.secretaryPhone && cObj.secretaryPhone !== '—')
+          ? cObj.secretaryPhone.replace(/[^\d]/g, '').replace(/^0/, '20')
+          : '';
+        html += '<div class="actions-row" style="margin-top:6px;">';
+        html += '<button class="btn btn-outline btn-xs" onclick="copyClinicVipLinksForSecretary()">📋 نسخ روابط العيادة للسكرتيرة (' + targets.length + ')</button>';
+        if (secWa) {
+          html += '<button class="btn btn-wa btn-xs" onclick="sendClinicVipLinksToSecretary(\'' + escJs(secWa) + '\')">📲 إرسال اللستة لسكرتيرة العيادة</button>';
+        }
+        html += '</div>';
+      }
+
+      // قائمة المرضى المستهدفين للإرسال الفردي أو التخطي
+      if (targets.length > 0 && missingTokens.length === 0) {
+        html += '<div style="max-height:220px;overflow-y:auto;margin-top:9px;border-top:1px dashed var(--border);padding-top:7px;">';
+        targets.slice(0, 60).forEach(function(p) {
+          const pUrl = baseUrl + '?p=' + encodeURIComponent(p.portalToken);
+          const pHref = p.waPhone ? ('https://wa.me/' + p.waPhone + '?text=' + encodeURIComponent(buildVipCardWaMessage_(p, pUrl))) : '';
+          html += '<div class="roster-row" style="padding:7px 9px;margin-bottom:5px;">';
+          html += '<div class="roster-row-main"><div class="roster-row-name" style="font-size:12.5px;">' + esc(p.name) + (p.portalSentAt ? ' <span class="badge b-green" style="font-size:9.5px;">✅</span>' : '') + '</div>';
+          html += '<div class="roster-row-sub">' + esc(p.clinic.replace(' Dental Clinic', '')) + ' • ' + esc(p.phone || 'بدون رقم') + '</div></div>';
+          html += '<div class="roster-row-acts">';
+          if (pHref) {
+            html += '<a class="btn btn-wa btn-xs" href="' + escAttr(pHref) + '" target="_blank" onclick="onMarkVipSentFast(' + p.row + ')">📲</a>';
+          }
+          html += '<button class="btn btn-outline btn-xs" title="نسخ رابط الكارت" onclick="copyText(\'' + escJs(pUrl) + '\')">🔗</button>';
+          if (!p.portalSentAt) {
+            html += '<button class="btn btn-green btn-xs" title="تعليم كتم الإرسال" onclick="onMarkVipSentFast(' + p.row + ')">✓</button>';
+          }
+          html += '</div></div>';
+        });
+        if (targets.length > 60) {
+          html += '<div style="text-align:center;font-size:11px;color:var(--muted);padding:4px;">... و ' + (targets.length - 60) + ' مريض آخرين (استخدم فلتر العيادة أو زر الإرسال للتالي)</div>';
+        }
+        html += '</div>';
+      }
+      html += '</div>';
+
+      openModal(html);
+    }
+
+    function onGenerateAllVipTokens(btn) {
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري توليد الكروت في Google Sheet...'; }
+      showToast('⏳ جاري توليد كروت الـ VIP الناقصة...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          const map = (res && res.tokensByRow) || {};
+          ((STATE.data && STATE.data.patients) || []).forEach(function(p) {
+            if (map[p.row]) p.portalToken = map[p.row];
+          });
+          showToast('⚡ تم تجهيز ' + (res.createdCount || 0) + ' كارت VIP جديد — الكل جاهز للإرسال!');
+          renderBulkVipSendModal_();
+        })
+        .withFailureHandler(function(err) {
+          if (btn) btn.disabled = false;
+          handleErr(err);
+        })
+        .generateAllPatientPortalTokens({
+          clinic: _bulkVip.clinic,
+          onlyActive: _bulkVip.onlyActive
+        });
+    }
+
+    function onMarkVipSentFast(patientRow) {
+      const p = ((STATE.data && STATE.data.patients) || []).find(function(x) { return x.row === patientRow; });
+      if (p) {
+        p.portalSentAt = (STATE.data && STATE.data.todayStr ? STATE.data.todayStr : 'اليوم') + ' (واتساب)';
+      }
+      setTimeout(function() { renderBulkVipSendModal_(); }, 250);
+      google.script.run
+        .withSuccessHandler(function(res) {
+          if (p && res && res.sentAt) p.portalSentAt = res.sentAt;
+        })
+        .withFailureHandler(function() {})
+        .markPortalCardSent(patientRow, 'واتساب');
+    }
+
+    function buildSecretaryVipListText_() {
+      const baseUrl = getAppBaseUrl_();
+      const targets = getFilteredBulkVipPatients_().filter(function(p) {
+        return p.portalToken && (!_bulkVip.onlyUnsent || !p.portalSentAt);
+      });
+      let txt = 'مساء الخير 👋 دي روابط كروت المتابعة الشخصية (VIP Pass) لمرضى تقويم د. محمود عزمي في عيادة ' + _bulkVip.clinic + ' (' + targets.length + ' مريض) — برجاء إرسال كل رابط لصاحبه على واتساب:\n\n';
+      targets.forEach(function(p, i) {
+        txt += (i + 1) + '- ' + p.name + ':\n' + baseUrl + '?p=' + encodeURIComponent(p.portalToken) + '\n\n';
+      });
+      return txt;
+    }
+
+    function copyClinicVipLinksForSecretary() {
+      copyText(buildSecretaryVipListText_());
+    }
+
+    function sendClinicVipLinksToSecretary(secWa) {
+      const txt = buildSecretaryVipListText_();
+      window.open('https://wa.me/' + secWa + '?text=' + encodeURIComponent(txt), '_blank');
+    }
+
+    function openWaCloudConfigModal() {
+      const waCfg = (STATE.data && STATE.data.waCloudConfig) || {};
+      let html = '<div class="modal-head"><div style="font-size:15.5px;font-weight:800;">🔑 إعدادات WhatsApp Cloud API (Meta)</div><button class="btn btn-outline btn-sm" onclick="renderBulkVipSendModal_()">رجوع</button></div>';
+      html += '<div class="sub-box" style="font-size:11.5px;line-height:1.65;">';
+      html += '<b>عشان زرار الإرسال الأوتوماتيك يبعت لكل المرضى بضغطة واحدة من السيرفر:</b><br>';
+      html += '1- من <a href="https://developers.facebook.com" target="_blank" style="color:var(--primary);font-weight:800;">developers.facebook.com</a> ← <b>WhatsApp ← API Setup</b> انسخ <b>Phone Number ID</b> و <b>Permanent Access Token</b>.<br>';
+      html += '2- اعمل قالب Utility معتمد اسمه <code>vip_card_pass</code> فيه متغيرين: <code>{{1}}</code> اسم المريض و <code>{{2}}</code> رابط الكارت.';
+      html += '</div>';
+
+      html += '<div class="field"><label>Phone Number ID</label><input id="waCfgPid" class="input" style="direction:ltr;" value="' + escAttr(waCfg.phoneNumberId || '') + '" placeholder="مثال: 123456789012345" /></div>';
+      html += '<div class="field"><label>Access Token ' + (waCfg.configured ? '(محفوظ — اتركه فاضي للإبقاء على الحالي)' : '*') + '</label><input id="waCfgTok" class="input" type="password" style="direction:ltr;" placeholder="EAAG..." /></div>';
+      html += '<div class="grid-2 field">';
+      html += '<div><label>اسم القالب المعتمد (Template)</label><input id="waCfgTpl" class="input" style="direction:ltr;" value="' + escAttr(waCfg.templateName || 'vip_card_pass') + '" /></div>';
+      html += '<div><label>كود اللغة</label><input id="waCfgLang" class="input" style="direction:ltr;" value="' + escAttr(waCfg.templateLang || 'ar') + '" /></div>';
+      html += '</div>';
+
+      html += '<button class="btn btn-primary btn-full" onclick="submitWaCloudConfig(false, this)">💾 حفظ إعدادات WhatsApp API</button>';
+      if (waCfg.configured) {
+        html += '<button class="btn btn-red btn-full" style="margin-top:8px;" onclick="submitWaCloudConfig(true, this)">🗑️ حذف الإعدادات</button>';
+      }
+      openModal(html);
+    }
+
+    function submitWaCloudConfig(clearCfg, btn) {
+      if (clearCfg && !confirm('حذف بيانات WhatsApp Cloud API؟')) return;
+      const payload = clearCfg ? { clear: true } : {
+        phoneNumberId: document.getElementById('waCfgPid').value.trim(),
+        accessToken: document.getElementById('waCfgTok').value.trim(),
+        templateName: document.getElementById('waCfgTpl').value.trim() || 'vip_card_pass',
+        templateLang: document.getElementById('waCfgLang').value.trim() || 'ar'
+      };
+      if (!clearCfg && !payload.phoneNumberId) { showToast('⚠️ أدخل Phone Number ID أولاً'); return; }
+      if (btn) btn.disabled = true;
+      showToast('⏳ جاري الحفظ...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          if (STATE.data && res && res.config) STATE.data.waCloudConfig = res.config;
+          showToast(clearCfg ? '✅ تم حذف الإعدادات' : '✅ تم حفظ إعدادات WhatsApp API بنجاح!');
+          renderBulkVipSendModal_();
+        })
+        .withFailureHandler(function(err) {
+          if (btn) btn.disabled = false;
+          handleErr(err);
+        })
+        .saveWaCloudConfig(payload);
+    }
+
+    function onSendBulkVipAuto(channel, btn) {
+      const label = channel === 'email' ? 'بالإيميل' : 'عبر WhatsApp Cloud API';
+      if (!confirm('تأكيد إرسال كارت الـ VIP أوتوماتيك ' + label + ' لجميع المرضى المستهدفين في القائمة الحالية؟')) return;
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري الإرسال الأوتوماتيك...'; }
+      showToast('⏳ جاري الإرسال الأوتوماتيك ' + label + '...');
+
+      google.script.run
+        .withSuccessHandler(function(res) {
+          _bulkVip.lastAutoRes = res;
+          showToast('✅ تم إرسال ' + (res.sentCount || 0) + ' كارت VIP بنجاح!');
+          google.script.run
+            .withSuccessHandler(function(freshData) {
+              STATE.data = freshData;
+              renderAll();
+              renderBulkVipSendModal_();
+            })
+            .withFailureHandler(function() { renderBulkVipSendModal_(); })
+            .getAppData(STATE.role);
+        })
+        .withFailureHandler(function(err) {
+          if (btn) btn.disabled = false;
+          handleErr(err);
+          renderBulkVipSendModal_();
+        })
+        .sendBulkVipCardsAuto({
+          channel: channel,
+          clinic: _bulkVip.clinic,
+          onlyUnsent: _bulkVip.onlyUnsent,
+          onlyActive: _bulkVip.onlyActive,
+          baseUrl: getAppBaseUrl_(),
+          maxBatch: 35
+        });
+    }
+
+
+
+    // =====================================================================
+    // V7.0: كالندر الموبايل (.ics) + عدّاد المطاط + المساعد الذكي + الدعوة الذهبية
+    // =====================================================================
+    function downloadVipAppointmentIcs() {
+      const info = window._vipInfo;
+      if (!info || !info.nextDate) { showToast('⚠️ لا يوجد تاريخ ميعاد محدد بعد'); return; }
+
+      const cleanDate = String(info.nextDate).replace(/-/g, '');
+      const hasTime = Boolean(info.bookedStartIso && info.bookedEndIso);
+      const dtStartLine = hasTime
+        ? ('DTSTART;TZID=Africa/Cairo:' + info.bookedStartIso)
+        : ('DTSTART;VALUE=DATE:' + cleanDate);
+      const dtEndLine = hasTime
+        ? ('DTEND;TZID=Africa/Cairo:' + info.bookedEndIso)
+        : ('DTEND;VALUE=DATE:' + cleanDate);
+
+      const summary = '🦷 متابعة تقويم الأسنان — Dr.Mahmoud Azmy';
+      const loc = info.clinic + (info.area ? (' - ' + info.area) : '');
+      const desc = 'عيادة: ' + loc + (info.mapsUrl ? ('\\nاللوكيشن: ' + info.mapsUrl) : '') + '\\nنظام المتابعة الذكي — Dr.Mahmoud Azmy';
+      const uid = 'ortho-' + cleanDate + '-' + Date.now() + '@drmahmoudazmy';
+
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Dr.Mahmoud Azmy//Orthodontics VIP Pass//AR',
+        'CALSCALE:GREGORIAN',
+        'BEGIN:VEVENT',
+        'UID:' + uid,
+        dtStartLine,
+        dtEndLine,
+        'SUMMARY:' + summary,
+        'LOCATION:' + loc,
+        'DESCRIPTION:' + desc,
+        'BEGIN:VALARM',
+        'TRIGGER:-P1D',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:تذكير: ميعاد تقويم الأسنان غداً مع د. محمود عزمي 🦷',
+        'END:VALARM',
+        'BEGIN:VALARM',
+        'TRIGGER:-PT2H',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:تذكير: ميعاد تقويم الأسنان بعد ساعتين في ' + loc,
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'DrMahmoudAzmy-Appointment-' + info.nextDate + '.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+      showToast('📅 تم تجهيز الميعاد بتذكير تلقائي قبلها بيوم وبساعتين!');
+    }
+
+    function onVipElasticsCheckin(btn) {
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري التسجيل...'; }
+      google.script.run
+        .withSuccessHandler(function(res) {
+          if (window._vipInfo && res && res.stats) {
+            window._vipInfo.elasticsStats = res.stats;
+            renderVipPortalView_(window._vipInfo, window._vipToken, false);
+          }
+          showToast('🔥 عاش! تم تسجيل التزامك بالمطاط النهارده');
+        })
+        .withFailureHandler(function(err) {
+          if (btn) { btn.disabled = false; btn.textContent = '✅ التزمت بالمطاط النهارده (+1 يوم 🔥)'; }
+          handleErr(err);
+        })
+        .logElasticsCheckin({ token: window._vipToken });
+    }
+
+    function onVipQuickQuestion(qText, isPreview) {
+      const inp = document.getElementById('vipAskInput');
+      if (inp) inp.value = qText;
+      if (isPreview) { showToast('👁️ ده وضع المعاينة فقط'); return; }
+      onVipAskConcierge(false);
+    }
+
+    function onVipAskConcierge(escalateDirect) {
+      const inp = document.getElementById('vipAskInput');
+      const q = inp ? inp.value.trim() : '';
+      if (!q) { showToast('⚠️ اكتب سؤالك أولاً'); return; }
+      const b1 = document.getElementById('vipAskBtn');
+      const b2 = document.getElementById('vipEscBtn');
+      const box = document.getElementById('vipConciergeReply');
+      if (b1) b1.disabled = true;
+      if (b2) b2.disabled = true;
+      if (box) {
+        box.classList.remove('hidden');
+        box.innerHTML = '⏳ ' + (escalateDirect ? 'جاري إرسال سؤالك لدكتور محمود...' : 'جاري تجهيز الإجابة...');
+      }
+
+      google.script.run
+        .withSuccessHandler(function(res) {
+          if (b1) b1.disabled = false;
+          if (b2) b2.disabled = false;
+          if (!box) return;
+          let out = '<div style="font-size:10.5px;font-weight:800;color:var(--vip-accent-txt);margin-bottom:4px;">' + esc((res && res.source) || 'مساعد العيادة') + '</div>';
+          out += '<div>' + esc((res && res.answer) || 'تم استلام سؤالك بنجاح.') + '</div>';
+          if (res && !res.escalated) {
+            out += '<div style="margin-top:8px;padding-top:7px;border-top:1px dashed var(--vip-card-border);">';
+            out += '<button class="btn vip-btn-outline btn-xs" onclick="onVipAskConcierge(true)">📩 لسه محتاج رأي د. محمود؟ حوّل السؤال بإيميل</button>';
+            out += '</div>';
+          }
+          box.innerHTML = out;
+        })
+        .withFailureHandler(function(err) {
+          if (b1) b1.disabled = false;
+          if (b2) b2.disabled = false;
+          if (box) box.classList.add('hidden');
+          handleErr(err);
+        })
+        .askVipConcierge({
+          token: window._vipToken,
+          question: q,
+          escalateDirect: Boolean(escalateDirect)
+        });
+    }
+
+    // ---------------------------------------------------------------------
+    // صفحة «الدعوة الذهبية» الفاخرة للحالة الجديدة (?ref=TOKEN)
+    // ---------------------------------------------------------------------
+    function openVipReferralLanding_(refToken) {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.add('hidden');
+      const shell = document.getElementById('patientPortalShell');
+      shell.classList.remove('hidden');
+      shell.className = 'vip-theme-obsidian_gold vip-finish-royal';
+      shell.innerHTML = '<div class="loader" style="padding-top:90px;color:#f3dc98;">✨ جاري فتح الدعوة الذهبية...</div>';
+
+      google.script.run
+        .withSuccessHandler(function(info) {
+          renderVipReferralLandingView_(info);
+        })
+        .withFailureHandler(function(err) {
+          shell.innerHTML = '<div class="vip-body" style="padding-top:60px;"><div class="alert-box alert-red">⚠️ ' + esc(err && err.message ? err.message : 'رابط الدعوة غير صالح') + '</div></div>';
+        })
+        .getReferralPassInfo(refToken);
+    }
+
+    function renderVipReferralLandingView_(info) {
+      window._vipRefInfo = info;
+      const shell = document.getElementById('patientPortalShell');
+      shell.className = 'vip-theme-obsidian_gold vip-finish-royal';
+
+      const clinicOpts = (info.clinics || []).map(function(c) {
+        return '<option value="' + escAttr(c.name) + '"' + (c.name === info.referrerClinic ? ' selected' : '') + '>' + esc(c.name) + (c.area ? ' (' + esc(c.area) + ')' : '') + '</option>';
+      }).join('');
+
+      let h = '<div class="vip-hero-lux">';
+      h += '<div class="vip-logo-frame"><img src="logo-full.png" alt="Dr.Mahmoud Azmy" class="vip-logo-full" /></div>';
+      h += '<div class="vip-sub-kicker">GOLDEN VIP INVITATION PASS</div>';
+      h += '<div class="vip-greet" style="font-size:19px;">🎁 دعوة VIP خاصة من ' + esc(info.referrerName) + '</div>';
+      h += '<div class="vip-clinic-pill"><span>✨</span><span>خصم 10% على مقدم التقويم + أولوية حجز</span></div>';
+      h += '</div>';
+
+      h += '<div class="vip-body">';
+      h += '<div class="vip-card-lux">';
+      h += '<div class="vip-voucher-box">';
+      h += '<div style="font-size:11px;color:#f3dc98;font-weight:800;letter-spacing:1px;">YOUR EXCLUSIVE VIP PRIVILEGE</div>';
+      h += '<div style="font-size:24px;font-weight:900;color:#ffffff;margin:4px 0;">خصم 10% على مقدم التقويم</div>';
+      h += '<div style="font-size:12px;color:#d6cebe;">+ أولوية حجز مع د. محمود عزمي في أي فرع من الفروع التسعة 🦷</div>';
+      h += '</div>';
+
+      h += '<div id="refClaimForm">';
+      h += '<div class="field"><label style="color:#d6cebe;">الاسم الكامل *</label><input id="refFriendName" class="input" placeholder="اكتب اسمك هنا" /></div>';
+      h += '<div class="field"><label style="color:#d6cebe;">رقم الواتساب *</label><input id="refFriendPhone" class="input" inputmode="tel" placeholder="01xxxxxxxxx" /></div>';
+      h += '<div class="field"><label style="color:#d6cebe;">أقرب عيادة لحضرتك</label><select id="refFriendClinic">' + clinicOpts + '</select></div>';
+      h += '<div class="field"><label style="color:#d6cebe;">ملاحظة أو استفسار (اختياري)</label><input id="refFriendNote" class="input" placeholder="مثال: مهتم بالتقويم الشفاف / المعدني" /></div>';
+      h += '<button class="btn vip-btn-gold btn-full" id="refSubmitBtn" onclick="submitVipReferralForm()">🌟 تفعيل خصم الـ 10% الآن</button>';
+      h += '</div>';
+
+      h += '<div id="refClaimDone" class="hidden"></div>';
+      h += '</div>';
+      h += '<div class="vip-footer-brand">Dr.Mahmoud Azmy • Orthodontics VIP Pass</div>';
+      h += '</div>';
+      shell.innerHTML = h;
+    }
+
+    function submitVipReferralForm() {
+      const info = window._vipRefInfo;
+      if (!info) return;
+      const name = document.getElementById('refFriendName').value.trim();
+      const phone = document.getElementById('refFriendPhone').value.trim();
+      const clinic = document.getElementById('refFriendClinic').value;
+      const note = document.getElementById('refFriendNote').value.trim();
+      if (!name || !phone) { showToast('⚠️ اكتب اسمك ورقم الواتساب أولاً'); return; }
+
+      const btn = document.getElementById('refSubmitBtn');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري تفعيل كود الخصم...'; }
+
+      google.script.run
+        .withSuccessHandler(function(res) {
+          document.getElementById('refClaimForm').classList.add('hidden');
+          const done = document.getElementById('refClaimDone');
+          let dh = '<div class="alert-box alert-green" style="text-align:center;">🎉 <b>مبروك يا ' + esc(name) + '! تم تفعيل خصم الـ 10% بنجاح</b></div>';
+          dh += '<div class="vip-voucher-box">';
+          dh += '<div style="font-size:11px;color:#d6cebe;">كود الخصم المسجّل باسمك لدى د. محمود عزمي:</div>';
+          dh += '<div style="font-size:26px;font-weight:900;color:#f3dc98;letter-spacing:2px;margin:6px 0;direction:ltr;">' + esc(res.voucherCode) + '</div>';
+          dh += '<div style="font-size:11.5px;color:#d6cebe;">العيادة المختارة: <b>' + esc(res.chosenClinic) + '</b></div>';
+          dh += '</div>';
+          if (res.bookingUrl) {
+            dh += '<a class="btn vip-btn-gold btn-full" style="margin-bottom:8px;" href="' + escAttr(res.bookingUrl) + '" target="_blank">📅 احجز ميعاد الكشف الآن (أولوية VIP)</a>';
+          }
+          if (res.mapsUrl) {
+            dh += '<a class="btn vip-btn-outline btn-full" href="' + escAttr(res.mapsUrl) + '" target="_blank">📍 لوكيشن العيادة على Google Maps</a>';
+          }
+          done.innerHTML = dh;
+          done.classList.remove('hidden');
+        })
+        .withFailureHandler(function(err) {
+          if (btn) { btn.disabled = false; btn.textContent = '🌟 تفعيل خصم الـ 10% الآن'; }
+          handleErr(err);
+        })
+        .submitVipReferral({
+          refToken: info.refToken,
+          friendName: name,
+          friendPhone: phone,
+          preferredClinic: clinic,
+          note: note
+        });
+    }
+
+    // ---------------------------------------------------------------------
+    // لوحات متابعة الاستفسارات والترشيحات داخل تطبيق الدكتور وإسراء
+    // ---------------------------------------------------------------------
+    function renderInquiriesBanner_(list) {
+      if (!list || !list.length) return '';
+      let h = '<div class="alert-box" style="background:var(--blue-bg);color:var(--text);border:1px solid var(--blue);">';
+      h += '<div style="margin-bottom:7px;font-size:13px;font-weight:800;color:var(--blue);">💬 استفسارات مرضى محوّلة من كارت الـ VIP (' + list.length + ')</div>';
+      list.forEach(function(iq) {
+        const waTxt = 'أهلاً يا ' + iq.name + ' 👋 بخصوص سؤالك من كارت المتابعة (' + iq.question.slice(0, 60) + '): ';
+        h += '<div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:9px 10px;margin-bottom:7px;">';
+        h += '<div style="font-weight:800;font-size:13px;">' + esc(iq.name) + ' <span style="font-weight:400;font-size:11px;color:var(--muted);">• ' + esc(iq.clinic.replace(' Dental Clinic', '')) + ' • ' + esc(iq.timestamp) + '</span></div>';
+        h += '<div style="font-size:12px;margin:4px 0 7px;line-height:1.5;">❓ ' + esc(iq.question) + '</div>';
+        h += '<div class="actions-row" style="margin-top:0;">';
+        if (iq.waPhone) h += '<a class="btn btn-wa btn-xs" href="https://wa.me/' + iq.waPhone + '?text=' + encodeURIComponent(waTxt) + '" target="_blank">📲 رد واتساب</a>';
+        if (iq.patientRow) h += '<button class="btn btn-outline btn-xs" onclick="openPatientModal(' + iq.patientRow + ')">👤 الكارت</button>';
+        h += '<button class="btn btn-green btn-xs" onclick="onResolveInquiry(\'' + escJs(iq.id) + '\')">✅ تم الرد</button>';
+        h += '</div></div>';
+      });
+      h += '</div>';
+      return h;
+    }
+
+    function onResolveInquiry(inqId) {
+      showToast('⏳ جاري تقفيل الاستفسار...');
+      google.script.run
+        .withSuccessHandler(function() {
+          showToast('✅ تم التعليم كتم الرد');
+          loadData(false);
+        })
+        .withFailureHandler(handleErr)
+        .resolvePatientInquiry(inqId, 'تم الرد');
+    }
+
+    function renderReferralsBanner_(list) {
+      const fresh = (list || []).filter(function(r) { return r.status === 'جديد'; });
+      if (!fresh.length) return '';
+      let h = '<div class="alert-box alert-green">';
+      h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">';
+      h += '<span>🎁 <b>ترشيحات VIP جديدة (' + fresh.length + ')!</b> حالات جديدة جاية من دعوة مرضاك (خصم 10% مقدم / قسطين لصاحب الدعوة).</span>';
+      h += '<button class="btn btn-primary btn-xs" onclick="openReferralsModal()">فتح الترشيحات ←</button>';
+      h += '</div></div>';
+      return h;
+    }
+
+    function openReferralsModal() {
+      const list = (STATE.data && STATE.data.referrals) || [];
+      let html = '<div class="modal-head"><div style="font-size:15.5px;font-weight:800;">🎁 ترشيحات الدعوة الذهبية (VIP)</div><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div>';
+      html += '<div class="sub-box" style="font-size:11.5px;line-height:1.55;">';
+      html += '<b>العرض المفعّل:</b> خصم <b>10%</b> على مقدم الحالة الجديدة + خصم <b>قسطين</b> لصاحب الدعوة (يُفعّل تلقائياً عند الضغط على «بدأ التقويم»).';
+      html += '</div>';
+
+      if (!list.length) {
+        html += '<div class="empty-box">لا توجد ترشيحات VIP مسجلة بعد — بمجرد ما أي مريض يبعت دعوته الذهبية لصاحبه ويسجل فيها هتظهر هنا ويوصلك إيميل فوري!</div>';
+        openModal(html);
+        return;
+      }
+
+      list.forEach(function(rf) {
+        const isEarned = rf.status === 'بدأ التقويم (استحق القسطين)';
+        const bCls = isEarned ? 'b-green' : (rf.status === 'جديد' ? 'b-red' : 'b-amber');
+        const friendWaMsg = 'أهلاً يا ' + rf.friendName + ' 👋 منورنا بترشيح خاص من ' + rf.referrerName + '! كود خصم الـ 10% على مقدم التقويم (' + rf.voucherCode + ') مفعّل لعيادة ' + rf.preferredClinic + ' 🦷';
+        const refCongratsMsg = 'أهلاً يا ' + rf.referrerName + ' 🎉 مبروك! صاحبك ' + rf.friendName + ' بدأ رحلة التقويم معانا وتم تفعيل خصم *قسطين كاملين* لحضرتك كهدية الدعوة الذهبية 🤍🦷';
+
+        html += '<div class="card" style="padding:11px 12px;">';
+        html += '<div class="card-head"><div>';
+        html += '<div class="card-name">👤 ' + esc(rf.friendName) + ' <span class="badge b-gray" style="font-size:10px;direction:ltr;">' + esc(rf.voucherCode) + '</span></div>';
+        html += '<div class="card-meta">🌟 من طرف: <b>' + esc(rf.referrerName) + '</b> • 🏥 ' + esc(rf.preferredClinic.replace(' Dental Clinic', '')) + ' • ' + esc(rf.date) + '</div>';
+        if (rf.note) html += '<div class="card-meta">📝 ' + esc(rf.note) + '</div>';
+        html += '</div><span class="badge ' + bCls + '">' + esc(rf.status) + '</span></div>';
+
+        html += '<div class="actions-row">';
+        if (rf.friendWa) html += '<a class="btn btn-wa btn-xs" href="https://wa.me/' + rf.friendWa + '?text=' + encodeURIComponent(friendWaMsg) + '" target="_blank">📲 واتساب الحالة الجديدة</a>';
+        if (!isEarned) {
+          html += '<button class="btn btn-outline btn-xs" onclick="onUpdateReferralStatus(\'' + escJs(rf.id) + '\', \'تم التواصل\')">📞 تم التواصل</button>';
+          html += '<button class="btn btn-primary btn-xs" onclick="onUpdateReferralStatus(\'' + escJs(rf.id) + '\', \'بدأ التقويم (استحق القسطين)\')">✅ بدأ (استحق القسطين)</button>';
+        } else if (rf.referrerWa) {
+          html += '<a class="btn btn-amber btn-xs" href="https://wa.me/' + rf.referrerWa + '?text=' + encodeURIComponent(refCongratsMsg) + '" target="_blank">🎉 تهنئة صاحب الدعوة بالقسطين</a>';
+        }
+        html += '</div></div>';
+      });
+
+      openModal(html);
+    }
+
+    function onUpdateReferralStatus(refId, newStatus) {
+      if (newStatus === 'بدأ التقويم (استحق القسطين)' && !confirm('تأكيد إن الحالة الجديدة بدأت التقويم وتسجيل استحقاق خصم القسطين في ملف صاحب الدعوة؟')) return;
+      showToast('⏳ جاري تحديث حالة الترشيح...');
+      google.script.run
+        .withSuccessHandler(function() {
+          showToast(newStatus === 'بدأ التقويم (استحق القسطين)' ? '🎉 تم تسجيل استحقاق خصم القسطين لصاحب الدعوة!' : '✅ تم تحديث الحالة');
+          loadData(false);
+          closeModal();
+        })
+        .withFailureHandler(handleErr)
+        .updateReferralStatus({ id: refId, status: newStatus });
+    }
+
+
+    // =====================================================================
+    // V7.1: المتابعة الرقمية للـ Clear Aligners + صانع فيديو رحلة الابتسامة (Stories)
+    // =====================================================================
+    let _vipPreviewAlignerMode = false;
+
+    function toggleVipPreviewModeType() {
+      _vipPreviewAlignerMode = !_vipPreviewAlignerMode;
+      const sampleInfo = {
+        name: 'سارة أحمد',
+        clinic: 'Perla Dental Clinic',
+        area: 'التجمع الخامس',
+        status: 'نشط',
+        is30: false,
+        isBooked: true,
+        nextDate: STATE.data ? STATE.data.todayStr : '2026-12-08',
+        nextDateArabic: 'الثلاثاء 2026/12/08',
+        daysLeft: 3,
+        startDate: '2026-04-01',
+        treatmentMonth: 8,
+        bookedTimeAr: '05:30 م',
+        elastics: _vipPreviewAlignerMode ? '' : 'Class II',
+        elasticsSide: 'الجهتين',
+        alignerPlan: _vipPreviewAlignerMode ? {
+          totalTrays: 22,
+          currentTray: 7,
+          nextTray: 8,
+          isFinalTray: false,
+          daysPerTray: 14,
+          daysLeft: 1,
+          dueForCheckin: true,
+          progressPct: 32,
+          lastDecision: '✅ معتمد — انتقل للقالب رقم 7',
+          lastDecisionDate: '2026-11-20',
+          hasPendingCheckin: false
+        } : null,
+        elasticsStats: {
+          checkedToday: false,
+          streak: 6,
+          compliancePct: 86,
+          last7: [
+            { label: 'سبت', done: true, isToday: false },
+            { label: 'أحد', done: true, isToday: false },
+            { label: 'اثنين', done: true, isToday: false },
+            { label: 'ثلاثاء', done: true, isToday: false },
+            { label: 'أربعاء', done: true, isToday: false },
+            { label: 'خميس', done: true, isToday: false },
+            { label: 'جمعة', done: false, isToday: true }
+          ]
+        },
+        referralStats: { total: 1, earned: 0 },
+        bookingUrl: 'https://sites.google.com/view/drmahmoudazmy/perla',
+        mapsUrl: 'https://maps.google.com',
+        reviewUrl: 'https://maps.google.com',
+        clinicSecWa: '201000000000',
+        photos: [],
+        afterBondingUrl: (STATE.data && STATE.data.afterBondingUrl) || 'https://sites.google.com/view/drmahmoudazmy/after-bonding',
+        retainerUrl: (STATE.data && STATE.data.retainerUrl) || 'https://sites.google.com/view/drmahmoudazmy/retainer',
+        vipDesign: _vipDraft || getActiveVipDesign_(null)
+      };
+      if (STATE.data && STATE.data.patients) {
+        const withPh = STATE.data.patients.find(function(p) { return p.photos && p.photos.length >= 2; });
+        if (withPh) sampleInfo.photos = withPh.photos;
+      }
+      renderVipPortalView_(sampleInfo, 'PREVIEW', true);
+    }
+
+    // --- المريض: فحص قالب الألاينر عن بُعد ---
+    function toggleVipAlignerCheckBox() {
+      const box = document.getElementById('vipAlignerCheckBox');
+      if (box) box.classList.toggle('hidden');
+    }
+
+    function handleVipAlignerPhoto(slotIdx, inputEl) {
+      const f = inputEl.files && inputEl.files[0];
+      if (!f) return;
+      const slot = document.getElementById('alSlot_' + slotIdx);
+      if (slot) slot.innerHTML = '<span>⏳</span><span>تجهيز...</span>';
+      compressImageFile_(f, 950, function(b64) {
+        if (!window._alignerCheckPhotos) window._alignerCheckPhotos = [null, null, null];
+        window._alignerCheckPhotos[slotIdx] = { base64Data: b64, mimeType: 'image/jpeg' };
+        const lbls = ['أمامي بالعضّة', 'الجانب الأيمن', 'الجانب الأيسر'];
+        if (slot) {
+          slot.classList.add('ready');
+          slot.innerHTML = '<img src="' + b64 + '" /><span>✅ ' + lbls[slotIdx] + '</span>';
+        }
+      });
+    }
+
+    function submitVipAlignerCheckinNow() {
+      const arr = (window._alignerCheckPhotos || []).filter(Boolean);
+      if (!arr.length) { showToast('⚠️ التقط صورة واحدة على الأقل لفحص القالب'); return; }
+      const btn = document.getElementById('vipAlignerSubmitBtn');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري رفع الصور وإرسالها لدكتور محمود...'; }
+      const noteEl = document.getElementById('vipAlignerNote');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          if (btn) btn.classList.add('hidden');
+          const done = document.getElementById('vipAlignerDone');
+          if (done) {
+            done.innerHTML = '✅ <b>تم استلام صور فحص القالب #' + (res.currentTray || '') + ' بنجاح!</b><br>د. محمود هيراجع الانطباق ويبعتلك القرار على واتساب وكارتك خلال ساعات 🦷✨';
+            done.classList.remove('hidden');
+          }
+          if (window._vipInfo && window._vipInfo.alignerPlan) {
+            window._vipInfo.alignerPlan.hasPendingCheckin = true;
+          }
+        })
+        .withFailureHandler(function(err) {
+          if (btn) { btn.disabled = false; btn.textContent = '🚀 إرسال الفحص لدكتور محمود الآن'; }
+          handleErr(err);
+        })
+        .submitAlignerCheckin({
+          token: window._vipToken,
+          photos: arr,
+          note: noteEl ? noteEl.value.trim() : ''
+        });
+    }
+
+    // --- الدكتور: إعداد خطة الألاينر للمريض + مراجعة الفحوصات بضغطة ---
+    function openPatientAlignerPlanModal(rowNum) {
+      const p = STATE.data.patients.find(function(x) { return x.row === rowNum; });
+      if (!p) return;
+      const ap = p.alignerPlan || { totalTrays: 20, currentTray: 1, daysPerTray: 14, trayStartDate: STATE.data.todayStr, note: '' };
+
+      let html = '<div class="modal-head"><div style="font-size:15.5px;font-weight:800;">😁 خطة التقويم الشفاف: ' + esc(p.name) + '</div><button class="btn btn-outline btn-sm" onclick="openPatientModal(' + p.row + ')">رجوع</button></div>';
+      html += '<div class="sub-box" style="font-size:11.5px;line-height:1.55;">بمجرد التفعيل، بيظهر للمريض جوه كارت الـ VIP عدّاد القوالب وزرار <b>«📸 فحص القالب قبل التغيير»</b> عشان يبعتلك 3 صور وتديله قرار الانتقال للتالي بضغطة!</div>';
+
+      html += '<div class="grid-2 field">';
+      html += '<div><label>إجمالي عدد القوالب</label><input id="apTotal" class="input" type="number" min="1" max="120" value="' + ap.totalTrays + '" /></div>';
+      html += '<div><label>القالب الحالي رقم</label><input id="apCur" class="input" type="number" min="1" max="120" value="' + ap.currentTray + '" /></div>';
+      html += '</div>';
+      html += '<div class="grid-2 field">';
+      html += '<div><label>عدد الأيام لكل قالب</label><input id="apDays" class="input" type="number" min="3" max="30" value="' + ap.daysPerTray + '" /></div>';
+      html += '<div><label>تاريخ بداية القالب الحالي</label><input id="apStart" class="input" type="date" value="' + escAttr(ap.trayStartDate || STATE.data.todayStr) + '" /></div>';
+      html += '</div>';
+      html += '<div class="field"><label>ملاحظة الخطة (اختياري)</label><input id="apNote" class="input" value="' + escAttr(ap.note || '') + '" placeholder="مثال: Attachments على الأنياب + IPR في القالب 10" /></div>';
+
+      html += '<button class="btn btn-primary btn-full" onclick="submitPatientAlignerPlan(' + p.row + ', false, this)">💾 حفظ وتفعيل المتابعة الرقمية للألاينر</button>';
+      if (p.alignerPlan) {
+        html += '<button class="btn btn-red btn-full" style="margin-top:8px;" onclick="submitPatientAlignerPlan(' + p.row + ', true, this)">⏹️ إيقاف خطة الألاينر عن كارت المريض</button>';
+      }
+      openModal(html);
+    }
+
+    function submitPatientAlignerPlan(rowNum, deactivate, btn) {
+      if (deactivate && !confirm('إيقاف عرض متابعة الألاينر على كارت هذا المريض؟')) return;
+      if (btn) btn.disabled = true;
+      showToast('⏳ جاري الحفظ...');
+      const payload = deactivate ? { row: rowNum, deactivate: true } : {
+        row: rowNum,
+        totalTrays: Number(document.getElementById('apTotal').value) || 20,
+        currentTray: Number(document.getElementById('apCur').value) || 1,
+        daysPerTray: Number(document.getElementById('apDays').value) || 14,
+        trayStartDate: document.getElementById('apStart').value || STATE.data.todayStr,
+        note: document.getElementById('apNote').value.trim()
+      };
+      google.script.run
+        .withSuccessHandler(function() {
+          closeModal();
+          showToast(deactivate ? '✅ تم إيقاف خطة الألاينر' : '😁 تم تفعيل خطة الألاينر على كارت المريض VIP!');
+          loadData(false);
+        })
+        .withFailureHandler(function(err) {
+          if (btn) btn.disabled = false;
+          handleErr(err);
+        })
+        .savePatientAlignerPlan(payload);
+    }
+
+    function renderAlignerCheckinsBanner_(list) {
+      if (STATE.role !== 'doctor' || !list || !list.length) return '';
+      let h = '<div class="alert-box" style="background:var(--primary-light);border:1.5px solid var(--primary);color:var(--primary);">';
+      h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">';
+      h += '<span>😁 <b>فحص قوالب ألاينر عن بُعد (' + list.length + ')!</b> مرضى بعتوا صور القالب بانتظار قرارك (نقل للقالب التالي أو تمديد).</span>';
+      h += '<button class="btn btn-primary btn-xs" onclick="openAlignerCheckinsModal()">مراجعة الآن ←</button>';
+      h += '</div></div>';
+      return h;
+    }
+
+    function openAlignerCheckinsModal() {
+      const list = (STATE.data && STATE.data.alignerCheckins) || [];
+      let html = '<div class="modal-head"><div style="font-size:15.5px;font-weight:800;">😁 فحص قوالب الألاينر عن بُعد</div><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div>';
+      if (!list.length) {
+        html += '<div class="empty-box">✅ لا توجد فحوصات ألاينر معلّقة حالياً — فعّل «😁 ألاينر» داخل كارت أي مريض تقويم شفاف عشان يقدر يبعتلك صور القالب من بيته.</div>';
+        openModal(html);
+        return;
+      }
+      list.forEach(function(ac) {
+        const nextT = Math.min(ac.totalTrays, ac.currentTray + 1);
+        html += '<div class="card" style="padding:11px 12px;">';
+        html += '<div class="card-head"><div><div class="card-name">' + esc(ac.name) + ' <span class="badge b-green">قالب ' + ac.currentTray + '/' + ac.totalTrays + '</span></div>';
+        html += '<div class="card-meta">🏥 ' + esc(ac.clinic.replace(' Dental Clinic', '')) + ' • 🕒 ' + esc(ac.timestamp) + '</div>';
+        if (ac.patientNote) html += '<div class="card-meta">📝 كلام المريض: <b>' + esc(ac.patientNote) + '</b></div>';
+        if (ac.aiNote) html += '<div class="card-meta" style="color:var(--primary);font-weight:700;">🧠 ' + esc(ac.aiNote) + '</div>';
+        html += '</div></div>';
+
+        if (ac.photos && ac.photos.length) {
+          html += '<div style="display:grid;grid-template-columns:repeat(' + Math.min(3, ac.photos.length) + ',1fr);gap:6px;margin:8px 0;">';
+          ac.photos.forEach(function(ph) {
+            html += '<a href="' + escAttr(ph.viewUrl) + '" target="_blank" style="text-decoration:none;text-align:center;">';
+            html += '<img src="' + escAttr(ph.thumbUrl) + '" style="width:100%;height:88px;object-fit:cover;border-radius:9px;border:1px solid var(--border);" />';
+            html += '<div style="font-size:10px;color:var(--muted);font-weight:700;">' + esc(ph.label) + '</div></a>';
+          });
+          html += '</div>';
+        }
+
+        html += '<div class="actions-row">';
+        html += '<button class="btn btn-primary btn-xs" onclick="onReviewAlignerCheckin(\'' + escJs(ac.id) + '\', \'advance\', 0, this)">✅ انقل للقالب ' + nextT + '</button>';
+        html += '<button class="btn btn-amber btn-xs" onclick="onReviewAlignerCheckin(\'' + escJs(ac.id) + '\', \'extend\', 4, this)">⏳ خليك +4 أيام</button>';
+        html += '<button class="btn btn-red btn-xs" onclick="onReviewAlignerCheckin(\'' + escJs(ac.id) + '\', \'visit\', 0, this)">🏥 زيارة عيادة</button>';
+        html += '</div></div>';
+      });
+      openModal(html);
+    }
+
+    function onReviewAlignerCheckin(checkId, decision, extraDays, btn) {
+      if (btn) btn.disabled = true;
+      showToast('⏳ جاري حفظ قرارك وتحديث كارت المريض...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          let h = '<div class="modal-head"><div style="font-size:15.5px;font-weight:800;color:var(--green);">✅ تم تسجيل قرارك بنجاح!</div><button class="btn btn-outline btn-sm" onclick="closeModal();loadData(false);">إغلاق</button></div>';
+          h += '<div class="alert-box alert-green">' + esc(res.decisionText || 'تم التحديث') + '</div>';
+          if (res.waPhone && res.waMessage) {
+            h += '<a class="btn btn-wa btn-full" style="margin-bottom:8px;" href="https://wa.me/' + res.waPhone + '?text=' + encodeURIComponent(res.waMessage) + '" target="_blank">📲 إبلاغ المريض بالقرار على واتساب الآن</a>';
+          }
+          h += '<button class="btn btn-outline btn-full" onclick="closeModal();loadData(false);">تم</button>';
+          openModal(h);
+          loadData(false);
+        })
+        .withFailureHandler(function(err) {
+          if (btn) btn.disabled = false;
+          handleErr(err);
+        })
+        .reviewAlignerCheckin({ id: checkId, decision: decision, extraDays: extraDays });
+    }
+
+    // ---------------------------------------------------------------------
+    // 🎬 صانع فيديو رحلة الابتسامة (6 ثواني 9:16 Stories + صورة كارت عالية الدقة)
+    // ---------------------------------------------------------------------
+    let _storyBlob = null;
+    let _storyExt = 'mp4';
+    let _storyPngBlob = null;
+    let _storyPatientName = 'Smile';
+
+    function openStoryVideoMakerModal(callerMode, patientRow) {
+      _storyBlob = null;
+      _storyPngBlob = null;
+
+      let html = '<div class="modal-head"><div style="font-size:15.5px;font-weight:800;">🎬 صانع فيديو رحلة الابتسامة (Stories)</div><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div>';
+      html += '<div id="storyMakerStatus" class="loader" style="padding:26px 10px;">⏳ جاري سحب صور التطور وتجهيز إطار Dr.Mahmoud Azmy الفاخر...</div>';
+      html += '<div id="storyMakerResult" class="hidden"></div>';
+      openModal(html);
+
+      const runner = google.script.run
+        .withSuccessHandler(function(res) {
+          generateSmileStoryMedia_(res);
+        })
+        .withFailureHandler(function(err) {
+          const st = document.getElementById('storyMakerStatus');
+          if (st) st.innerHTML = '<div class="alert-box alert-red">⚠️ ' + esc(err && err.message ? err.message : 'تعذر تجهيز الصور') + '</div>';
+        });
+
+      if (callerMode === 'doctor' && patientRow) {
+        runner.getPatientPhotosForStoryDoc(patientRow);
+      } else {
+        runner.getPortalPhotosForStory(window._vipToken);
+      }
+    }
+
+    function loadImgPromise_(src) {
+      return new Promise(function(resolve) {
+        const im = new Image();
+        im.crossOrigin = 'anonymous';
+        im.onload = function() { resolve(im); };
+        im.onerror = function() { resolve(null); };
+        im.src = src;
+      });
+    }
+
+    function drawCoverImg_(ctx, img, x, y, w, h, zoom) {
+      if (!img) return;
+      const z = zoom || 1.0;
+      const ir = img.width / img.height;
+      const br = w / h;
+      let dw, dh;
+      if (ir > br) { dh = h * z; dw = dh * ir; }
+      else { dw = w * z; dh = dw / ir; }
+      const dx = x + (w - dw) / 2;
+      const dy = y + (h - dh) / 2;
+      ctx.drawImage(img, dx, dy, dw, dh);
+    }
+
+    function drawRoundRectPath_(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    async function generateSmileStoryMedia_(storyData) {
+      try {
+        _storyPatientName = (storyData.name || 'Smile').replace(/\s+/g, '_');
+        const stEl = document.getElementById('storyMakerStatus');
+        if (stEl) stEl.textContent = '✨ جاري رسم الفيديو (6 ثواني بمقاس Instagram Stories)...';
+
+        const frames = storyData.frames || [];
+        const imgs = [];
+        for (let i = 0; i < frames.length; i++) {
+          const im = await loadImgPromise_(frames[i].dataUrl);
+          if (im) imgs.push({ img: im, label: frames[i].label, date: frames[i].date });
+        }
+        if (imgs.length < 2) throw new Error('يلزم صورتان على الأقل لصناعة الفيديو.');
+        const logoImg = await loadImgPromise_('logo-full.png');
+
+        const W = 720;
+        const H = 1280;
+        const cv = document.createElement('canvas');
+        cv.width = W;
+        cv.height = H;
+        const ctx = cv.getContext('2d');
+
+        function drawStoryChrome_(progress01, activeLabel, activeDate) {
+          // خلفية أوبسيديان فاخرة
+          const bg = ctx.createLinearGradient(0, 0, 0, H);
+          bg.addColorStop(0, '#070709');
+          bg.addColorStop(0.5, '#13100c');
+          bg.addColorStop(1, '#08080a');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, W, H);
+
+          // إطار ذهبي رفيع
+          ctx.strokeStyle = 'rgba(212, 175, 55, 0.45)';
+          ctx.lineWidth = 3;
+          drawRoundRectPath_(ctx, 22, 22, W - 44, H - 44, 34);
+          ctx.stroke();
+
+          // اللوجو الأصلي في الأعلى
+          if (logoImg) {
+            const lw = 310;
+            const lh = Math.round(lw * (logoImg.height / logoImg.width));
+            ctx.drawImage(logoImg, (W - lw) / 2, 54, lw, lh);
+          } else {
+            ctx.fillStyle = '#f3dc98';
+            ctx.font = 'bold 34px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('Dr.Mahmoud Azmy', W / 2, 110);
+          }
+
+          ctx.fillStyle = '#d4af37';
+          ctx.font = 'bold 17px Arial';
+          ctx.textAlign = 'center';
+          ctx.fillText('ORTHODONTICS SMILE JOURNEY', W / 2, 215);
+
+          // شارة المرحلة الحالية
+          ctx.fillStyle = 'rgba(212, 175, 55, 0.18)';
+          drawRoundRectPath_(ctx, W / 2 - 170, 995, 340, 56, 28);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(212, 175, 55, 0.65)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.fillStyle = '#f5e6c8';
+          ctx.font = 'bold 26px Tahoma, Arial';
+          ctx.textAlign = 'center';
+          ctx.fillText(activeLabel + (activeDate ? ('  •  ' + activeDate) : ''), W / 2, 1032);
+
+          // شريط التقدم الذهبي
+          const barW = 540;
+          const barX = (W - barW) / 2;
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+          drawRoundRectPath_(ctx, barX, 1085, barW, 12, 6);
+          ctx.fill();
+          ctx.fillStyle = '#d4af37';
+          drawRoundRectPath_(ctx, barX, 1085, Math.max(18, barW * progress01), 12, 6);
+          ctx.fill();
+
+          // توقيع راقٍ في الأسفل
+          ctx.fillStyle = '#faf5ea';
+          ctx.font = 'bold 22px Tahoma, Arial';
+          ctx.fillText(storyData.treatmentMonth ? ('رحلة الابتسامة • الشهر ' + storyData.treatmentMonth) : 'رحلة تقويم الأسنان ✨', W / 2, 1155);
+          ctx.fillStyle = 'rgba(243, 220, 152, 0.78)';
+          ctx.font = '16px Arial';
+          ctx.fillText('Dr.Mahmoud Azmy Orthodontics', W / 2, 1196);
+        }
+
+        // 1) توليد صورة كارت قبل وبعد 9:16 عالية الدقة كهدية فورية/بديل مضمون
+        const pngCv = document.createElement('canvas');
+        pngCv.width = W;
+        pngCv.height = H;
+        const pctx = pngCv.getContext('2d');
+        const bgP = pctx.createLinearGradient(0, 0, 0, H);
+        bgP.addColorStop(0, '#070709');
+        bgP.addColorStop(0.5, '#15110c');
+        bgP.addColorStop(1, '#08080a');
+        pctx.fillStyle = bgP;
+        pctx.fillRect(0, 0, W, H);
+        pctx.strokeStyle = 'rgba(212, 175, 55, 0.5)';
+        pctx.lineWidth = 3;
+        drawRoundRectPath_(pctx, 22, 22, W - 44, H - 44, 34);
+        pctx.stroke();
+        if (logoImg) {
+          const lw = 300;
+          const lh = Math.round(lw * (logoImg.height / logoImg.width));
+          pctx.drawImage(logoImg, (W - lw) / 2, 48, lw, lh);
+        }
+        pctx.fillStyle = '#d4af37';
+        pctx.font = 'bold 17px Arial';
+        pctx.textAlign = 'center';
+        pctx.fillText('SMILE TRANSFORMATION • BEFORE & AFTER', W / 2, 206);
+
+        // صورة قبل (فوق) + صورة بعد (تحت)
+        const cardX = 56, cardW = W - 112, cardH = 405;
+        pctx.save();
+        drawRoundRectPath_(pctx, cardX, 238, cardW, cardH, 26);
+        pctx.clip();
+        drawCoverImg_(pctx, imgs[0].img, cardX, 238, cardW, cardH, 1.02);
+        pctx.restore();
+        pctx.strokeStyle = 'rgba(212, 175, 55, 0.55)';
+        pctx.lineWidth = 2.5;
+        drawRoundRectPath_(pctx, cardX, 238, cardW, cardH, 26);
+        pctx.stroke();
+
+        pctx.fillStyle = 'rgba(0,0,0,0.72)';
+        drawRoundRectPath_(pctx, cardX + 16, 254, 195, 40, 20);
+        pctx.fill();
+        pctx.fillStyle = '#f3dc98';
+        pctx.font = 'bold 20px Tahoma, Arial';
+        pctx.fillText(imgs[0].label || 'قبل (Before)', cardX + 113, 281);
+
+        const lastFrame = imgs[imgs.length - 1];
+        pctx.save();
+        drawRoundRectPath_(pctx, cardX, 672, cardW, cardH, 26);
+        pctx.clip();
+        drawCoverImg_(pctx, lastFrame.img, cardX, 672, cardW, cardH, 1.02);
+        pctx.restore();
+        pctx.strokeStyle = '#d4af37';
+        pctx.lineWidth = 3;
+        drawRoundRectPath_(pctx, cardX, 672, cardW, cardH, 26);
+        pctx.stroke();
+
+        pctx.fillStyle = 'rgba(212, 175, 55, 0.92)';
+        drawRoundRectPath_(pctx, cardX + 16, 688, 215, 40, 20);
+        pctx.fill();
+        pctx.fillStyle = '#120f08';
+        pctx.font = 'bold 20px Tahoma, Arial';
+        pctx.fillText(lastFrame.label || 'بعد التطور ✨', cardX + 123, 715);
+
+        pctx.fillStyle = '#faf5ea';
+        pctx.font = 'bold 24px Tahoma, Arial';
+        pctx.fillText('✨ Dr.Mahmoud Azmy Orthodontics', W / 2, 1165);
+        pctx.fillStyle = 'rgba(243, 220, 152, 0.78)';
+        pctx.font = '18px Tahoma, Arial';
+        pctx.fillText(storyData.clinic ? storyData.clinic : 'VIP Smile Journey', W / 2, 1205);
+
+        _storyPngBlob = await new Promise(function(res) { pngCv.toBlob(res, 'image/png', 0.95); });
+
+        // 2) تسجيل فيديو 6 ثواني سلس عبر MediaRecorder لو المتصفح يدعم captureStream
+        const canRecord = Boolean(cv.captureStream && typeof MediaRecorder !== 'undefined');
+        let recMime = '';
+        if (canRecord) {
+          const mimes = ['video/mp4;codecs=avc1.42E01E', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+          for (let mi = 0; mi < mimes.length; mi++) {
+            if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(mimes[mi])) {
+              recMime = mimes[mi];
+              break;
+            }
+          }
+        }
+
+        if (canRecord && recMime) {
+          _storyExt = recMime.indexOf('mp4') !== -1 ? 'mp4' : 'webm';
+          const stream = cv.captureStream(25);
+          const recorder = new MediaRecorder(stream, { mimeType: recMime, videoBitsPerSecond: 2400000 });
+          const chunks = [];
+          recorder.ondataavailable = function(e) { if (e.data && e.data.size > 0) chunks.push(e.data); };
+
+          const recPromise = new Promise(function(resolve) {
+            recorder.onstop = function() {
+              resolve(new Blob(chunks, { type: recMime.split(';')[0] }));
+            };
+          });
+
+          recorder.start();
+          const totalDurationMs = 5600;
+          const startTs = performance.now();
+          const photoX = 52, photoY = 248, photoW = W - 104, photoH = 716;
+
+          await new Promise(function(resolveAnim) {
+            function step(nowTs) {
+              const elapsed = nowTs - startTs;
+              const p01 = Math.min(1, elapsed / totalDurationMs);
+              const segCount = imgs.length;
+              const segFloat = p01 * segCount;
+              const curIdx = Math.min(segCount - 1, Math.floor(segFloat));
+              const nextIdx = Math.min(segCount - 1, curIdx + 1);
+              const localT = segFloat - curIdx;
+
+              drawStoryChrome_(p01, imgs[curIdx].label, imgs[curIdx].date);
+
+              // رسم الصورة مع زوم سينمائي ناعم + Cross-fade ناعم للي بعدها
+              ctx.save();
+              drawRoundRectPath_(ctx, photoX, photoY, photoW, photoH, 28);
+              ctx.clip();
+              const zoomA = 1.0 + localT * 0.07;
+              drawCoverImg_(ctx, imgs[curIdx].img, photoX, photoY, photoW, photoH, zoomA);
+              if (nextIdx !== curIdx && localT > 0.72) {
+                const alpha = (localT - 0.72) / 0.28;
+                ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+                drawCoverImg_(ctx, imgs[nextIdx].img, photoX, photoY, photoW, photoH, 1.0);
+                ctx.globalAlpha = 1;
+              }
+              ctx.restore();
+
+              ctx.strokeStyle = 'rgba(212, 175, 55, 0.65)';
+              ctx.lineWidth = 3;
+              drawRoundRectPath_(ctx, photoX, photoY, photoW, photoH, 28);
+              ctx.stroke();
+
+              if (elapsed < totalDurationMs) {
+                requestAnimationFrame(step);
+              } else {
+                resolveAnim();
+              }
+            }
+            requestAnimationFrame(step);
+          });
+
+          recorder.stop();
+          _storyBlob = await recPromise;
+        }
+
+        renderStoryMakerReadyUI_();
+      } catch (err) {
+        const stEl = document.getElementById('storyMakerStatus');
+        if (stEl) stEl.innerHTML = '<div class="alert-box alert-red">⚠️ ' + esc(err && err.message ? err.message : 'تعذر إنشاء الفيديو') + '</div>';
+      }
+    }
+
+    function renderStoryMakerReadyUI_() {
+      const stEl = document.getElementById('storyMakerStatus');
+      const resEl = document.getElementById('storyMakerResult');
+      if (stEl) stEl.classList.add('hidden');
+      if (!resEl) return;
+
+      let h = '<div class="story-stage-box">';
+      if (_storyBlob) {
+        const vUrl = URL.createObjectURL(_storyBlob);
+        h += '<video src="' + vUrl + '" autoplay loop muted playsinline controls></video>';
+      } else if (_storyPngBlob) {
+        const iUrl = URL.createObjectURL(_storyPngBlob);
+        h += '<img src="' + iUrl + '" alt="Smile Story" />';
+      }
+      h += '</div>';
+
+      h += '<div style="font-size:11.5px;color:var(--muted);text-align:center;margin-bottom:10px;font-weight:700;">جاهز للنشر مباشرة على Instagram Stories أو WhatsApp Status ✨</div>';
+      if (_storyBlob) {
+        h += '<button class="btn btn-wa btn-full" style="margin-bottom:8px;" onclick="shareOrDownloadStoryMedia(\'video\')">📲 مشاركة / حفظ الفيديو (6 ثواني Stories)</button>';
+      }
+      if (_storyPngBlob) {
+        h += '<button class="btn btn-primary btn-full btn-sm" onclick="shareOrDownloadStoryMedia(\'image\')">🖼️ مشاركة / حفظ صورة قبل وبعد (9:16 Stories)</button>';
+      }
+      resEl.innerHTML = h;
+      resEl.classList.remove('hidden');
+    }
+
+    async function shareOrDownloadStoryMedia(kind) {
+      const blob = (kind === 'video' && _storyBlob) ? _storyBlob : _storyPngBlob;
+      if (!blob) return;
+      const ext = (kind === 'video' && _storyBlob) ? _storyExt : 'png';
+      const mime = blob.type || (kind === 'video' ? 'video/mp4' : 'image/png');
+      const fileName = 'DrMahmoudAzmy_SmileJourney_' + _storyPatientName + '.' + ext;
+
+      try {
+        const file = new File([blob], fileName, { type: mime });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: 'رحلة ابتسامتي مع Dr.Mahmoud Azmy ✨',
+            text: 'رحلة تقويم الأسنان مع Dr.Mahmoud Azmy Orthodontics 🦷✨'
+          });
+          return;
+        }
+      } catch (e) {}
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 2000);
+      showToast('✅ تم التحميل! ارفعه مباشرة على Stories ✨');
     }
 
     function confirmAction(msg, fn) { if (confirm(msg)) fn(); }

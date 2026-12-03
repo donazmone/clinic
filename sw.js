@@ -1,7 +1,9 @@
-const CACHE_NAME = 'dr-mahmoud-azmy-pwa-v10';
+const CACHE_NAME = 'dr-mahmoud-azmy-pwa-v15';
 const ASSETS = [
   './',
   './index.html',
+  './site.html',
+  './aligners.html',
   './manifest.json',
   './logo-full.png',
   './logo-emblem.png',
