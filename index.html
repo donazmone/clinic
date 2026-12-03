@@ -4858,6 +4858,16 @@
       if (line) line.style.left = val + '%';
     }
 
+    function getFirstNameOnly_(fullName) {
+      const clean = String(fullName || '').replace(/\(.*?\)/g, '').replace(/\s+/g, ' ').trim();
+      if (!clean) return '';
+      const parts = clean.split(' ');
+      if (parts.length >= 2 && (parts[0] === 'عبد' || parts[0] === 'ابو' || parts[0] === 'أبو')) {
+        return parts[0] + ' ' + parts[1];
+      }
+      return parts[0];
+    }
+
     function renderVipPortalView_(info, token, isPreviewMode) {
       window._vipToken = token;
       window._vipPhotoB64 = '';
@@ -4901,7 +4911,8 @@
       if (cfg.welcomeSub) {
         h += '<div class="vip-sub-kicker">' + esc(cfg.welcomeSub) + '</div>';
       }
-      h += '<div class="vip-greet">أهلاً يا ' + esc(info.name) + '</div>';
+      const displayFirstName = getFirstNameOnly_(info.name);
+      h += '<div class="vip-greet">أهلاً يا ' + esc(displayFirstName) + '</div>';
       h += '<div class="vip-clinic-pill"><span>🏥</span><span>' + esc(info.clinic) + (info.area ? ' • ' + esc(info.area) : '') + '</span></div>';
       h += '</div>';
 
@@ -4927,7 +4938,7 @@
         h += '<div class="vip-card-lux vip-debond-hero">';
         h += '<div style="font-size:32px;margin-bottom:4px;">🎉✨🦷</div>';
         h += '<div style="font-size:11px;letter-spacing:1.6px;color:#f3dc98;font-weight:800;direction:ltr;">SMILE TRANSFORMATION COMPLETE</div>';
-        h += '<div style="font-size:19px;font-weight:900;color:#ffffff;margin:5px 0 4px;">ألف مبروك يا ' + esc(info.name) + '!</div>';
+        h += '<div style="font-size:19px;font-weight:900;color:#ffffff;margin:5px 0 4px;">ألف مبروك يا ' + esc(displayFirstName) + '!</div>';
         h += '<div style="font-size:12px;color:rgba(250,245,234,0.88);line-height:1.6;margin-bottom:12px;">أتممت رحلة تقويم الأسنان بنجاح' + (info.treatmentMonth ? (' (' + info.treatmentMonth + ' شهر من الالتزام)') : '') + ' — ابتسامتك الجديدة جاهزة تنوّر الدنيا!</div>';
         h += '<div class="actions-row" style="margin-top:0;">';
         h += '<button class="btn vip-btn-gold btn-sm" onclick="openMilestoneStoryModal(\'debond\')">✨ كارت ستوري مبروك الفك</button>';
@@ -5046,7 +5057,7 @@
         h += '</div>';
       } else {
         h += '<div class="vip-card-lux" style="padding:13px 15px;">';
-        h += '<div class="vip-card-kicker"><span>✨ شارك إنجاز رحلتك بشياكة</span><span class="vip-pill-accent">Stories 9:16</span></div>';
+        h += '<div class="vip-card-kicker"><span>✨ شارك إنجاز رحلتك</span><span class="vip-pill-accent">Stories 9:16</span></div>';
         h += '<button class="btn vip-btn-outline btn-full btn-sm" onclick="openMilestoneStoryModal(\'auto\')">✨ اصنع كارت رحلة ابتسامتك للـ Stories (بدون صور أسنان)</button>';
         h += '</div>';
       }
@@ -5226,7 +5237,7 @@
       }
       html += '</div>';
       if (d.welcomeSub) html += '<div class="vip-sub-kicker" style="font-size:9px;margin-bottom:4px;">' + esc(d.welcomeSub) + '</div>';
-      html += '<div style="font-size:15px;font-weight:900;color:#fff;">أهلاً يا سارة أحمد</div>';
+      html += '<div style="font-size:15px;font-weight:900;color:#fff;">أهلاً يا سارة</div>';
       html += '<div class="vip-clinic-pill" style="font-size:10.5px;padding:3px 10px;">🏥 Perla Dental Clinic • التجمع</div>';
       html += '</div>';
       html += '<div style="padding:10px 11px;">';
@@ -7803,7 +7814,7 @@
       html += '<div style="text-align:center;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:6px;">لف موبايلك للمريض يفتح الكاميرا ويمسح الكود — هيفتحله كارت الـ VIP بتاعه في ثانية!</div>';
       html += '<div class="qr-card-stage">';
       html += '<div style="font-size:13px;font-weight:900;color:#0d0d0d;margin-bottom:4px;direction:ltr;">Dr.Mahmoud Azmy</div>';
-      html += '<div style="font-size:11px;color:#b58d4c;font-weight:800;margin-bottom:10px;">VIP Patient Pass • ' + esc(p.name) + '</div>';
+      html += '<div style="font-size:11px;color:#b58d4c;font-weight:800;margin-bottom:10px;">VIP Patient Pass • ' + esc(getFirstNameOnly_(p.name)) + '</div>';
       html += '<img src="' + escAttr(qrPrimary) + '" onerror="this.onerror=null;this.src=\'' + escJs(qrFallback) + '\';" alt="QR Code" />';
       html += '<div style="font-size:10.5px;color:#555;margin-top:9px;font-weight:700;">🏥 ' + esc(p.clinic.replace(' Dental Clinic', '')) + '</div>';
       html += '</div>';
@@ -8067,7 +8078,7 @@
         ctx.fillText(subline, W / 2, 1255);
 
         if (!_milestoneHideName && info.name) {
-          const firstName = String(info.name).trim().split(' ')[0];
+          const firstName = getFirstNameOnly_(info.name);
           ctx.fillStyle = 'rgba(212, 175, 55, 0.16)';
           drawRoundRectPath_(ctx, W / 2 - 235, 1335, 470, 74, 37);
           ctx.fill();
