@@ -1684,6 +1684,152 @@
       line-height: 1.55;
     }
 
+
+    /* =====================================================================
+       V7.5: CLEAN 4-TAB LUXURY VIP PASS (CALM, UNCLUTTERED, BOTTOM NAV)
+       ===================================================================== */
+    #patientPortalShell {
+      padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important;
+    }
+    .vip-hero-lux.vip-hero-clean {
+      padding: calc(16px + env(safe-area-inset-top)) 16px 18px;
+      border-radius: 0 0 24px 24px;
+    }
+    .vip-hero-clean .vip-logo-frame {
+      margin-bottom: 7px;
+      padding: 5px 12px;
+    }
+    .vip-hero-clean .vip-logo-full {
+      width: 196px;
+    }
+    .vip-hero-clean .vip-greet {
+      font-size: 19px;
+      margin: 2px 0 3px;
+    }
+    .vip-quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 13px;
+    }
+    .vip-quick-tile {
+      background: var(--vip-card);
+      border: 1px solid var(--vip-card-border);
+      border-radius: 16px;
+      padding: 11px 4px;
+      text-align: center;
+      color: var(--vip-text);
+      text-decoration: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: var(--vip-shadow);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .vip-quick-tile:active { transform: scale(0.95); }
+    .vip-quick-tile .q-ico { font-size: 19px; line-height: 1; }
+    .vip-quick-tile .q-lbl { font-size: 10.5px; font-weight: 800; color: var(--vip-text); }
+    .vip-debond-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--vip-accent-soft);
+      border: 1px solid var(--vip-card-border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+    .vip-debond-days-sm {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--vip-accent-txt);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+    .vip-accordion-btn {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      color: #f3dc98;
+      border-radius: 11px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 9px;
+    }
+    .vip-bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 80;
+      background: var(--vip-card);
+      border-top: 1px solid var(--vip-card-border);
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.22);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .vip-bottom-nav-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .vip-nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--vip-muted);
+      padding: 9px 4px 10px;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      position: relative;
+      transition: color 0.15s ease;
+    }
+    .vip-nav-btn .v-ico { font-size: 18px; line-height: 1; }
+    .vip-nav-btn.active { color: var(--vip-accent-txt); }
+    .vip-nav-btn.active::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 24%;
+      right: 24%;
+      height: 2.5px;
+      border-radius: 0 0 4px 4px;
+      background: linear-gradient(90deg, var(--vip-accent), var(--vip-accent-2));
+    }
+    .vip-nav-dot {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(10px);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #dc2626;
+      border: 1.5px solid var(--vip-card);
+    }
+    .vip-nav-dot.green { background: #16a34a; }
+    .vip-tab-pane.hidden { display: none !important; }
+    .vip-section-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--vip-muted);
+      margin: 4px 4px 9px;
+      letter-spacing: 0.2px;
+    }
+
   </style>
 </head>
 <body>
@@ -2054,13 +2200,14 @@
       html += '<button class="btn btn-amber btn-full" onclick="closeModal();openAlignerLeadsModal()">✨ تقييمات الألاينر الرقمية (' + alCnt + ')</button>';
       html += '<button class="btn btn-wa btn-full" onclick="closeModal();openBulkVipSendModal()">🌟 إرسال كارت الـ VIP لجميع المرضى</button>';
       const refCnt = (STATE.data && STATE.data.referrals) ? STATE.data.referrals.length : 0;
-      html += '<button class="btn btn-amber btn-full" onclick="closeModal();openReferralsModal()">👑 ترشيحات سُلّم السفراء VIP (' + refCnt + ')</button>';
+      html += '<button class="btn btn-amber btn-full" onclick="closeModal();openReferralsModal()">🎁 دعوات الأصدقاء VIP (' + refCnt + ')</button>';
       if (STATE.role === 'doctor') {
         const acCnt = (STATE.data && STATE.data.alignerCheckins) ? STATE.data.alignerCheckins.length : 0;
         html += '<button class="btn btn-primary btn-full" onclick="closeModal();openAlignerCheckinsModal()">😁 فحص قوالب الألاينر عن بُعد (' + acCnt + ')</button>';
       }
       if (STATE.role === 'doctor') {
         html += '<button class="btn btn-amber btn-full" onclick="closeModal();openVipDesignerModal()">🎨 تخصيص كارت المريض الفاخر (6 ثيمات)</button>';
+        html += '<button class="btn btn-primary btn-full" onclick="closeModal();openBracesStockModal()">🎨 إدارة ستوك ألوان الأستك (+ تصوير العلبة 📸)</button>';
         html += '<button class="btn btn-blue btn-full" onclick="closeModal();openDrivePhotosSyncModal()">📸 مزامنة صور المرضى من Google Drive</button>';
         html += '<button class="btn btn-primary btn-full" onclick="closeModal();switchTab(\'stats\');STATE.statsView=\'planner\';renderStats();">⏱️ مخطط ساعات Cal.com (قاعدة الهارموني)</button>';
         html += '<button class="btn btn-green btn-full" onclick="closeModal();switchTab(\'stats\');STATE.statsView=\'finance\';renderStats();">💰 الحسابات وتقفيل العيادة اليوم</button>';
@@ -5015,6 +5162,7 @@
         showInstallments: false,
         instaPayHandle: '',
         prepayOfferText: 'سدّد 3 أقساط مقدماً واحصل على خصم 5% أو تنظيف وتلميع مجاني ✨',
+        bracesColors: null,
         customCss: ''
       };
       const src = overrideCfg || (STATE.data && STATE.data.vipDesign) || {};
@@ -5052,8 +5200,12 @@
     }
 
     function renderVipPortalView_(info, token, isPreviewMode) {
+      const isSameSession = (window._vipToken === token);
       window._vipToken = token;
+      window._vipInfo = info;
       window._vipPhotoB64 = '';
+      if (!isSameSession || !window._vipTab) window._vipTab = 'home';
+
       const cfg = getActiveVipDesign_(info.vipDesign);
       applyVipCustomCss_(cfg.customCss || '');
 
@@ -5064,16 +5216,25 @@
       const conciergeWa = cfg.whatsappNumber
         ? String(cfg.whatsappNumber).replace(/[^\d]/g, '').replace(/^0/, '20')
         : (info.clinicSecWa || '');
+      const isPublicDemo = (token === 'DEMO');
+      const isDebonded = (info.status === 'مثبّت' || info.status === 'منتهي');
+      const displayFirstName = getFirstNameOnly_(info.name);
+      const activeBracesCols = getActiveBracesColors_(cfg);
+      window._vipActiveBracesColors = activeBracesCols;
+
+      const showPreVisitNow = (cfg.showPreVisit !== false && !isDebonded && info.isBooked && info.daysLeft !== null && info.daysLeft !== undefined && (info.daysLeft <= 2 || isPreviewMode));
+      const visitHasDot = Boolean((showPreVisitNow && !info.preVisit) || (info.alignerPlan && info.alignerPlan.dueForCheckin && !info.alignerPlan.hasPendingCheckin));
+      const rewardsHasDot = Boolean(info.loyalty && info.loyalty.halfInstallmentsEarned > 0);
+      const curTab = window._vipTab || 'home';
 
       let h = '';
-      const isPublicDemo = (token === 'DEMO');
       if (isPreviewMode) {
         const tm = getVipThemeMeta_(cfg.theme);
-        const modeNextLbl = info.status === 'مثبّت'
+        const modeNextLbl = isDebonded
           ? '🦷 تقويم ثابت'
           : (info.alignerPlan ? '🎉 مبروك الفك' : '😁 ألاينر شفاف');
         h += '<div class="vip-preview-bar">';
-        h += '<span>' + (isPublicDemo ? '✨ تجربة حية لكارت مرضى Dr.Mahmoud Azmy' : ('👁️ معاينة: ' + esc(tm.label))) + '</span>';
+        h += '<span>' + (isPublicDemo ? '✨ تجربة حية لكارت Dr.Mahmoud Azmy' : ('👁️ معاينة: ' + esc(tm.label))) + '</span>';
         h += '<div style="display:flex;gap:5px;">';
         h += '<button class="btn btn-outline btn-xs" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);" onclick="cycleVipPreviewModeType(' + (isPublicDemo ? 'true' : 'false') + ')">جرّب: ' + modeNextLbl + '</button>';
         if (!isPublicDemo) {
@@ -5082,8 +5243,8 @@
         h += '</div></div>';
       }
 
-      // 1) الهيرو الفاخر مع الحفاظ على اللوجو الأصلي واسم Dr.Mahmoud Azmy زي السايت بالظبط
-      h += '<div class="vip-hero-lux">';
+      // 1) الهيرو الفاخر (مضغوط وهادي وأنيق)
+      h += '<div class="vip-hero-lux vip-hero-clean">';
       h += '<div class="vip-logo-frame">';
       if (cfg.logoMode === 'emblem') {
         h += '<div class="vip-emblem-row"><img src="logo-emblem.png" alt="Dr.Mahmoud Azmy" /><span class="vip-emblem-name">Dr.Mahmoud Azmy</span></div>';
@@ -5094,38 +5255,41 @@
       if (cfg.welcomeSub) {
         h += '<div class="vip-sub-kicker">' + esc(cfg.welcomeSub) + '</div>';
       }
-      const displayFirstName = getFirstNameOnly_(info.name);
       h += '<div class="vip-greet">أهلاً يا ' + esc(displayFirstName) + '</div>';
       h += '<div class="vip-clinic-pill"><span>🏥</span><span>' + esc(info.clinic) + (info.area ? ' • ' + esc(info.area) : '') + '</span></div>';
       if (cfg.showBlackVip !== false && info.loyalty && info.loyalty.isBlackVip) {
-        h += '<div><span class="black-vip-crown">👑 BLACK VIP MEMBER • أولوية طوارئ 24 ساعة</span></div>';
+        h += '<div><span class="black-vip-crown">👑 BLACK VIP • أولوية طوارئ 24 ساعة</span></div>';
       }
       h += '</div>';
 
       h += '<div class="vip-body">';
 
-      // شريط تثبيت الكارت كأيقونة تطبيق على شاشة موبايل المريض (مخفي لو متثبّت بالفعل أو تم إغلاقه)
+      // 🏠 TAB 1: الرئيسية
+      h += '<div id="vipPane_home" class="vip-tab-pane ' + (curTab !== 'home' ? 'hidden' : '') + '">';
+
       const isStandaloneApp = Boolean(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || Boolean(window.navigator.standalone);
       if (!isStandaloneApp && !isPublicDemo && !localStorage.getItem('vip_a2hs_dismissed')) {
         h += '<div id="vipA2hsBanner" class="a2hs-banner">';
         h += '<div style="display:flex;align-items:center;gap:9px;min-width:0;">';
-        h += '<img src="logo-emblem.png" style="width:36px;height:36px;border-radius:10px;border:1px solid var(--vip-card-border);background:#0d0d0d;flex-shrink:0;" />';
+        h += '<img src="logo-emblem.png" style="width:34px;height:34px;border-radius:10px;border:1px solid var(--vip-card-border);background:#0d0d0d;flex-shrink:0;" />';
         h += '<div style="min-width:0;"><div style="font-size:12px;font-weight:900;color:var(--vip-text);">ثبّت كارتك على شاشة الموبايل 📲</div>';
-        h += '<div style="font-size:10.5px;color:var(--vip-muted);font-weight:700;">افتحه بضغطة واحدة زي التطبيق بدون بحث في واتساب</div></div></div>';
+        h += '<div style="font-size:10.5px;color:var(--vip-muted);font-weight:700;">افتحه بضغطة زي التطبيق في أي وقت</div></div></div>';
         h += '<div style="display:flex;gap:4px;flex-shrink:0;">';
         h += '<button class="btn vip-btn-primary btn-xs" onclick="openVipA2hsGuide()">تثبيت</button>';
         h += '<button class="btn vip-btn-outline btn-xs" onclick="dismissVipA2hs()">✕</button>';
         h += '</div></div>';
       }
 
-      // 🎉 شاشة «مبروك الفك» الاحتفالية (تظهر تلقائياً عند تحويل الحالة إلى «مثبّت» أو «منتهي»)
-      const isDebonded = (info.status === 'مثبّت' || info.status === 'منتهي');
+      if (cfg.announcement) {
+        h += '<div class="vip-announcement">✨ ' + esc(cfg.announcement) + '</div>';
+      }
+
       if (isDebonded) {
         h += '<div class="vip-card-lux vip-debond-hero">';
-        h += '<div style="font-size:32px;margin-bottom:4px;">🎉✨🦷</div>';
-        h += '<div style="font-size:11px;letter-spacing:1.6px;color:#f3dc98;font-weight:800;direction:ltr;">SMILE TRANSFORMATION COMPLETE</div>';
-        h += '<div style="font-size:19px;font-weight:900;color:#ffffff;margin:5px 0 4px;">ألف مبروك يا ' + esc(displayFirstName) + '!</div>';
-        h += '<div style="font-size:12px;color:rgba(250,245,234,0.88);line-height:1.6;margin-bottom:12px;">أتممت رحلة تقويم الأسنان بنجاح' + (info.treatmentMonth ? (' (' + info.treatmentMonth + ' شهر من الالتزام)') : '') + ' — ابتسامتك الجديدة جاهزة تنوّر الدنيا!</div>';
+        h += '<div style="font-size:28px;margin-bottom:3px;">🎉✨🦷</div>';
+        h += '<div style="font-size:10.5px;letter-spacing:1.5px;color:#f3dc98;font-weight:800;direction:ltr;">SMILE TRANSFORMATION COMPLETE</div>';
+        h += '<div style="font-size:18px;font-weight:900;color:#ffffff;margin:4px 0;">ألف مبروك يا ' + esc(displayFirstName) + '!</div>';
+        h += '<div style="font-size:12px;color:rgba(250,245,234,0.86);margin-bottom:11px;">أتممت رحلة التقويم بنجاح' + (info.treatmentMonth ? (' (' + info.treatmentMonth + ' شهر)') : '') + ' — ابتسامتك الجديدة جاهزة!</div>';
         h += '<div class="actions-row" style="margin-top:0;">';
         h += '<button class="btn vip-btn-gold btn-sm" onclick="openMilestoneStoryModal(\'debond\')">✨ كارت ستوري مبروك الفك</button>';
         if ((info.photos || []).length >= 2) {
@@ -5134,12 +5298,6 @@
         h += '</div></div>';
       }
 
-      // تنبيه عام اختياري من الدكتور
-      if (cfg.announcement) {
-        h += '<div class="vip-announcement">✨ ' + esc(cfg.announcement) + '</div>';
-      }
-
-      // 2) بطاقة الميعاد القادم
       h += '<div class="vip-card-lux">';
       h += '<div class="vip-card-kicker">';
       h += '<span>' + (info.isBooked ? '✅ ميعادك القادم المؤكد' : '📅 ميعادك المستهدف القادم') + '</span>';
@@ -5148,122 +5306,67 @@
         h += '<span class="vip-pill-accent">' + dPill + '</span>';
       }
       h += '</div>';
-      window._vipInfo = info;
       if (info.nextDateArabic) {
         h += '<div style="font-size:18px;font-weight:900;margin-bottom:4px;">' + esc(info.nextDateArabic) + (info.bookedTimeAr ? (' <span style="color:var(--vip-accent-txt);font-size:15px;">• 🕒 ' + esc(info.bookedTimeAr) + '</span>') : '') + '</div>';
-        h += '<div style="font-size:12px;color:var(--vip-muted);font-weight:700;">' + (info.is30 ? '🔴 جلسة متخصصة — 30 دقيقة (تركيب / فك)' : '🟢 جلسة متابعة دورية — 15 دقيقة') + '</div>';
+        h += '<div style="font-size:12px;color:var(--vip-muted);font-weight:700;">' + (info.is30 ? '🔴 جلسة متخصصة — 30 دقيقة' : '🟢 جلسة متابعة — 15 دقيقة') + '</div>';
       } else {
-        h += '<div style="font-size:13px;color:var(--vip-muted);font-weight:700;">تقدر تختار وتأكد أقرب ميعاد مناسب لحضرتك بضغطة واحدة.</div>';
+        h += '<div style="font-size:12.5px;color:var(--vip-muted);font-weight:700;">اختار وأكّد أقرب ميعاد مناسب لحضرتك بضغطة واحدة.</div>';
       }
       h += '<div class="actions-row" style="margin-top:12px;">';
       if (!info.isBooked && info.bookingUrl) {
-        h += '<a class="btn vip-btn-primary" href="' + escAttr(info.bookingUrl) + '" target="_blank">📅 احجز ميعادك الآن</a>';
+        h += '<a class="btn vip-btn-primary" href="' + escAttr(info.bookingUrl) + '" target="_blank">📅 احجز الآن</a>';
       }
       if (info.nextDate) {
-        h += '<button class="btn vip-btn-primary" onclick="downloadVipAppointmentIcs()">📅 أضف لتقويم موبايلك</button>';
+        h += '<button class="btn vip-btn-primary" onclick="downloadVipAppointmentIcs()">📅 أضف للتقويم</button>';
       }
       if (info.mapsUrl) {
         h += '<a class="btn vip-btn-outline" href="' + escAttr(info.mapsUrl) + '" target="_blank">📍 اللوكيشن</a>';
       }
-      if (cfg.showWhatsapp && conciergeWa) {
-        const waHello = 'أهلاً، أنا ' + info.name + ' (مريض تقويم مع د. محمود عزمي في عيادة ' + info.clinic + ')';
-        h += '<a class="btn btn-wa" href="https://wa.me/' + conciergeWa + '?text=' + encodeURIComponent(waHello) + '" target="_blank">📲 واتساب</a>';
-      }
       h += '</div></div>';
 
-      // 2.2) ⚡ فحص الـ 5 ثواني قبل الجلسة (يظهر قبل الميعاد المؤكد بـ 48 ساعة أو في المعاينة)
-      if (cfg.showPreVisit !== false && !isDebonded && info.isBooked && info.daysLeft !== null && info.daysLeft !== undefined && (info.daysLeft <= 2 || isPreviewMode)) {
-        const pv = info.preVisit;
-        h += '<div class="vip-card-lux previsit-card" id="vipPreVisitCard">';
-        h += '<div class="vip-card-kicker"><span>⚡ فحص الـ 5 ثواني قبل جلستك</span><span class="vip-pill-accent">تأكيد سريع</span></div>';
-        if (pv) {
-          h += '<div style="font-size:12.5px;font-weight:800;color:#15803d;background:rgba(22,163,74,0.12);border:1px solid rgba(22,163,74,0.35);border-radius:12px;padding:10px;line-height:1.6;">';
-          h += '✅ تم استلام تأكيدك لجلسة ' + esc(pv.apptDate) + ':<br>• ' + esc(pv.attendance) + ' • ' + esc(pv.brackets);
-          h += '</div>';
-        } else {
-          window._vipPvAtt = '✅ جاي في ميعادي';
-          window._vipPvBrk = '👍 كل البراكتس سليمة';
-          h += '<div style="font-size:11.5px;color:var(--vip-muted);margin-bottom:7px;font-weight:700;">أكّد حضورك وبلّغ د. محمود لو فيه أي براكت واقعة عشان نجهّزلك وقتك بالظبط:</div>';
-          h += '<div class="actions-row" style="margin-top:0;margin-bottom:7px;">';
-          h += '<button class="btn vip-btn-primary btn-xs" id="pvAtt_ok" onclick="pickVipPvAtt(\'✅ جاي في ميعادي\')">✅ جاي في ميعادي</button>';
-          h += '<button class="btn vip-btn-outline btn-xs" id="pvAtt_mv" onclick="pickVipPvAtt(\'🔄 محتاج أنقل الميعاد\')">🔄 محتاج أنقله</button>';
-          h += '</div>';
-          h += '<div class="vip-quick-chips" style="margin-top:0;">';
-          ['👍 كل البراكتس سليمة', '⚠️ براكت واقعة (1-2)', '🚨 أكتر من 2 / سلك بيشك'].forEach(function(bk, bi) {
-            h += '<button class="vip-qchip ' + (bi === 0 ? 'vip-btn-primary' : '') + '" id="pvBrk_' + bi + '" onclick="pickVipPvBrk(' + bi + ',\'' + escJs(bk) + '\')">' + bk + '</button>';
-          });
-          h += '</div>';
-          h += '<button class="btn btn-wa btn-full btn-sm" id="vipPvSubmitBtn" ' + (isPreviewMode ? 'onclick="onVipPreviewPreVisitDone()"' : 'onclick="submitVipPreVisitNow()"') + '>⚡ إرسال تأكيد الجلسة الآن</button>';
-        }
-        h += '</div>';
+      const waHello = 'أهلاً، أنا ' + info.name + ' (عيادة ' + info.clinic + ')';
+      h += '<div class="vip-quick-grid">';
+      h += '<button class="vip-quick-tile" onclick="switchVipTab(\'visit\')"><span class="q-ico">' + (info.alignerPlan ? '😁' : '🎨') + '</span><span class="q-lbl">' + (info.alignerPlan ? 'قوالبي' : 'لون الجلسة') + '</span></button>';
+      h += '<button class="vip-quick-tile" onclick="switchVipTab(\'rewards\')"><span class="q-ico">🎁</span><span class="q-lbl">مكافآتك</span></button>';
+      h += '<button class="vip-quick-tile" onclick="switchVipTab(\'help\')"><span class="q-ico">🚨</span><span class="q-lbl">طوارئ</span></button>';
+      if (cfg.showWhatsapp && conciergeWa) {
+        h += '<a class="vip-quick-tile" href="https://wa.me/' + conciergeWa + '?text=' + encodeURIComponent(waHello) + '" target="_blank"><span class="q-ico">📲</span><span class="q-lbl">واتساب</span></a>';
+      } else {
+        h += '<button class="vip-quick-tile" onclick="switchVipTab(\'help\')"><span class="q-ico">📚</span><span class="q-lbl">التعليمات</span></button>';
       }
+      h += '</div>';
 
-      // 2.5) بطاقة المتابعة الرقمية للتقويم الشفاف (تظهر فقط لمرضى الألاينر!)
       if (info.alignerPlan) {
         const ap = info.alignerPlan;
-        window._alignerCheckPhotos = [null, null, null];
-        h += '<div class="vip-card-lux aligner-vip-card">';
-        h += '<div class="vip-card-kicker">';
-        h += '<span>😁 متابعة التقويم الشفاف عن بُعد</span>';
-        h += '<span class="vip-pill-accent">القالب ' + ap.currentTray + ' من ' + ap.totalTrays + '</span>';
-        h += '</div>';
-        h += '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px;">';
-        h += '<div style="font-size:17px;font-weight:900;">' + (ap.isFinalTray ? '🎉 أنت في القالب الأخير!' : (ap.daysLeft <= 1 ? '🔥 حان وقت الفحص قبل القالب ' + ap.nextTray : 'باقي ' + ap.daysLeft + ' يوم على القالب ' + ap.nextTray)) + '</div>';
-        h += '<span style="font-size:12px;font-weight:900;color:var(--vip-accent-txt);">' + ap.progressPct + '%</span>';
-        h += '</div>';
-        h += '<div class="vip-bar-track" style="margin-bottom:9px;"><div class="vip-bar-fill" style="width:' + Math.max(8, ap.progressPct) + '%;"></div></div>';
-        if (ap.lastDecision) {
-          h += '<div style="font-size:11.5px;background:rgba(22,163,74,0.12);border:1px solid rgba(22,163,74,0.35);color:#15803d;border-radius:11px;padding:8px 10px;margin-bottom:9px;font-weight:800;">🩺 آخر قرار من د. محمود' + (ap.lastDecisionDate ? ' (' + esc(ap.lastDecisionDate) + ')' : '') + ':<br>' + esc(ap.lastDecision) + '</div>';
-        }
-        if (ap.hasPendingCheckin) {
-          h += '<div style="text-align:center;padding:10px;border-radius:12px;background:var(--vip-accent-soft);color:var(--vip-accent-txt);font-size:12px;font-weight:800;">⏳ تم إرسال صور فحص القالب ' + ap.currentTray + ' — بانتظار مراجعة وقرار د. محمود 🦷</div>';
-        } else {
-          h += '<button class="btn vip-btn-primary btn-full" id="vipAlignerOpenBtn" onclick="toggleVipAlignerCheckBox()">📸 فحص القالب ' + ap.currentTray + ' قبل التغيير (3 صور سريعة)</button>';
-          h += '<div id="vipAlignerCheckBox" class="hidden" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--vip-card-border);">';
-          h += '<div style="font-size:11.5px;color:var(--vip-muted);margin-bottom:4px;font-weight:700;">صوّر أسنانك وإنت لابس القالب الحالي عشان د. محمود يطمن على الانطباق ويقولك تنقل للتالي:</div>';
-          h += '<div class="aligner-photo-grid">';
-          ['أمامي بالعضّة', 'الجانب الأيمن', 'الجانب الأيسر'].forEach(function(lbl, si) {
-            h += '<div class="aligner-photo-slot" id="alSlot_' + si + '" onclick="document.getElementById(\'alFile_' + si + '\').click()"><span style="font-size:20px;">📸</span><span>' + lbl + '</span></div>';
-            h += '<input id="alFile_' + si + '" type="file" accept="image/*" style="display:none;" onchange="handleVipAlignerPhoto(' + si + ', this)" />';
-          });
-          h += '</div>';
-          h += '<div class="field" style="margin-bottom:8px;"><input id="vipAlignerNote" class="input" placeholder="ملاحظة لدكتور محمود (مثلاً: القالب مريح / فيه فراغ بسيط)..." /></div>';
-          h += '<button class="btn btn-wa btn-full" id="vipAlignerSubmitBtn" ' + (isPreviewMode ? 'onclick="showToast(\'👁️ ده وضع المعاينة فقط\')"' : 'onclick="submitVipAlignerCheckinNow()"') + '>🚀 إرسال الفحص لدكتور محمود الآن</button>';
-          h += '<div id="vipAlignerDone" class="alert-box alert-green hidden" style="margin-top:9px;"></div>';
-          h += '</div>';
-        }
+        h += '<div class="vip-card-lux aligner-vip-card" style="cursor:pointer;" onclick="switchVipTab(\'visit\')">';
+        h += '<div class="vip-card-kicker"><span>😁 متابعة التقويم الشفاف</span><span class="vip-pill-accent">القالب ' + ap.currentTray + ' / ' + ap.totalTrays + '</span></div>';
+        h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;">';
+        h += '<span style="font-size:14.5px;font-weight:900;">' + (ap.isFinalTray ? '🎉 القالب الأخير!' : (ap.daysLeft <= 1 ? '🔥 حان وقت فحص القالب' : 'باقي ' + ap.daysLeft + ' يوم للقالب ' + ap.nextTray)) + '</span>';
+        h += '<span style="font-size:12px;font-weight:900;color:var(--vip-accent-txt);">' + ap.progressPct + '%</span></div>';
+        h += '<div class="vip-bar-track"><div class="vip-bar-fill" style="width:' + Math.max(8, ap.progressPct) + '%;"></div></div>';
         h += '</div>';
       }
 
-      // 3) رحلة العلاج + تذكير المطاط (Elastics)
       if ((cfg.showJourney && info.treatmentMonth) || (cfg.showElastics && info.elastics)) {
         h += '<div class="vip-card-lux">';
         if (cfg.showJourney && info.treatmentMonth) {
           h += '<div class="vip-card-kicker"><span>🦷 رحلة ابتسامتك</span><span class="vip-pill-accent">الشهر ' + info.treatmentMonth + '</span></div>';
-          h += '<div class="vip-bar-track" style="margin:8px 0 6px;"><div class="vip-bar-fill" style="width:' + Math.max(10, pctMonth) + '%;"></div></div>';
-          if (info.startDate) {
-            h += '<div style="font-size:11px;color:var(--vip-muted);font-weight:700;">بداية الرحلة: ' + esc(info.startDate) + '</div>';
-          }
+          h += '<div class="vip-bar-track" style="margin:6px 0;"><div class="vip-bar-fill" style="width:' + Math.max(10, pctMonth) + '%;"></div></div>';
           if (info.debondCountdown && !isDebonded) {
             const dc = info.debondCountdown;
-            h += '<div class="debond-countdown-box">';
-            h += '<div style="font-size:11px;font-weight:800;color:var(--vip-muted);">⏳ العدّ التنازلي ليوم الفك المتوقع</div>';
-            h += '<div class="debond-days-num">' + dc.daysRemaining + ' <span style="font-size:14px;">يوم</span></div>';
-            h += '<div style="font-size:11.5px;font-weight:800;margin-top:3px;">المتوقع: ' + esc(dc.expectedMonthAr) + ' (' + dc.pct + '% من الرحلة)</div>';
-            if (dc.delayDays > 0) {
-              h += '<div style="font-size:11px;font-weight:800;color:#dc2626;margin-top:5px;">⚠️ تأخيرك التراكمي (+' + dc.delayDays + ' يوم) رحّل موعد الفك ' + dc.delayDays + ' يوم — التزم بدورة الـ 28 يوم!</div>';
-            } else {
-              h += '<div style="font-size:11px;font-weight:800;color:#15803d;margin-top:5px;">🚀 ممتاز! ماشي على الجدول 100% بدون أي تأخير</div>';
-            }
+            h += '<div class="vip-debond-strip">';
+            h += '<div style="text-align:right;"><div style="font-size:11.5px;font-weight:900;">الفك المتوقع: ' + esc(dc.expectedMonthAr) + '</div>';
+            h += '<div style="font-size:10.5px;font-weight:700;margin-top:2px;color:' + (dc.delayDays > 0 ? '#dc2626' : '#15803d') + ';">' + (dc.delayDays > 0 ? ('⚠️ تأخير +' + dc.delayDays + ' يوم رحّل موعد الفك') : '🚀 ماشي على الجدول بدون تأخير') + '</div></div>';
+            h += '<div class="vip-debond-days-sm">' + dc.daysRemaining + ' <span style="font-size:11px;">يوم</span></div>';
             h += '</div>';
           }
         }
         if (cfg.showElastics && info.elastics) {
           const es = info.elasticsStats || { checkedToday: false, streak: 0, compliancePct: 0, last7: [] };
-          h += '<div id="vipElasticsBox" style="margin-top:' + (cfg.showJourney && info.treatmentMonth ? '12px' : '0') + ';background:var(--vip-accent-soft);border:1px solid var(--vip-card-border);border-radius:15px;padding:12px;">';
+          h += '<div id="vipElasticsBox" style="margin-top:' + (cfg.showJourney && info.treatmentMonth ? '11px' : '0') + ';background:var(--vip-accent-soft);border:1px solid var(--vip-card-border);border-radius:14px;padding:11px;">';
           h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">';
-          h += '<span style="font-size:12.5px;font-weight:900;color:var(--vip-accent-txt);">🔗 مطاط التقويم: ' + esc(info.elastics) + ' (' + esc(info.elasticsSide || 'الجهتين') + ')</span>';
-          h += '<span class="vip-pill-accent">🔥 ' + es.streak + ' يوم متواصل</span>';
+          h += '<span style="font-size:12px;font-weight:900;color:var(--vip-accent-txt);">🔗 المطاط: ' + esc(info.elastics) + ' (' + esc(info.elasticsSide || 'الجهتين') + ')</span>';
+          h += '<span class="vip-pill-accent">🔥 ' + es.streak + ' يوم</span>';
           h += '</div>';
           if (es.last7 && es.last7.length) {
             h += '<div class="streak-days-row">';
@@ -5273,24 +5376,168 @@
             h += '</div>';
           }
           if (es.checkedToday) {
-            h += '<div style="text-align:center;padding:9px;border-radius:11px;background:rgba(22,163,74,0.14);color:#15803d;font-size:12.5px;font-weight:900;">🎉 عاش! سجّلت التزامك بالمطاط النهارده' + (es.compliancePct ? (' • التزامك ' + es.compliancePct + '%') : '') + '</div>';
+            h += '<div style="text-align:center;padding:8px;border-radius:10px;background:rgba(22,163,74,0.14);color:#15803d;font-size:12px;font-weight:900;">🎉 سجّلت التزامك النهارده' + (es.compliancePct ? (' • ' + es.compliancePct + '%') : '') + '</div>';
           } else {
-            h += '<button class="btn vip-btn-primary btn-full" id="vipElasticsBtn" ' + (isPreviewMode ? 'onclick="showToast(\'🔥 التزام مسجل في المعاينة!\')"' : 'onclick="onVipElasticsCheckin(this)"') + '>✅ التزمت بالمطاط النهارده (+1 يوم 🔥)</button>';
+            h += '<button class="btn vip-btn-primary btn-full btn-sm" id="vipElasticsBtn" ' + (isPreviewMode ? 'onclick="showToast(\'🔥 التزام مسجل في المعاينة!\')"' : 'onclick="onVipElasticsCheckin(this)"') + '>✅ التزمت بالمطاط النهارده (+1 🔥)</button>';
           }
           h += '</div>';
         }
-        h += '<button class="btn vip-btn-outline btn-full btn-sm" style="margin-top:10px;" onclick="openMilestoneStoryModal(\'auto\')">✨ اصنع كارت إنجاز للـ Stories (بدون صور أسنان)</button>';
-        h += '</div>';
-      } else {
-        h += '<div class="vip-card-lux" style="padding:13px 15px;">';
-        h += '<div class="vip-card-kicker"><span>✨ شارك إنجاز رحلتك</span><span class="vip-pill-accent">Stories 9:16</span></div>';
-        h += '<button class="btn vip-btn-outline btn-full btn-sm" onclick="openMilestoneStoryModal(\'auto\')">✨ اصنع كارت رحلة ابتسامتك للـ Stories (بدون صور أسنان)</button>';
         h += '</div>';
       }
 
-      // 4) ألبوم تطور الابتسامة (Before & After Slider) — يظهر تلقائياً لو المريض عنده صور
+      if (cfg.showInstallments && info.financeCard && info.financeCard.totalFee > 0) {
+        const fc = info.financeCard;
+        const ipHandle = cfg.instaPayHandle || '';
+        const ipWaMsg = 'أهلاً 👋 أنا ' + info.name + ' (' + info.clinic + ') — حوّلت قسط التقويم عبر InstaPay 💳';
+        const prepayWaMsg = 'أهلاً 👋 أنا ' + info.name + ' (' + info.clinic + ') — حابب أستفيد من عرض سداد 3 أقساط مقدماً ✨';
+        h += '<div class="vip-card-lux">';
+        h += '<div class="vip-card-kicker"><span>💳 الأقساط والدفع السريع</span><span class="vip-pill-accent">' + fc.paidPct + '% مدفوع</span></div>';
+        h += '<div class="vip-bar-track" style="margin:6px 0 9px;"><div class="vip-bar-fill" style="width:' + Math.max(6, fc.paidPct) + '%;"></div></div>';
+        h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;margin-bottom:8px;">';
+        h += '<div style="background:var(--vip-accent-soft);border:1px solid var(--vip-card-border);border-radius:11px;padding:7px;"><div style="font-size:14.5px;font-weight:900;color:#15803d;">' + fc.totalPaid.toLocaleString() + ' ج</div><div style="font-size:10px;color:var(--vip-muted);font-weight:700;">المدفوع</div></div>';
+        h += '<div style="background:var(--vip-accent-soft);border:1px solid var(--vip-card-border);border-radius:11px;padding:7px;"><div style="font-size:14.5px;font-weight:900;color:var(--vip-accent-txt);">' + fc.remaining.toLocaleString() + ' ج</div><div style="font-size:10px;color:var(--vip-muted);font-weight:700;">المتبقي</div></div>';
+        h += '</div>';
+        if (ipHandle) {
+          h += '<div class="actions-row" style="margin-top:0;">';
+          h += '<button class="btn vip-btn-primary btn-xs" onclick="copyText(\'' + escJs(ipHandle) + '\')">📋 نسخ InstaPay</button>';
+          if (conciergeWa) h += '<a class="btn btn-wa btn-xs" href="https://wa.me/' + conciergeWa + '?text=' + encodeURIComponent(ipWaMsg) + '" target="_blank">📲 إرسال الإيصال</a>';
+          h += '</div>';
+        }
+        if (cfg.prepayOfferText) {
+          h += '<div class="instapay-offer-box">';
+          h += '<div>✨ ' + esc(cfg.prepayOfferText) + '</div>';
+          if (conciergeWa) {
+            h += '<a class="btn vip-btn-gold btn-full btn-xs" style="margin-top:7px;" href="https://wa.me/' + conciergeWa + '?text=' + encodeURIComponent(prepayWaMsg) + '" target="_blank">⚡ تفعيل العرض على واتساب</a>';
+          }
+          h += '</div>';
+        }
+        h += '</div>';
+      }
+
+      if (isPublicDemo) {
+        h += '<div class="vip-card-lux vip-demo-cta">';
+        h += '<div style="font-size:15px;font-weight:900;margin-bottom:4px;">عجبك نظام متابعة Dr.Mahmoud Azmy؟</div>';
+        h += '<div style="font-size:11.5px;opacity:0.9;margin-bottom:10px;">كل مريض تقويم معانا بياخد كارت المتابعة ده مجاناً ✨</div>';
+        h += '<div class="actions-row" style="margin-top:0;">';
+        h += '<a class="btn vip-btn-gold btn-sm" href="site.html">📅 احجز استشارتك</a>';
+        h += '<a class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border:1px solid rgba(243,220,152,0.45);" href="aligners.html">✨ تقييم ألاينر</a>';
+        h += '</div></div>';
+      }
+
+      h += '</div>';
+
+      // 🦷 TAB 2: جلستي
+      h += '<div id="vipPane_visit" class="vip-tab-pane ' + (curTab !== 'visit' ? 'hidden' : '') + '">';
+      h += '<div class="vip-section-label">🦷 تجهيزات جلستك القادمة وتطور ابتسامتك</div>';
+      let visitHasContent = false;
+
+      if (showPreVisitNow) {
+        visitHasContent = true;
+        const pv = info.preVisit;
+        h += '<div class="vip-card-lux previsit-card" id="vipPreVisitCard">';
+        h += '<div class="vip-card-kicker"><span>⚡ تأكيد سريع قبل جلستك</span><span class="vip-pill-accent">5 ثواني</span></div>';
+        if (pv) {
+          h += '<div style="font-size:12px;font-weight:800;color:#15803d;background:rgba(22,163,74,0.12);border:1px solid rgba(22,163,74,0.35);border-radius:11px;padding:9px;">';
+          h += '✅ تم التأكيد لجلسة ' + esc(pv.apptDate) + ': ' + esc(pv.attendance) + ' • ' + esc(pv.brackets);
+          h += '</div>';
+        } else {
+          window._vipPvAtt = '✅ جاي في ميعادي';
+          window._vipPvBrk = '👍 كل البراكتس سليمة';
+          h += '<div class="actions-row" style="margin-top:4px;margin-bottom:7px;">';
+          h += '<button class="btn vip-btn-primary btn-xs" id="pvAtt_ok" onclick="pickVipPvAtt(\'✅ جاي في ميعادي\')">✅ جاي في ميعادي</button>';
+          h += '<button class="btn vip-btn-outline btn-xs" id="pvAtt_mv" onclick="pickVipPvAtt(\'🔄 محتاج أنقل الميعاد\')">🔄 محتاج أنقله</button>';
+          h += '</div>';
+          h += '<div class="vip-quick-chips" style="margin-top:0;">';
+          ['👍 كل البراكتس سليمة', '⚠️ براكت واقعة (1-2)', '🚨 أكتر من 2 / سلك بيشك'].forEach(function(bk, bi) {
+            h += '<button class="vip-qchip ' + (bi === 0 ? 'vip-btn-primary' : '') + '" id="pvBrk_' + bi + '" onclick="pickVipPvBrk(' + bi + ',\'' + escJs(bk) + '\')">' + bk + '</button>';
+          });
+          h += '</div>';
+          h += '<button class="btn btn-wa btn-full btn-sm" id="vipPvSubmitBtn" ' + (isPreviewMode ? 'onclick="onVipPreviewPreVisitDone()"' : 'onclick="submitVipPreVisitNow()"') + '>⚡ إرسال التأكيد الآن</button>';
+        }
+        h += '</div>';
+      }
+
+      if (info.alignerPlan) {
+        visitHasContent = true;
+        const ap = info.alignerPlan;
+        window._alignerCheckPhotos = [null, null, null];
+        h += '<div class="vip-card-lux aligner-vip-card">';
+        h += '<div class="vip-card-kicker"><span>😁 فحص قوالب الألاينر عن بُعد</span><span class="vip-pill-accent">القالب ' + ap.currentTray + ' / ' + ap.totalTrays + '</span></div>';
+        if (ap.lastDecision) {
+          h += '<div style="font-size:11.5px;background:rgba(22,163,74,0.12);border:1px solid rgba(22,163,74,0.35);color:#15803d;border-radius:11px;padding:8px 10px;margin-bottom:9px;font-weight:800;">🩺 قرار د. محمود: ' + esc(ap.lastDecision) + '</div>';
+        }
+        if (ap.hasPendingCheckin) {
+          h += '<div style="text-align:center;padding:10px;border-radius:11px;background:var(--vip-accent-soft);color:var(--vip-accent-txt);font-size:12px;font-weight:800;">⏳ تم إرسال صور القالب ' + ap.currentTray + ' — بانتظار مراجعة د. محمود 🦷</div>';
+        } else {
+          h += '<button class="btn vip-btn-primary btn-full btn-sm" id="vipAlignerOpenBtn" onclick="toggleVipAlignerCheckBox()">📸 إرسال 3 صور لفحص القالب ' + ap.currentTray + '</button>';
+          h += '<div id="vipAlignerCheckBox" class="hidden" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--vip-card-border);">';
+          h += '<div class="aligner-photo-grid">';
+          ['أمامي بالعضّة', 'الجانب الأيمن', 'الجانب الأيسر'].forEach(function(lbl, si) {
+            h += '<div class="aligner-photo-slot" id="alSlot_' + si + '" onclick="document.getElementById(\'alFile_' + si + '\').click()"><span style="font-size:20px;">📸</span><span>' + lbl + '</span></div>';
+            h += '<input id="alFile_' + si + '" type="file" accept="image/*" style="display:none;" onchange="handleVipAlignerPhoto(' + si + ', this)" />';
+          });
+          h += '</div>';
+          h += '<div class="field" style="margin-bottom:8px;"><input id="vipAlignerNote" class="input" placeholder="ملاحظة لدكتور محمود (اختياري)..." /></div>';
+          h += '<button class="btn btn-wa btn-full btn-sm" id="vipAlignerSubmitBtn" ' + (isPreviewMode ? 'onclick="showToast(\'👁️ ده وضع المعاينة فقط\')"' : 'onclick="submitVipAlignerCheckinNow()"') + '>🚀 إرسال الفحص الآن</button>';
+          h += '<div id="vipAlignerDone" class="alert-box alert-green hidden" style="margin-top:9px;"></div>';
+          h += '</div>';
+        }
+        h += '</div>';
+      }
+
+      if (cfg.showColorPicker !== false && !isDebonded && !info.alignerPlan && activeBracesCols.length > 0) {
+        visitHasContent = true;
+        const lyC = info.loyalty || {};
+        const defCol = activeBracesCols[0];
+        const hasSaved1 = lyC.nextColorHex1 && activeBracesCols.some(function(c) { return c.hex.toLowerCase() === lyC.nextColorHex1.toLowerCase(); });
+        const hasSaved2 = lyC.nextColorHex2 && activeBracesCols.some(function(c) { return c.hex.toLowerCase() === lyC.nextColorHex2.toLowerCase(); });
+        window._vipColor1 = hasSaved1 ? lyC.nextColorHex1.toLowerCase() : defCol.hex.toLowerCase();
+        window._vipColor2 = hasSaved2 ? lyC.nextColorHex2.toLowerCase() : '';
+        window._vipColorDual = Boolean(window._vipColor2);
+        h += '<div class="vip-card-lux" id="vipColorPickerCard">';
+        h += '<div class="vip-card-kicker"><span>🎨 لون التقويم لجلستك الجاية</span><span class="vip-pill-accent">' + activeBracesCols.length + ' لون متاح</span></div>';
+        if (lyC.nextColor) {
+          h += '<div style="font-size:11.5px;color:#15803d;font-weight:800;margin-bottom:6px;">✅ اختيارك الحالي: <b>' + esc(lyC.nextColor) + '</b></div>';
+        }
+        h += '<div class="braces-stage" id="vipBracesSvgStage">' + buildBracesPreviewSvg_(window._vipColor1, window._vipColor2) + '</div>';
+        h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">';
+        h += '<span id="vipColorNameLbl" style="font-size:12px;font-weight:900;color:var(--vip-accent-txt);">' + esc(lyC.nextColor || defCol.name) + '</span>';
+        h += '<button class="btn vip-btn-outline btn-xs" id="vipDualColorBtn" onclick="toggleVipDualColor()">' + (window._vipColorDual ? '✅ لونين متبادل' : '🎨 دمج لونين') + '</button>';
+        h += '</div>';
+        h += '<div class="braces-swatches">';
+        activeBracesCols.forEach(function(col, ci) {
+          const hx = col.hex.toLowerCase();
+          const isAct = (hx === window._vipColor1 || (window._vipColorDual && hx === window._vipColor2));
+          h += '<button class="brace-swatch ' + (isAct ? 'active' : '') + '" id="brSw_' + ci + '" title="' + escAttr(col.name) + '" style="background:' + col.hex + ';" onclick="onPickVipBraceColor(' + ci + ')"></button>';
+        });
+        h += '</div>';
+        h += '<button class="btn vip-btn-primary btn-full btn-sm" id="vipSaveColorBtn" ' + (isPreviewMode ? 'onclick="onVipPreviewColorSaved()"' : 'onclick="saveVipBraceColorNow()"') + '>💾 احفظ لوني للجلسة</button>';
+        h += '</div>';
+      }
+
+      if (cfg.showCareKit !== false) {
+        visitHasContent = true;
+        window._vipCareKitPicked = [];
+        h += '<div class="vip-card-lux" id="vipCareKitCard">';
+        h += '<div class="vip-card-kicker"><span>🪥 مستلزمات التقويم</span><span class="vip-pill-accent">استلام بالعيادة</span></div>';
+        if (info.pendingCareKit) {
+          h += '<div style="font-size:12px;font-weight:800;color:#15803d;background:rgba(22,163,74,0.12);border:1px solid rgba(22,163,74,0.35);border-radius:11px;padding:9px;">✅ هنجهّزلك على الكرسي: <b>' + esc(info.pendingCareKit.itemsText) + '</b></div>';
+        } else {
+          h += '<div style="font-size:11.5px;color:var(--vip-muted);font-weight:700;">اختار اللي ناقصك وهنجهّزهولك على الكرسي في جلستك:</div>';
+          h += '<div class="carekit-grid">';
+          VIP_CARE_KIT_ITEMS.forEach(function(it, ki) {
+            h += '<button class="carekit-item" id="ckIt_' + ki + '" onclick="toggleVipCareKitItem(' + ki + ')"><span>' + it.ico + '</span><span>' + esc(it.name) + '</span></button>';
+          });
+          h += '</div>';
+          h += '<button class="btn vip-btn-primary btn-full btn-sm" id="vipCareKitSubmitBtn" ' + (isPreviewMode ? 'onclick="onVipPreviewCareKitDone()"' : 'onclick="submitVipCareKitNow()"') + '>🪥 جهّزهالي للجلسة الجاية</button>';
+          h += '<div id="vipCareKitDone" class="alert-box alert-green hidden" style="margin-top:8px;"></div>';
+        }
+        h += '</div>';
+      }
+
       const patPhotos = info.photos || [];
       if (cfg.showPhotos && patPhotos.length > 0) {
+        visitHasContent = true;
         h += '<div class="vip-card-lux">';
         h += '<div class="vip-card-kicker"><span>✨ تطور ابتسامتك</span><span class="vip-pill-accent">' + patPhotos.length + ' صورة</span></div>';
         if (patPhotos.length >= 2) {
@@ -5304,24 +5551,31 @@
           h += '<div id="vipBaLine" class="ba-divider" style="left:50%;"></div>';
           h += '</div>';
           h += '<input type="range" min="0" max="100" value="50" style="width:100%;accent-color:var(--vip-accent);" oninput="updateVipBaSlider(this.value)" />';
-          h += '<div style="text-align:center;font-size:11px;color:var(--vip-muted);font-weight:700;margin-top:3px;">اسحب الشريط للمقارنة بين أول زيارة وأحدث تطور</div>';
-          h += '<button class="btn vip-btn-gold btn-full" style="margin-top:10px;font-size:13px;" ' + (isPreviewMode ? 'onclick="showToast(\'👁️ في الكارت الحقيقي بيصنع فيديو 6 ثواني بالصور الحقيقية!\')"' : 'onclick="openStoryVideoMakerModal(\'patient\', null)"') + '>🎬 اصنع فيديو رحلة ابتسامتك (6 ثواني للـ Stories ✨)</button>';
+          h += '<button class="btn vip-btn-gold btn-full btn-sm" style="margin-top:9px;" ' + (isPreviewMode ? 'onclick="showToast(\'👁️ في الكارت الحقيقي بيصنع فيديو 6 ثواني بالصور الحقيقية!\')"' : 'onclick="openStoryVideoMakerModal(\'patient\', null)"') + '>🎬 اصنع فيديو رحلتك (6 ثواني للـ Stories)</button>';
         } else {
           h += '<img src="' + escAttr(patPhotos[0].thumbUrl) + '" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-top:6px;" />';
         }
         h += '</div>';
       }
 
-      // 4.2) 👑 نادي Black VIP — كل 6 زيارات بدون كسر براكت = خصم نص قسط
+      if (!visitHasContent) {
+        h += '<div class="vip-card-lux" style="text-align:center;color:var(--vip-muted);font-size:12.5px;font-weight:700;">لا توجد تجهيزات مطلوبة لجلستك حالياً ✨</div>';
+      }
+      h += '</div>';
+
+      // 🎁 TAB 3: مكافآتي
+      h += '<div id="vipPane_rewards" class="vip-tab-pane ' + (curTab !== 'rewards' ? 'hidden' : '') + '">';
+      h += '<div class="vip-section-label">🎁 مكافآت الالتزام ودعوة الأصدقاء</div>';
+
       if (cfg.showBlackVip !== false && !isDebonded && !info.alignerPlan) {
         const ly = info.loyalty || { cleanStreak: 0, cycleProgress: 0, visitsToHalfDiscount: 6, halfInstallmentsEarned: 0, isBlackVip: false };
         const prog = Number(ly.cycleProgress) || 0;
         h += '<div class="vip-card-lux vip-referral-card">';
-        h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">';
-        h += '<span style="font-size:13.5px;font-weight:900;color:#f3dc98;">👑 تحدي الالتزام — خصم نص قسط!</span>';
-        h += '<span style="font-size:10px;background:rgba(212,175,55,0.22);color:#f3dc98;padding:3px 9px;border-radius:999px;font-weight:800;border:1px solid rgba(212,175,55,0.4);">' + prog + ' / 6 زيارات</span>';
+        h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;">';
+        h += '<span style="font-size:13.5px;font-weight:900;color:#f3dc98;">👑 تحدي الالتزام — خصم نص قسط</span>';
+        h += '<span style="font-size:10px;background:rgba(212,175,55,0.22);color:#f3dc98;padding:3px 9px;border-radius:999px;font-weight:800;border:1px solid rgba(212,175,55,0.4);">' + prog + ' / 6</span>';
         h += '</div>';
-        h += '<div style="font-size:11.5px;color:rgba(250,245,234,0.88);line-height:1.55;">كل <b>3 زيارات</b> بدون كسر براكت تترقّى لـ <b style="color:#f3dc98;">Black VIP</b> (أولوية طوارئ 24 ساعة)، وكل <b>6 زيارات</b> بدون ما توقّع براكت تاخد <b style="color:#86efac;">خصم نص قسط تقويم (50%)</b> 🎁</div>';
+        h += '<div style="font-size:11.5px;color:rgba(250,245,234,0.86);font-weight:700;">3 زيارات بدون كسر = <b style="color:#f3dc98;">Black VIP</b> • 6 زيارات = <b style="color:#86efac;">خصم نص قسط (50%)</b></div>';
         h += '<div class="vip-6step-row">';
         [1, 2, 3, 4, 5, 6].forEach(function(st) {
           const done = prog >= st;
@@ -5330,105 +5584,107 @@
         });
         h += '</div>';
         if (ly.halfInstallmentsEarned > 0) {
-          h += '<div style="background:rgba(22,163,74,0.2);border:1px solid rgba(134,239,172,0.55);color:#86efac;border-radius:11px;padding:9px;text-align:center;font-size:12px;font-weight:900;margin-top:4px;">🎉 مبروك! استحقيت خصم نص قسط تقويم (×' + ly.halfInstallmentsEarned + ') — يُخصم لك في العيادة!</div>';
+          h += '<div style="background:rgba(22,163,74,0.2);border:1px solid rgba(134,239,172,0.55);color:#86efac;border-radius:10px;padding:8px;text-align:center;font-size:12px;font-weight:900;">🎉 استحقيت خصم نص قسط (×' + ly.halfInstallmentsEarned + ') — يُخصم بالعيادة!</div>';
         } else {
-          h += '<div style="font-size:11px;color:#f3dc98;font-weight:800;text-align:center;">' + (ly.isBlackVip ? ('👑 مبروك الترقية لـ Black VIP! فاضلك ' + ly.visitsToHalfDiscount + ' زيارات على خصم نص القسط') : ('فاضلك ' + Math.max(1, 3 - prog) + ' زيارة لترقية Black VIP و ' + ly.visitsToHalfDiscount + ' زيارات على خصم نص قسط!')) + '</div>';
+          h += '<div style="font-size:11px;color:#f3dc98;font-weight:800;text-align:center;">متبقي ' + ly.visitsToHalfDiscount + ' زيارات على خصم نص القسط 🎁</div>';
         }
         h += '</div>';
       }
 
-      // 4.4) 🎨 اختار لون استك التقويم لجلستك الجاية (Braces Color Picker)
-      if (cfg.showColorPicker !== false && !isDebonded && !info.alignerPlan) {
-        const lyC = info.loyalty || {};
-        window._vipColor1 = lyC.nextColorHex1 || '#2dd4bf';
-        window._vipColor2 = lyC.nextColorHex2 || '';
-        window._vipColorDual = Boolean(lyC.nextColorHex2);
-        h += '<div class="vip-card-lux" id="vipColorPickerCard">';
-        h += '<div class="vip-card-kicker"><span>🎨 اختار لون التقويم لجلستك الجاية</span><span class="vip-pill-accent">مباشر لـ د. محمود</span></div>';
-        if (lyC.nextColor) {
-          h += '<div style="font-size:11.5px;color:#15803d;font-weight:800;margin-bottom:6px;">✅ اللون المحفوظ لجلستك الجاية: <b>' + esc(lyC.nextColor) + '</b></div>';
-        }
-        h += '<div class="braces-stage" id="vipBracesSvgStage">' + buildBracesPreviewSvg_(window._vipColor1, window._vipColor2) + '</div>';
-        h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">';
-        h += '<span id="vipColorNameLbl" style="font-size:12px;font-weight:900;color:var(--vip-accent-txt);">' + esc(lyC.nextColor || 'مينت (Mint)') + '</span>';
-        h += '<button class="btn vip-btn-outline btn-xs" id="vipDualColorBtn" onclick="toggleVipDualColor()">' + (window._vipColorDual ? '✅ وضع لونين متبادل' : '🎨 دمج لونين') + '</button>';
+      if (cfg.showReferral !== false) {
+        const refBase = window.location.origin + window.location.pathname;
+        const refLink = refBase + '?ref=' + encodeURIComponent(token);
+        const refWaMsg = 'أهلاً 👋 عشان تجربتي مع د. محمود عزمي في التقويم ممتازة، جبتلك *دعوة VIP* 🎁✨\n' +
+          'بمجرد ما تسجل منها هتاخد *خصم 10% على مقدم التقويم + أولوية حجز* في أي عيادة من عيادات د. محمود:\n' + refLink;
+        const rSt = info.referralStats || { total: 0, earned: 0 };
+        const earned = Number(rSt.earned) || 0;
+
+        h += '<div class="vip-card-lux vip-referral-card" data-tilt="1">';
+        h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;">';
+        h += '<span style="font-size:13.5px;font-weight:900;color:#f3dc98;">🎁 دعوة صديق VIP</span>';
+        h += '<span style="font-size:10px;background:rgba(212,175,55,0.2);color:#f3dc98;padding:3px 9px;border-radius:999px;font-weight:800;border:1px solid rgba(212,175,55,0.4);">' + earned + ' / 3 دعوات</span>';
         h += '</div>';
-        h += '<div class="braces-swatches">';
-        VIP_BRACES_COLORS.forEach(function(col, ci) {
-          const isAct = (col.hex === window._vipColor1 || col.hex === window._vipColor2);
-          h += '<button class="brace-swatch ' + (isAct ? 'active' : '') + '" id="brSw_' + ci + '" title="' + escAttr(col.name) + '" style="background:' + col.hex + ';" onclick="onPickVipBraceColor(' + ci + ')"></button>';
+        h += '<div style="font-size:11.5px;color:rgba(250,245,234,0.88);line-height:1.5;margin-bottom:10px;">صاحبك بياخد <b style="color:#f3dc98;">خصم 10% على المقدم</b>، وإنت ليك خصم يصل لـ <b style="color:#86efac;">3 أقساط + تنظيف مجاني</b> ✨</div>';
+        h += '<div class="actions-row" style="margin-top:0;">';
+        h += '<a class="btn vip-btn-gold btn-sm" href="https://wa.me/?text=' + encodeURIComponent(refWaMsg) + '" target="_blank">📲 ابعت الدعوة على واتساب</a>';
+        h += '<button class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#faf5ea;border:1px solid rgba(212,175,55,0.35);max-width:96px;" onclick="copyText(\'' + escJs(refLink) + '\')">📋 نسخ</button>';
+        h += '</div>';
+
+        h += '<button class="vip-accordion-btn" onclick="toggleVipRefDetails()"><span>🎁 تفاصيل هدايا الـ 3 دعوات</span><span id="vipRefDetailsArr">▾</span></button>';
+        h += '<div id="vipRefDetailsBox" class="hidden">';
+        h += '<div class="amb-ladder" style="margin-top:8px;">';
+        [
+          { lv: 1, title: 'دعوة صديق 1', reward: '🎁 خصم قسط تقويم' },
+          { lv: 2, title: 'دعوتين', reward: '⭐ خصم 2 قسط تقويم' },
+          { lv: 3, title: '3 دعوات', reward: '👑 خصم 3 أقساط + تنظيف وتلميع مجاني بعد الفك' }
+        ].forEach(function(tr) {
+          const isUn = earned >= tr.lv;
+          const isNx = !isUn && earned === (tr.lv - 1);
+          h += '<div class="amb-tier ' + (isUn ? 'unlocked' : (isNx ? 'next' : '')) + '">';
+          h += '<div><div class="amb-tier-reward">' + tr.reward + '</div><div class="amb-tier-sub">' + tr.title + '</div></div>';
+          h += '<span class="amb-tier-badge">' + (isUn ? '✅ مفتوح' : (isNx ? '🎯 التالي' : '🔒')) + '</span>';
+          h += '</div>';
         });
         h += '</div>';
-        h += '<button class="btn vip-btn-primary btn-full btn-sm" id="vipSaveColorBtn" ' + (isPreviewMode ? 'onclick="onVipPreviewColorSaved()"' : 'onclick="saveVipBraceColorNow()"') + '>💾 احفظ لوني للجلسة الجاية</button>';
+        h += '<div style="font-size:10px;color:rgba(250,245,234,0.62);text-align:center;">تُحسب كل دعوة تلقائياً بمجرد بدء الحالة الجديدة.</div>';
+        h += '</div>';
         h += '</div>';
       }
 
-      // 4.6) 🪥 ركن «جهّزلي مستلزمات التقويم» (Care Kit Upsell على الكرسي)
-      if (cfg.showCareKit !== false) {
-        window._vipCareKitPicked = [];
-        h += '<div class="vip-card-lux" id="vipCareKitCard">';
-        h += '<div class="vip-card-kicker"><span>🪥 جهّزلي مستلزمات التقويم للجلسة</span><span class="vip-pill-accent">استلام بالعيادة</span></div>';
-        if (info.pendingCareKit) {
-          h += '<div style="font-size:12px;font-weight:800;color:#15803d;background:rgba(22,163,74,0.12);border:1px solid rgba(22,163,74,0.35);border-radius:12px;padding:10px;margin-bottom:8px;">✅ طلبك جاهز للتحضير في جلستك الجاية:<br><b>' + esc(info.pendingCareKit.itemsText) + '</b></div>';
-        } else {
-          h += '<div style="font-size:11.5px;color:var(--vip-muted);font-weight:700;">اختار اللي ناقصك وهنجهّزهولك على الكرسي في ميعادك الجاي من غير لفّ على الصيدليات:</div>';
-          h += '<div class="carekit-grid">';
-          VIP_CARE_KIT_ITEMS.forEach(function(it, ki) {
-            h += '<button class="carekit-item" id="ckIt_' + ki + '" onclick="toggleVipCareKitItem(' + ki + ')"><span>' + it.ico + '</span><span>' + esc(it.name) + '</span></button>';
-          });
-          h += '</div>';
-          h += '<button class="btn vip-btn-primary btn-full btn-sm" id="vipCareKitSubmitBtn" ' + (isPreviewMode ? 'onclick="onVipPreviewCareKitDone()"' : 'onclick="submitVipCareKitNow()"') + '>🪥 جهّزهالي في جلستي الجاية</button>';
-          h += '<div id="vipCareKitDone" class="alert-box alert-green hidden" style="margin-top:8px;"></div>';
-        }
+      h += '<div class="vip-card-lux" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;">';
+      h += '<div><div style="font-size:13px;font-weight:900;">✨ شارك إنجاز رحلتك</div><div style="font-size:11px;color:var(--vip-muted);font-weight:700;">كارت Stories أنيق بدون صور أسنان</div></div>';
+      h += '<button class="btn vip-btn-primary btn-xs" style="white-space:nowrap;" onclick="openMilestoneStoryModal(\'auto\')">صمّم الكارت</button>';
+      h += '</div>';
+
+      h += '</div>';
+
+      // 💬 TAB 4: المساعدة
+      h += '<div id="vipPane_help" class="vip-tab-pane ' + (curTab !== 'help' ? 'hidden' : '') + '">';
+      h += '<div class="vip-section-label">💬 الطوارئ، الأسئلة، وأدلة العناية</div>';
+
+      if (cfg.showEmergency) {
+        h += '<div class="vip-card-lux" style="border-color:rgba(220,38,38,0.42);">';
+        h += '<div style="font-size:13.5px;font-weight:900;color:#dc2626;margin-bottom:6px;">🚨 خط الطوارئ السريع</div>';
+        h += '<div class="field" style="margin-bottom:8px;"><select id="vipEmIssue"><option value="براكت وقعت">براكت وقعت</option><option value="سلك بيشك">سلك بيشك</option><option value="مشكلة في المثبّت">مشكلة في المثبّت</option><option value="ألم أو طوارئ أخرى">ألم أو طوارئ أخرى</option></select></div>';
+        h += '<div class="field" style="margin-bottom:8px;"><input id="vipEmNote" class="input" placeholder="تفاصيل إضافية (اختياري)..." /></div>';
+        h += '<input id="vipEmFile" type="file" accept="image/*" style="display:none;" onchange="handleVipEmPhoto(this)" />';
+        h += '<div class="actions-row" style="margin-top:0;margin-bottom:8px;">';
+        h += '<button class="btn vip-btn-outline btn-xs" id="vipEmPhotoBtn" onclick="document.getElementById(\'vipEmFile\').click()">📸 إرفاق صورة</button>';
+        h += '<button class="btn btn-red btn-sm" id="vipEmSubmitBtn" ' + (isPreviewMode ? 'onclick="showToast(\'👁️ ده وضع المعاينة فقط\')"' : 'onclick="submitVipEmergencyReport()"') + '>🚨 إرسال البلاغ الآن</button>';
+        h += '</div>';
+        h += '<div id="vipEmDone" class="alert-box alert-green hidden" style="margin-top:8px;"></div>';
         h += '</div>';
       }
 
-      // 4.8) 💳 عدّاد الأقساط + InstaPay + عرض 3 أقساط (يظهر فقط لو الدكتور فعّله وسجّل خطة للمريض)
-      if (cfg.showInstallments && info.financeCard && info.financeCard.totalFee > 0) {
-        const fc = info.financeCard;
-        const ipHandle = cfg.instaPayHandle || '';
-        const ipWaMsg = 'أهلاً 👋 أنا ' + info.name + ' (' + info.clinic + ') — حوّلت قسط التقويم عبر InstaPay وده إيصال التحويل 💳';
-        const prepayWaMsg = 'أهلاً 👋 أنا ' + info.name + ' (' + info.clinic + ') — حابب أستفيد من عرض سداد 3 أقساط مقدماً ✨';
+      if (cfg.showConcierge !== false) {
         h += '<div class="vip-card-lux">';
-        h += '<div class="vip-card-kicker"><span>💳 متابعة الأقساط والدفع السريع</span><span class="vip-pill-accent">' + fc.paidPct + '% مدفوع</span></div>';
-        h += '<div class="vip-bar-track" style="margin:6px 0 9px;"><div class="vip-bar-fill" style="width:' + Math.max(6, fc.paidPct) + '%;"></div></div>';
-        h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;margin-bottom:9px;">';
-        h += '<div style="background:var(--vip-accent-soft);border:1px solid var(--vip-card-border);border-radius:11px;padding:8px;"><div style="font-size:15px;font-weight:900;color:#15803d;">' + fc.totalPaid.toLocaleString() + ' ج</div><div style="font-size:10px;color:var(--vip-muted);font-weight:700;">المدفوع حتى الآن</div></div>';
-        h += '<div style="background:var(--vip-accent-soft);border:1px solid var(--vip-card-border);border-radius:11px;padding:8px;"><div style="font-size:15px;font-weight:900;color:var(--vip-accent-txt);">' + fc.remaining.toLocaleString() + ' ج</div><div style="font-size:10px;color:var(--vip-muted);font-weight:700;">المتبقي من الخطة</div></div>';
+        h += '<div class="vip-card-kicker"><span>💬 اسأل العيادة</span><span class="vip-pill-accent">رد فوري</span></div>';
+        h += '<div class="vip-quick-chips" style="margin-top:2px;">';
+        ['الأكل الممنوع؟', 'حاسس بشد بعد الجلسة', 'المطاط خلص', 'ميعادي إمتى؟'].forEach(function(qTxt) {
+          h += '<button class="vip-qchip" onclick="onVipQuickQuestion(\'' + escJs(qTxt) + '\',' + (isPreviewMode ? 'true' : 'false') + ')">' + esc(qTxt) + '</button>';
+        });
         h += '</div>';
-        if (ipHandle) {
-          h += '<div class="actions-row" style="margin-top:0;">';
-          h += '<button class="btn vip-btn-primary btn-xs" onclick="copyText(\'' + escJs(ipHandle) + '\')">📋 نسخ InstaPay: ' + esc(ipHandle) + '</button>';
-          if (conciergeWa) h += '<a class="btn btn-wa btn-xs" href="https://wa.me/' + conciergeWa + '?text=' + encodeURIComponent(ipWaMsg) + '" target="_blank">📲 إرسال الإيصال</a>';
-          h += '</div>';
-        }
-        if (cfg.prepayOfferText) {
-          h += '<div class="instapay-offer-box">';
-          h += '<div>✨ ' + esc(cfg.prepayOfferText) + '</div>';
-          if (conciergeWa) {
-            h += '<a class="btn vip-btn-gold btn-full btn-xs" style="margin-top:7px;" href="https://wa.me/' + conciergeWa + '?text=' + encodeURIComponent(prepayWaMsg) + '" target="_blank">⚡ تفعيل عرض الـ 3 أقساط على واتساب</a>';
-          }
-          h += '</div>';
-        }
+        h += '<div class="field" style="margin-bottom:8px;"><input id="vipAskInput" class="input" placeholder="اكتب سؤالك هنا..." /></div>';
+        h += '<div class="actions-row" style="margin-top:0;">';
+        h += '<button class="btn vip-btn-primary btn-xs" id="vipAskBtn" ' + (isPreviewMode ? 'onclick="showToast(\'👁️ ده وضع المعاينة فقط\')"' : 'onclick="onVipAskConcierge(false)"') + '>✨ إجابة فورية</button>';
+        h += '<button class="btn vip-btn-outline btn-xs" id="vipEscBtn" ' + (isPreviewMode ? 'onclick="showToast(\'👁️ ده وضع المعاينة فقط\')"' : 'onclick="onVipAskConcierge(true)"') + '>📩 ابعت لدكتور محمود</button>';
+        h += '</div>';
+        h += '<div id="vipConciergeReply" class="vip-ai-reply hidden"></div>';
         h += '</div>';
       }
 
-      // 5) أدلة العناية بالتقويم
       if (cfg.showGuides) {
         h += '<div class="vip-card-lux">';
-        h += '<div class="vip-card-kicker"><span>📚 دليل العناية بالتقويم</span></div>';
+        h += '<div class="vip-card-kicker"><span>📚 أدلة العناية بالتقويم</span></div>';
         h += '<div class="actions-row" style="margin-top:4px;">';
-        h += '<a class="btn vip-btn-primary" href="' + escAttr(info.afterBondingUrl) + '" target="_blank">🦷 تعليمات الأكل والعناية</a>';
-        h += '<a class="btn vip-btn-outline" href="' + escAttr(info.retainerUrl) + '" target="_blank">😁 دليل المثبّت</a>';
+        h += '<a class="btn vip-btn-primary btn-sm" href="' + escAttr(info.afterBondingUrl) + '" target="_blank">🦷 تعليمات الأكل والعناية</a>';
+        h += '<a class="btn vip-btn-outline btn-sm" href="' + escAttr(info.retainerUrl) + '" target="_blank">😁 دليل المثبّت</a>';
         h += '</div></div>';
       }
 
-      // 6) بوابة التقييم الذكية (Smart 5-Star Review Gate — 5 نجوم لجوجل / أقل من 5 ملاحظة خاصة للدكتور)
       if (cfg.showReview && info.reviewUrl) {
-        const isPostDebond = (info.status === 'مثبّت' || info.status === 'منتهي');
         h += '<div class="vip-card-lux" style="text-align:center;" id="vipReviewGateCard">';
-        h += '<div style="font-size:13.5px;font-weight:900;margin-bottom:3px;">' + (isPostDebond ? '🎉 مبروك ابتسامتك! تقييمك لرحلتك معانا؟' : '⭐ تقييمك لتجربتك مع Dr.Mahmoud Azmy؟') + '</div>';
-        h += '<div style="font-size:11.5px;color:var(--vip-muted);">اختر عدد النجوم اللي تعبّر عن تجربتك:</div>';
+        h += '<div style="font-size:13px;font-weight:900;margin-bottom:2px;">⭐ قيّم تجربتك مع Dr.Mahmoud Azmy</div>';
         h += '<div class="star-gate-row">';
         [1, 2, 3, 4, 5].forEach(function(stNum) {
           h += '<button class="star-gate-btn" id="vipStar_' + stNum + '" onclick="onVipSelectReviewStar(' + stNum + ',' + (isPreviewMode ? 'true' : 'false') + ')">★</button>';
@@ -5438,102 +5694,42 @@
         h += '</div>';
       }
 
-      // 6.5) مساعد العيادة الذكي + التحويل المباشر لإيميل د. محمود
-      if (cfg.showConcierge !== false) {
-        h += '<div class="vip-card-lux">';
-        h += '<div class="vip-card-kicker"><span>💬 عندك سؤال عن التقويم؟</span><span class="vip-pill-accent">رد فوري أو د. محمود</span></div>';
-        h += '<div style="font-size:11.5px;color:var(--vip-muted);margin-bottom:4px;">اضغط على سؤال جاهز أو اكتب سؤالك — وبضغطة تقدر تحوّله لدكتور محمود مباشرة:</div>';
-        h += '<div class="vip-quick-chips">';
-        ['ينفع آكل إيه وممنوع إيه؟', 'حاسس بشد بعد الجلسة', 'المطاط خلص أعمل إيه؟', 'ميعادي الجاي إمتى؟'].forEach(function(qTxt) {
-          h += '<button class="vip-qchip" onclick="onVipQuickQuestion(\'' + escJs(qTxt) + '\',' + (isPreviewMode ? 'true' : 'false') + ')">' + esc(qTxt) + '</button>';
-        });
-        h += '</div>';
-        h += '<div class="field" style="margin-bottom:8px;"><input id="vipAskInput" class="input" placeholder="اكتب سؤالك هنا بالعامية..." /></div>';
-        h += '<div class="actions-row" style="margin-top:0;">';
-        h += '<button class="btn vip-btn-primary btn-sm" id="vipAskBtn" ' + (isPreviewMode ? 'onclick="showToast(\'👁️ ده وضع المعاينة فقط\')"' : 'onclick="onVipAskConcierge(false)"') + '>✨ إجابة فورية</button>';
-        h += '<button class="btn vip-btn-outline btn-sm" id="vipEscBtn" ' + (isPreviewMode ? 'onclick="showToast(\'👁️ ده وضع المعاينة فقط\')"' : 'onclick="onVipAskConcierge(true)"') + '>📩 ابعت لدكتور محمود</button>';
-        h += '</div>';
-        h += '<div id="vipConciergeReply" class="vip-ai-reply hidden"></div>';
-        h += '</div>';
-      }
-
-      // 6.8) كارت «الدعوة الذهبية» — سُلّم سفراء Dr.Mahmoud Azmy (3 مستويات متصاعدة + 10% للحالة الجديدة)
-      if (cfg.showReferral !== false) {
-        const refBase = window.location.origin + window.location.pathname;
-        const refLink = refBase + '?ref=' + encodeURIComponent(token);
-        const refWaMsg = 'أهلاً 👋 عشان تجربتي مع د. محمود عزمي في التقويم ممتازة، جبتلك *دعوة VIP ذهبية* 🎁✨\n' +
-          'بمجرد ما تسجل منها هتاخد *خصم 10% على مقدم التقويم + أولوية حجز* في أي عيادة من عيادات د. محمود:\n' + refLink;
-        const rSt = info.referralStats || { total: 0, earned: 0 };
-        const earned = Number(rSt.earned) || 0;
-        const ladderPct = Math.min(100, Math.round((earned / 3) * 100));
-
-        h += '<div class="vip-card-lux vip-referral-card" data-tilt="1">';
-        h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;">';
-        h += '<span style="font-size:14px;font-weight:900;color:#f3dc98;">👑 الدعوة الذهبية — سُلّم السفراء VIP</span>';
-        h += '<span style="font-size:10px;background:rgba(212,175,55,0.2);color:#f3dc98;padding:3px 9px;border-radius:999px;font-weight:800;border:1px solid rgba(212,175,55,0.4);">' + earned + '/3 دعوات</span>';
-        h += '</div>';
-        h += '<div style="font-size:11.5px;color:rgba(250,245,234,0.88);line-height:1.55;margin-bottom:7px;">صاحبك بياخد <b style="color:#f3dc98;">خصم 10% على مقدم التقويم</b> + أولوية حجز — وإنت بتكسب مع كل دعوة ناجحة:</div>';
-
-        h += '<div class="amb-ladder">';
-        [
-          { lv: 1, title: 'المستوى الأول (دعوة 1)', reward: '🎁 خصم قسط تقويم' },
-          { lv: 2, title: 'المستوى الثاني (دعوتين)', reward: '⭐ خصم 2 قسط تقويم' },
-          { lv: 3, title: 'المستوى الثالث (3 دعوات)', reward: '👑 خصم 3 أقساط تقويم + تنظيف وتلميع مجاني بعد الفك' }
-        ].forEach(function(tr) {
-          const isUn = earned >= tr.lv;
-          const isNx = !isUn && earned === (tr.lv - 1);
-          h += '<div class="amb-tier ' + (isUn ? 'unlocked' : (isNx ? 'next' : '')) + '">';
-          h += '<div><div class="amb-tier-reward">' + tr.reward + '</div><div class="amb-tier-sub">' + tr.title + '</div></div>';
-          h += '<span class="amb-tier-badge">' + (isUn ? '✅ مفتوح' : (isNx ? '🎯 التالي' : '🔒 مقفول')) + '</span>';
-          h += '</div>';
-        });
-        h += '</div>';
-
-        h += '<div style="height:6px;border-radius:999px;background:rgba(255,255,255,0.12);overflow:hidden;margin-bottom:9px;"><div style="height:100%;width:' + Math.max(6, ladderPct) + '%;background:linear-gradient(90deg,#c59b27,#86efac);border-radius:999px;"></div></div>';
-
-        if (rSt.total > 0) {
-          h += '<div style="font-size:11px;color:#86efac;font-weight:800;text-align:center;margin-bottom:8px;">🌟 دعوت ' + rSt.total + ' صديق حتى الآن' + (earned > 0 ? (' — مبروك! وصلت للمستوى ' + Math.min(3, earned) + ' 🎉') : ' (بانتظار بدء الحالة لتفعيل الخصم)') + '</div>';
-        }
-        h += '<div class="actions-row" style="margin-top:0;">';
-        h += '<a class="btn vip-btn-gold" href="https://wa.me/?text=' + encodeURIComponent(refWaMsg) + '" target="_blank">📲 ابعت دعوتك الذهبية على واتساب</a>';
-        h += '<button class="btn" style="background:rgba(255,255,255,0.12);color:#faf5ea;border:1px solid rgba(212,175,55,0.35);max-width:110px;" onclick="copyText(\'' + escJs(refLink) + '\')">📋 نسخ</button>';
-        h += '</div>';
-        h += '<div style="font-size:10px;color:rgba(250,245,234,0.62);text-align:center;margin-top:7px;">تُحتسب كل دعوة تلقائياً بمجرد بدء وتركيب الحالة الجديدة.</div>';
-        h += '</div>';
-      }
-
-      // 7) قسم الطوارئ السريع (Emergency Concierge)
-      if (cfg.showEmergency) {
-        h += '<div class="vip-card-lux" style="border-color:rgba(220,38,38,0.42);">';
-        h += '<div style="font-size:14px;font-weight:900;color:#dc2626;margin-bottom:5px;">🚨 خط الطوارئ السريع (براكت وقعت / سلك بيشك)</div>';
-        h += '<div style="font-size:12px;color:var(--vip-muted);margin-bottom:10px;">ابعتلنا تفاصيل المشكلة (ولو حابب صوّرها) وهنرد عليك فوراً بأقرب ميعاد طوارئ.</div>';
-        h += '<div class="field"><label style="color:var(--vip-muted);">نوع المشكلة</label><select id="vipEmIssue"><option value="براكت وقعت">براكت وقعت</option><option value="سلك بيشك">سلك بيشك</option><option value="مشكلة في المثبّت">مشكلة في المثبّت</option><option value="ألم أو طوارئ أخرى">ألم أو طوارئ أخرى</option></select></div>';
-        h += '<div class="field"><label style="color:var(--vip-muted);">تفاصيل إضافية (اختياري)</label><input id="vipEmNote" class="input" placeholder="مثال: البراكت اللي فوق على اليمين..." /></div>';
-        h += '<input id="vipEmFile" type="file" accept="image/*" style="display:none;" onchange="handleVipEmPhoto(this)" />';
-        h += '<div class="actions-row" style="margin-bottom:10px;">';
-        h += '<button class="btn vip-btn-outline btn-sm" id="vipEmPhotoBtn" onclick="document.getElementById(\'vipEmFile\').click()">📸 إرفاق صورة (اختياري)</button>';
-        h += '</div>';
-        h += '<button class="btn btn-red btn-full" id="vipEmSubmitBtn" ' + (isPreviewMode ? 'onclick="showToast(\'👁️ ده وضع المعاينة فقط\')"' : 'onclick="submitVipEmergencyReport()"') + '>🚨 إرسال بلاغ الطوارئ لـ Dr.Mahmoud Azmy</button>';
-        h += '<div id="vipEmDone" class="alert-box alert-green hidden" style="margin-top:10px;"></div>';
-        h += '</div>';
-      }
-
-      if (isPublicDemo) {
-        h += '<div class="vip-card-lux vip-demo-cta">';
-        h += '<div style="font-size:11px;color:#f3dc98;font-weight:800;letter-spacing:1px;">EXPERIENCE THE DIFFERENCE</div>';
-        h += '<div style="font-size:16.5px;font-weight:900;margin:4px 0 6px;">عجبك نظام متابعة Dr.Mahmoud Azmy؟</div>';
-        h += '<div style="font-size:12px;opacity:0.9;margin-bottom:12px;line-height:1.55;">كل مريض تقويم معانا بياخد كارت الـ VIP الشخصي ده مجاناً طول رحلة علاجه ✨</div>';
-        h += '<div class="actions-row" style="margin-top:0;">';
-        h += '<a class="btn vip-btn-gold" href="site.html">📅 احجز استشارتك الآن</a>';
-        h += '<a class="btn" style="background:rgba(255,255,255,0.14);color:#fff;border:1px solid rgba(243,220,152,0.45);" href="aligners.html">✨ تقييم ألاينر مجاني</a>';
-        h += '</div></div>';
-      }
+      h += '</div>';
 
       h += '<div class="vip-footer-brand">Dr.Mahmoud Azmy • Orthodontics VIP Pass</div>';
       h += '</div>';
+
+      h += '<nav class="vip-bottom-nav" aria-label="تنقل كارت المريض">';
+      h += '<div class="vip-bottom-nav-inner">';
+      h += '<button class="vip-nav-btn ' + (curTab === 'home' ? 'active' : '') + '" id="vipNav_home" onclick="switchVipTab(\'home\')"><span class="v-ico">🏠</span><span>الرئيسية</span></button>';
+      h += '<button class="vip-nav-btn ' + (curTab === 'visit' ? 'active' : '') + '" id="vipNav_visit" onclick="switchVipTab(\'visit\')"><span class="v-ico">🦷</span><span>جلستي</span>' + (visitHasDot ? '<span class="vip-nav-dot"></span>' : '') + '</button>';
+      h += '<button class="vip-nav-btn ' + (curTab === 'rewards' ? 'active' : '') + '" id="vipNav_rewards" onclick="switchVipTab(\'rewards\')"><span class="v-ico">🎁</span><span>مكافآتي</span>' + (rewardsHasDot ? '<span class="vip-nav-dot green"></span>' : '') + '</button>';
+      h += '<button class="vip-nav-btn ' + (curTab === 'help' ? 'active' : '') + '" id="vipNav_help" onclick="switchVipTab(\'help\')"><span class="v-ico">💬</span><span>المساعدة</span></button>';
+      h += '</div></nav>';
+
       shell.innerHTML = h;
       setTimeout(function() { initVipLuxuryMotion_(info, token, isPreviewMode); }, 80);
     }
+
+    function switchVipTab(tabId) {
+      window._vipTab = tabId;
+      ['home', 'visit', 'rewards', 'help'].forEach(function(k) {
+        const pane = document.getElementById('vipPane_' + k);
+        const btn = document.getElementById('vipNav_' + k);
+        if (pane) pane.classList.toggle('hidden', k !== tabId);
+        if (btn) btn.classList.toggle('active', k === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleVipRefDetails() {
+      const box = document.getElementById('vipRefDetailsBox');
+      const arr = document.getElementById('vipRefDetailsArr');
+      if (!box) return;
+      const isHidden = box.classList.toggle('hidden');
+      if (arr) arr.textContent = isHidden ? '▾' : '▴';
+    }
+
 
     // ---------------------------------------------------------------------
     // V6.5: لوحة تخصيص كارت المريض الفاخر (من داخل تطبيق الدكتور)
@@ -5643,6 +5839,7 @@
       html += '</div>';
       html += '<div class="actions-row">';
       html += '<button class="btn btn-wa btn-sm" onclick="copyBioDemoUrl()">✨ نسخ رابط «جرّب الكارت» لبايو إنستجرام</button>';
+      html += '<button class="btn btn-primary btn-sm" onclick="openBracesStockModal()">🎨 ستوك الأستك</button>';
       html += '<button class="btn btn-outline btn-sm" onclick="onRefreshVipDesignFromDrive(this)">🔄 سحب من Drive</button>';
       html += '</div>';
       openModal(html);
@@ -7286,7 +7483,7 @@
       if (!fresh.length) return '';
       let h = '<div class="alert-box alert-green">';
       h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">';
-      h += '<span>🎁 <b>ترشيحات VIP جديدة (' + fresh.length + ')!</b> حالات جديدة جاية من دعوة مرضاك (سُلّم السفراء + 10% مقدم).</span>';
+      h += '<span>🎁 <b>دعوات أصدقاء VIP جديدة (' + fresh.length + ')!</b> حالات جديدة جاية من دعوة مرضاك (خصم 10% مقدم).</span>';
       h += '<button class="btn btn-primary btn-xs" onclick="openReferralsModal()">فتح الترشيحات ←</button>';
       h += '</div></div>';
       return h;
@@ -7307,10 +7504,10 @@
         }
       });
 
-      let html = '<div class="modal-head"><div style="font-size:15.5px;font-weight:800;">👑 ترشيحات سُلّم السفراء (VIP)</div><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div>';
+      let html = '<div class="modal-head"><div style="font-size:15.5px;font-weight:800;">🎁 دعوات الأصدقاء (VIP)</div><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div>';
       html += '<div class="sub-box" style="font-size:11.5px;line-height:1.6;">';
       html += '<b>للحالة الجديدة:</b> خصم <b>10%</b> على المقدم.<br>';
-      html += '<b>سُلّم صاحب الدعوة:</b> مستوى 1: <b>خصم قسط</b> • مستوى 2: <b>خصم 2 قسط</b> • مستوى 3: <b>خصم 3 أقساط + تنظيف وتلميع مجاني بعد الفك</b>.';
+      html += '<b>مكافأة صاحب الدعوة:</b> دعوة 1: <b>خصم قسط</b> • دعوتين: <b>خصم 2 قسط</b> • 3 دعوات: <b>خصم 3 أقساط + تنظيف وتلميع مجاني بعد الفك</b>.';
       html += '</div>';
 
       if (!list.length) {
@@ -7325,7 +7522,7 @@
         const refEarnedCount = earnedByReferrer[rf.referrerRow] || 1;
         const rewardTxt = getAmbassadorRewardByCount_(refEarnedCount);
         const friendWaMsg = 'أهلاً يا ' + rf.friendName + ' 👋 منورنا بترشيح خاص من ' + rf.referrerName + '! كود خصم الـ 10% على مقدم التقويم (' + rf.voucherCode + ') مفعّل لعيادة ' + rf.preferredClinic + ' 🦷';
-        const refCongratsMsg = 'أهلاً يا ' + rf.referrerName + ' 🎉 مبروك! صاحبك ' + rf.friendName + ' بدأ رحلة التقويم معانا ووصلت دلوقتي للمستوى ' + Math.min(3, refEarnedCount) + ' في سُلّم السفراء واستحقيت: *' + rewardTxt + '* 🤍🦷';
+        const refCongratsMsg = 'أهلاً يا ' + rf.referrerName + ' 🎉 مبروك! صاحبك ' + rf.friendName + ' بدأ رحلة التقويم معانا وبكده استحقيت مكافأة دعوة الأصدقاء: *' + rewardTxt + '* 🤍🦷';
 
         html += '<div class="card" style="padding:11px 12px;">';
         html += '<div class="card-head"><div>';
@@ -7350,7 +7547,7 @@
 
     function onUpdateReferralStatus(refId, newStatus) {
       const isStart = newStatus.indexOf('بدأ التقويم') === 0;
-      if (isStart && !confirm('تأكيد إن الحالة الجديدة بدأت التقويم وترقية صاحب الدعوة في سُلّم السفراء؟')) return;
+      if (isStart && !confirm('تأكيد إن الحالة الجديدة بدأت التقويم وتفعيل مكافأة صاحب الدعوة؟')) return;
       showToast('⏳ جاري تحديث حالة الترشيح...');
       google.script.run
         .withSuccessHandler(function(res) {
@@ -8645,8 +8842,15 @@
       return svg;
     }
 
+    function getBraceColorList_() {
+      return (Array.isArray(window._vipActiveBracesColors) && window._vipActiveBracesColors.length)
+        ? window._vipActiveBracesColors
+        : VIP_BRACES_COLORS;
+    }
+
     function getBraceColorNameByHex_(hex) {
-      const f = VIP_BRACES_COLORS.find(function(c) { return c.hex === hex; });
+      const hx = String(hex || '').toLowerCase();
+      const f = getBraceColorList_().find(function(c) { return String(c.hex || '').toLowerCase() === hx; });
       return f ? f.name : hex;
     }
 
@@ -8660,28 +8864,31 @@
         lbl.textContent = n1 + n2;
       }
       const dBtn = document.getElementById('vipDualColorBtn');
-      if (dBtn) dBtn.textContent = window._vipColorDual ? '✅ وضع لونين متبادل' : '🎨 دمج لونين';
-      VIP_BRACES_COLORS.forEach(function(col, ci) {
+      if (dBtn) dBtn.textContent = window._vipColorDual ? '✅ لونين متبادل' : '🎨 دمج لونين';
+      getBraceColorList_().forEach(function(col, ci) {
         const b = document.getElementById('brSw_' + ci);
-        if (b) b.classList.toggle('active', col.hex === window._vipColor1 || (window._vipColorDual && col.hex === window._vipColor2));
+        const hx = String(col.hex || '').toLowerCase();
+        if (b) b.classList.toggle('active', hx === String(window._vipColor1 || '').toLowerCase() || (window._vipColorDual && hx === String(window._vipColor2 || '').toLowerCase()));
       });
     }
 
     function toggleVipDualColor() {
       window._vipColorDual = !window._vipColorDual;
+      const list = getBraceColorList_();
       if (!window._vipColorDual) window._vipColor2 = '';
-      else if (!window._vipColor2) window._vipColor2 = '#d4af37';
+      else if (!window._vipColor2) window._vipColor2 = (list[1] ? list[1].hex : '#d4af37').toLowerCase();
       updateVipBracesColorUi_();
     }
 
     function onPickVipBraceColor(ci) {
-      const col = VIP_BRACES_COLORS[ci];
+      const col = getBraceColorList_()[ci];
       if (!col) return;
+      const hx = String(col.hex || '').toLowerCase();
       if (window._vipColorDual) {
-        if (window._vipColorTurn2) { window._vipColor2 = col.hex; window._vipColorTurn2 = false; }
-        else { window._vipColor1 = col.hex; window._vipColorTurn2 = true; }
+        if (window._vipColorTurn2) { window._vipColor2 = hx; window._vipColorTurn2 = false; }
+        else { window._vipColor1 = hx; window._vipColorTurn2 = true; }
       } else {
-        window._vipColor1 = col.hex;
+        window._vipColor1 = hx;
         window._vipColor2 = '';
       }
       updateVipBracesColorUi_();
@@ -8900,6 +9107,197 @@
           mode: mode,
           plannedMonths: extraVal ? Number(extraVal) : undefined
         });
+    }
+
+
+    // =====================================================================
+    // V7.4: إدارة ستوك ألوان الأستك + قراءة العلبة بـ Gemini Vision AI
+    // =====================================================================
+    const ORTHO_COLOR_CATALOG = [
+      { name: 'سيلفر (Silver)', hex: '#cbd5e1' },
+      { name: 'بيرل (Pearl)', hex: '#f1f5f9' },
+      { name: 'أبيض (White)', hex: '#ffffff' },
+      { name: 'مينت (Mint)', hex: '#2dd4bf' },
+      { name: 'تيل (Teal)', hex: '#0d9488' },
+      { name: 'تركواز (Turquoise)', hex: '#06b6d4' },
+      { name: 'بيبي بلو (Sky)', hex: '#38bdf8' },
+      { name: 'أزرق ملكي (Royal)', hex: '#2563eb' },
+      { name: 'كحلي (Navy)', hex: '#1e3a8a' },
+      { name: 'لافندر (Lavender)', hex: '#a78bfa' },
+      { name: 'موف (Purple)', hex: '#7c3aed' },
+      { name: 'بيبي بينك (Light Pink)', hex: '#f9a8d4' },
+      { name: 'فوشيا (Hot Pink)', hex: '#ec4899' },
+      { name: 'روز (Rose)', hex: '#fb7185' },
+      { name: 'أحمر (Red)', hex: '#dc2626' },
+      { name: 'برجاندي (Burgundy)', hex: '#881337' },
+      { name: 'زمردي (Emerald)', hex: '#10b981' },
+      { name: 'زيتوني (Olive)', hex: '#65a30d' },
+      { name: 'نيون أخضر (Neon Green)', hex: '#84cc16' },
+      { name: 'أصفر (Yellow)', hex: '#facc15' },
+      { name: 'برتقالي (Orange)', hex: '#f97316' },
+      { name: 'ذهبي (Gold)', hex: '#d4af37' },
+      { name: 'سموك (Smoke)', hex: '#64748b' },
+      { name: 'أسود (Black)', hex: '#18181b' }
+    ];
+
+    let _bracesStockDraft = [];
+    let _bracesScanNote = '';
+
+    function getActiveBracesColors_(cfg) {
+      const list = (cfg && Array.isArray(cfg.bracesColors) && cfg.bracesColors.length)
+        ? cfg.bracesColors
+        : VIP_BRACES_COLORS;
+      const active = list.filter(function(c) { return c && c.hex && c.active !== false; });
+      return active.length ? active : VIP_BRACES_COLORS;
+    }
+
+    function openBracesStockModal() {
+      const curCfg = getActiveVipDesign_(null);
+      const src = (Array.isArray(curCfg.bracesColors) && curCfg.bracesColors.length)
+        ? curCfg.bracesColors
+        : VIP_BRACES_COLORS;
+      _bracesStockDraft = src.map(function(c) {
+        return { name: c.name, hex: String(c.hex || '#2dd4bf').toLowerCase(), active: c.active !== false };
+      });
+      _bracesScanNote = '';
+      renderBracesStockModal_();
+    }
+
+    function renderBracesStockModal_() {
+      const activeCnt = _bracesStockDraft.filter(function(c) { return c.active !== false; }).length;
+      let html = '<div class="modal-head"><div style="font-size:15.5px;font-weight:800;">🎨 ستوك ألوان الأستك (' + activeCnt + ' متاح)</div><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div>';
+
+      html += '<div class="sub-box" style="border-color:var(--primary);">';
+      html += '<div style="font-size:12.5px;font-weight:800;color:var(--primary);margin-bottom:5px;">📸 قراءة العلبة بالذكاء الاصطناعي (AI Scanner)</div>';
+      html += '<div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">صوّر علبة أو عجلة الأستك في إضاءة واضحة — Gemini هيستخرجلك الألوان الموجودة فعلياً وتراجعها قبل النشر للمرضى.</div>';
+      html += '<input id="brBoxPhotoInput" type="file" accept="image/*" style="display:none;" onchange="handleBracesBoxPhoto(this)" />';
+      html += '<button class="btn btn-primary btn-full btn-sm" id="brScanBtn" onclick="document.getElementById(\'brBoxPhotoInput\').click()">📸 صوّر علبة الأستك أو اختر صورة</button>';
+      if (_bracesScanNote) {
+        html += '<div class="alert-box alert-green" style="margin-top:8px;margin-bottom:0;font-size:11.5px;">' + esc(_bracesScanNote) + '</div>';
+      }
+      html += '</div>';
+
+      html += '<div style="font-size:12px;font-weight:800;color:var(--primary);margin:8px 0 6px;">📦 الستوك الحالي (اضغط على الحالة لقفل اللون لو خلص):</div>';
+      if (!_bracesStockDraft.length) {
+        html += '<div class="empty-box" style="padding:12px;margin-bottom:10px;">القائمة فاضية — صوّر العلبة أو اختار من الكتالوج تحت.</div>';
+      } else {
+        html += '<div style="max-height:220px;overflow-y:auto;margin-bottom:10px;">';
+        _bracesStockDraft.forEach(function(c, idx) {
+          html += '<div class="roster-row" style="padding:7px 9px;margin-bottom:5px;' + (!c.active ? 'opacity:0.52;' : '') + '">';
+          html += '<div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">';
+          html += '<input type="color" value="' + escAttr(c.hex) + '" style="width:28px;height:28px;border:none;background:none;cursor:pointer;padding:0;" onchange="_bracesStockDraft[' + idx + '].hex=this.value;" />';
+          html += '<input class="input" style="padding:5px 7px;font-size:12px;" value="' + escAttr(c.name) + '" onchange="updateBracesDraftName(' + idx + ',this.value)" />';
+          html += '</div>';
+          html += '<div class="roster-row-acts">';
+          html += '<button class="btn btn-xs ' + (c.active ? 'btn-green' : 'btn-outline') + '" onclick="_bracesStockDraft[' + idx + '].active=!_bracesStockDraft[' + idx + '].active;renderBracesStockModal_();">' + (c.active ? '✅ متاح' : '✕ خلص') + '</button>';
+          html += '<button class="btn btn-red btn-xs" onclick="removeBracesDraftItem(' + idx + ')">🗑️</button>';
+          html += '</div></div>';
+        });
+        html += '</div>';
+      }
+
+      html += '<div class="sub-box">';
+      html += '<div style="font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:6px;">➕ إضافة سريعة من كتالوج ألوان التقويم:</div>';
+      html += '<div class="chips-wrap" style="margin-bottom:8px;">';
+      ORTHO_COLOR_CATALOG.forEach(function(cat, ci) {
+        const exists = _bracesStockDraft.some(function(x) { return x.hex === cat.hex.toLowerCase(); });
+        html += '<button class="chip ' + (exists ? 'active' : '') + '" style="display:inline-flex;align-items:center;gap:5px;" onclick="toggleCatalogBraceColor(' + ci + ')">';
+        html += '<span style="width:11px;height:11px;border-radius:50%;background:' + cat.hex + ';border:1px solid rgba(0,0,0,0.25);display:inline-block;"></span>' + esc(cat.name.split(' (')[0]) + '</button>';
+      });
+      html += '</div>';
+      html += '<div style="display:flex;gap:6px;align-items:center;">';
+      html += '<input id="newBrHex" type="color" value="#14b8a6" style="width:38px;height:36px;border:none;background:none;cursor:pointer;" />';
+      html += '<input id="newBrName" class="input" style="padding:7px 9px;font-size:12px;" placeholder="اسم لون مخصص (مثال: تيفاني)" />';
+      html += '<button class="btn btn-outline btn-sm" style="white-space:nowrap;" onclick="addCustomBraceColor()">+ إضافة</button>';
+      html += '</div></div>';
+
+      html += '<button class="btn btn-wa btn-full" onclick="saveBracesStockNow(this)">💾 اعتماد ونشر الستوك لكل المرضى (' + activeCnt + ' لون)</button>';
+      openModal(html);
+    }
+
+    function updateBracesDraftName(idx, val) {
+      if (_bracesStockDraft[idx]) _bracesStockDraft[idx].name = String(val || '').trim();
+    }
+
+    function removeBracesDraftItem(idx) {
+      _bracesStockDraft.splice(idx, 1);
+      renderBracesStockModal_();
+    }
+
+    function toggleCatalogBraceColor(catIdx) {
+      const cat = ORTHO_COLOR_CATALOG[catIdx];
+      if (!cat) return;
+      const hx = cat.hex.toLowerCase();
+      const idx = _bracesStockDraft.findIndex(function(x) { return x.hex === hx; });
+      if (idx !== -1) _bracesStockDraft.splice(idx, 1);
+      else _bracesStockDraft.push({ name: cat.name, hex: hx, active: true });
+      renderBracesStockModal_();
+    }
+
+    function addCustomBraceColor() {
+      const nm = (document.getElementById('newBrName').value || '').trim();
+      const hx = (document.getElementById('newBrHex').value || '#14b8a6').toLowerCase();
+      if (!nm) { showToast('⚠️ اكتب اسم اللون الأول'); return; }
+      _bracesStockDraft.push({ name: nm, hex: hx, active: true });
+      renderBracesStockModal_();
+    }
+
+    function handleBracesBoxPhoto(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const btn = document.getElementById('brScanBtn');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Gemini بيحلل ألوان العلبة...'; }
+      compressImageFile_(file, 1024, function(b64) {
+        google.script.run
+          .withSuccessHandler(function(res) {
+            const cols = (res && res.colors) || [];
+            if (!cols.length) {
+              if (btn) { btn.disabled = false; btn.textContent = '📸 صوّر علبة الأستك أو اختر صورة'; }
+              showToast('⚠️ لم يتم التعرف على ألوان واضحة');
+              return;
+            }
+            const replaceAll = confirm('✨ Gemini استخرج ' + cols.length + ' لون من العلبة!\n\nاضغط OK لاستبدال القائمة الحالية بألوان العلبة الجديدة، أو Cancel لإضافتها فوق الألوان الموجودة.');
+            if (replaceAll) {
+              _bracesStockDraft = cols;
+            } else {
+              cols.forEach(function(nc) {
+                if (!_bracesStockDraft.some(function(ex) { return ex.hex === nc.hex; })) {
+                  _bracesStockDraft.push(nc);
+                }
+              });
+            }
+            _bracesScanNote = '✨ تم استخراج ' + cols.length + ' لون (' + (res.model || 'Gemini') + ') — راجع الدرجات ثم اضغط «اعتماد ونشر» تحت.';
+            renderBracesStockModal_();
+            showToast('✨ تم استخراج ' + cols.length + ' لون بنجاح!');
+          })
+          .withFailureHandler(function(err) {
+            if (btn) { btn.disabled = false; btn.textContent = '📸 صوّر علبة الأستك أو اختر صورة'; }
+            handleErr(err);
+          })
+          .scanBracesBoxColors({ photoBase64: b64, photoMime: 'image/jpeg' });
+      });
+    }
+
+    function saveBracesStockNow(btn) {
+      const clean = _bracesStockDraft.filter(function(c) { return c && c.name && c.hex; });
+      if (!clean.some(function(c) { return c.active !== false; })) {
+        showToast('⚠️ لازم تسيب لون واحد متاح على الأقل');
+        return;
+      }
+      if (btn) btn.disabled = true;
+      showToast('⏳ جاري حفظ ونشر ستوك الألوان...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          if (STATE.data && res && res.vipDesign) STATE.data.vipDesign = res.vipDesign;
+          if (_vipDraft) _vipDraft.bracesColors = clean;
+          closeModal();
+          showToast('✅ تم تحديث ألوان الأستك في كل كروت المرضى!');
+        })
+        .withFailureHandler(function(err) {
+          if (btn) btn.disabled = false;
+          handleErr(err);
+        })
+        .saveVipDesignConfig({ bracesColors: clean });
     }
 
     function confirmAction(msg, fn) { if (confirm(msg)) fn(); }
