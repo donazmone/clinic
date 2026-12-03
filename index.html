@@ -1686,52 +1686,157 @@
 
 
     /* =====================================================================
-       V7.5: CLEAN 4-TAB LUXURY VIP PASS (CALM, UNCLUTTERED, BOTTOM NAV)
+       V7.6: MULTI-LAYOUT LUXURY VIP PASS (4 SWITCHABLE LAYOUTS — ZERO DUPLICATION)
        ===================================================================== */
-    #patientPortalShell {
-      padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important;
+    #patientPortalShell.vip-has-bottom-nav {
+      padding-bottom: calc(92px + env(safe-area-inset-bottom)) !important;
+    }
+    #patientPortalShell:not(.vip-has-bottom-nav) {
+      padding-bottom: calc(30px + env(safe-area-inset-bottom)) !important;
     }
     .vip-hero-lux.vip-hero-clean {
-      padding: calc(16px + env(safe-area-inset-top)) 16px 18px;
+      padding: calc(15px + env(safe-area-inset-top)) 16px 17px;
       border-radius: 0 0 24px 24px;
     }
     .vip-hero-clean .vip-logo-frame {
-      margin-bottom: 7px;
+      margin-bottom: 6px;
       padding: 5px 12px;
     }
     .vip-hero-clean .vip-logo-full {
-      width: 196px;
+      width: 192px;
     }
     .vip-hero-clean .vip-greet {
       font-size: 19px;
       margin: 2px 0 3px;
     }
-    .vip-quick-grid {
+    /* Top Pills Segmented Bar (Layout 1: top_pills) */
+    .vip-top-pills {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 13px;
-    }
-    .vip-quick-tile {
+      gap: 5px;
       background: var(--vip-card);
       border: 1px solid var(--vip-card-border);
       border-radius: 16px;
-      padding: 11px 4px;
-      text-align: center;
-      color: var(--vip-text);
-      text-decoration: none;
+      padding: 5px;
+      margin: 0 0 13px;
+      box-shadow: var(--vip-shadow);
+    }
+    .vip-pill-tab {
+      border: none;
+      background: transparent;
+      color: var(--vip-muted);
+      border-radius: 11px;
+      padding: 8px 3px;
+      font-size: 11px;
+      font-weight: 800;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 4px;
+      gap: 2px;
+      position: relative;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .vip-pill-tab .p-ico { font-size: 15px; line-height: 1; }
+    .vip-pill-tab.active {
+      background: var(--vip-btn-bg);
+      color: var(--vip-btn-txt);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+    /* Hub Grid 2x2 Cards (Layout 3: hub_grid) */
+    .vip-hub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 13px;
+    }
+    .vip-hub-tile {
+      background: var(--vip-card);
+      border: 1px solid var(--vip-card-border);
+      border-radius: 18px;
+      padding: 14px 12px;
+      text-align: right;
+      color: var(--vip-text);
+      text-decoration: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
       box-shadow: var(--vip-shadow);
       transition: transform 0.1s ease, border-color 0.15s ease;
     }
-    .vip-quick-tile:active { transform: scale(0.95); }
-    .vip-quick-tile .q-ico { font-size: 19px; line-height: 1; }
-    .vip-quick-tile .q-lbl { font-size: 10.5px; font-weight: 800; color: var(--vip-text); }
+    .vip-hub-tile:active { transform: scale(0.97); }
+    .vip-hub-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--vip-accent-soft);
+      border: 1px solid var(--vip-card-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .vip-hub-title { font-size: 12.5px; font-weight: 900; color: var(--vip-text); line-height: 1.25; }
+    .vip-hub-sub { font-size: 10px; font-weight: 700; color: var(--vip-muted); margin-top: 2px; }
+    .vip-subpage-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--vip-card);
+      border: 1px solid var(--vip-card-border);
+      border-radius: 14px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      box-shadow: var(--vip-shadow);
+    }
+    /* Accordion Single-Page Sections (Layout 4: accordion_flow) */
+    .vip-acc-wrap {
+      background: var(--vip-card);
+      border: 1px solid var(--vip-card-border);
+      border-radius: 18px;
+      margin-bottom: 11px;
+      overflow: hidden;
+      box-shadow: var(--vip-shadow);
+    }
+    .vip-acc-head {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--vip-text);
+      padding: 14px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: right;
+    }
+    .vip-acc-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .vip-acc-body {
+      padding: 0 12px 12px;
+      border-top: 1px dashed var(--vip-card-border);
+      padding-top: 11px;
+    }
+    .vip-acc-body .vip-card-lux {
+      margin-bottom: 10px;
+      box-shadow: none;
+    }
+    .vip-acc-body .vip-card-lux:last-child { margin-bottom: 0; }
+    .vip-acc-arr {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--vip-accent-txt);
+      flex-shrink: 0;
+    }
     .vip-debond-strip {
       display: flex;
       align-items: center;
@@ -1765,6 +1870,7 @@
       justify-content: space-between;
       margin-top: 9px;
     }
+    /* Bottom Nav Bar (Layout 2: bottom_tabs) */
     .vip-bottom-nav {
       position: fixed;
       bottom: 0;
@@ -1811,7 +1917,7 @@
     }
     .vip-nav-dot {
       position: absolute;
-      top: 6px;
+      top: 5px;
       left: 50%;
       transform: translateX(10px);
       width: 7px;
@@ -5134,6 +5240,17 @@
       { id: 'rose_marble', label: '🌸 روز جولد أتيليه', sub: 'رخامي دافئ وأنيق جداً', dots: ['#26181c', '#b77b6c', '#fdf8f6'] }
     ];
 
+    const VIP_LAYOUTS = [
+      { id: 'top_pills', label: '💊 تبويبات علوية', sub: 'أنيق بدون شريط سفلي • مثالي للآيفون' },
+      { id: 'bottom_tabs', label: '📱 شريط سفلي صافي', sub: 'تطبيق موبايل بدون أي تكرار فوقه' },
+      { id: 'hub_grid', label: '🎛️ مربعات تفاعلية', sub: 'كارت رئيسي + 4 مربعات تفتح صفحاتها' },
+      { id: 'accordion_flow', label: '📑 صفحة واحدة بالطي', sub: 'بدون تابات • أقسام مقفولة تفتح بضغطة' }
+    ];
+
+    function getVipLayoutMeta_(id) {
+      return VIP_LAYOUTS.find(function(l) { return l.id === id; }) || VIP_LAYOUTS[0];
+    }
+
     function getVipThemeMeta_(id) {
       return VIP_THEMES.find(function(t) { return t.id === id; }) || VIP_THEMES[0];
     }
@@ -5142,6 +5259,7 @@
       const base = {
         theme: 'champagne',
         finish: 'royal',
+        layoutMode: 'top_pills',
         logoMode: 'full',
         welcomeSub: 'Orthodontics VIP Patient Pass',
         announcement: '',
@@ -5208,9 +5326,10 @@
 
       const cfg = getActiveVipDesign_(info.vipDesign);
       applyVipCustomCss_(cfg.customCss || '');
+      const layout = cfg.layoutMode || 'top_pills';
 
       const shell = document.getElementById('patientPortalShell');
-      shell.className = 'vip-theme-' + cfg.theme + ' vip-finish-' + cfg.finish;
+      shell.className = 'vip-theme-' + cfg.theme + ' vip-finish-' + cfg.finish + (layout === 'bottom_tabs' ? ' vip-has-bottom-nav' : '');
 
       const pctMonth = info.treatmentMonth ? Math.min(100, Math.round((info.treatmentMonth / 18) * 100)) : 0;
       const conciergeWa = cfg.whatsappNumber
@@ -5226,163 +5345,119 @@
       const visitHasDot = Boolean((showPreVisitNow && !info.preVisit) || (info.alignerPlan && info.alignerPlan.dueForCheckin && !info.alignerPlan.hasPendingCheckin));
       const rewardsHasDot = Boolean(info.loyalty && info.loyalty.halfInstallmentsEarned > 0);
       const curTab = window._vipTab || 'home';
+      const waHello = 'أهلاً، أنا ' + info.name + ' (عيادة ' + info.clinic + ')';
 
-      let h = '';
-      if (isPreviewMode) {
-        const tm = getVipThemeMeta_(cfg.theme);
-        const modeNextLbl = isDebonded
-          ? '🦷 تقويم ثابت'
-          : (info.alignerPlan ? '🎉 مبروك الفك' : '😁 ألاينر شفاف');
-        h += '<div class="vip-preview-bar">';
-        h += '<span>' + (isPublicDemo ? '✨ تجربة حية لكارت Dr.Mahmoud Azmy' : ('👁️ معاينة: ' + esc(tm.label))) + '</span>';
-        h += '<div style="display:flex;gap:5px;">';
-        h += '<button class="btn btn-outline btn-xs" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);" onclick="cycleVipPreviewModeType(' + (isPublicDemo ? 'true' : 'false') + ')">جرّب: ' + modeNextLbl + '</button>';
-        if (!isPublicDemo) {
-          h += '<button class="btn btn-amber btn-xs" onclick="exitVipFullPreview()">✕ إغلاق</button>';
-        }
-        h += '</div></div>';
-      }
+      // ---------- بناء محتوى التبويبات الفرعية (تُستخدم بذكاء حسب نظام الترتيب) ----------
 
-      // 1) الهيرو الفاخر (مضغوط وهادي وأنيق)
-      h += '<div class="vip-hero-lux vip-hero-clean">';
-      h += '<div class="vip-logo-frame">';
-      if (cfg.logoMode === 'emblem') {
-        h += '<div class="vip-emblem-row"><img src="logo-emblem.png" alt="Dr.Mahmoud Azmy" /><span class="vip-emblem-name">Dr.Mahmoud Azmy</span></div>';
-      } else {
-        h += '<img src="logo-full.png" alt="Dr.Mahmoud Azmy" class="vip-logo-full" />';
-      }
-      h += '</div>';
-      if (cfg.welcomeSub) {
-        h += '<div class="vip-sub-kicker">' + esc(cfg.welcomeSub) + '</div>';
-      }
-      h += '<div class="vip-greet">أهلاً يا ' + esc(displayFirstName) + '</div>';
-      h += '<div class="vip-clinic-pill"><span>🏥</span><span>' + esc(info.clinic) + (info.area ? ' • ' + esc(info.area) : '') + '</span></div>';
-      if (cfg.showBlackVip !== false && info.loyalty && info.loyalty.isBlackVip) {
-        h += '<div><span class="black-vip-crown">👑 BLACK VIP • أولوية طوارئ 24 ساعة</span></div>';
-      }
-      h += '</div>';
-
-      h += '<div class="vip-body">';
-
-      // 🏠 TAB 1: الرئيسية
-      h += '<div id="vipPane_home" class="vip-tab-pane ' + (curTab !== 'home' ? 'hidden' : '') + '">';
-
+      // A) محتوى الرئيسية الأساسي (الميعاد + الرحلة + المطاط + الأقساط)
+      let homeCoreHtml = '';
       const isStandaloneApp = Boolean(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || Boolean(window.navigator.standalone);
       if (!isStandaloneApp && !isPublicDemo && !localStorage.getItem('vip_a2hs_dismissed')) {
-        h += '<div id="vipA2hsBanner" class="a2hs-banner">';
-        h += '<div style="display:flex;align-items:center;gap:9px;min-width:0;">';
-        h += '<img src="logo-emblem.png" style="width:34px;height:34px;border-radius:10px;border:1px solid var(--vip-card-border);background:#0d0d0d;flex-shrink:0;" />';
-        h += '<div style="min-width:0;"><div style="font-size:12px;font-weight:900;color:var(--vip-text);">ثبّت كارتك على شاشة الموبايل 📲</div>';
-        h += '<div style="font-size:10.5px;color:var(--vip-muted);font-weight:700;">افتحه بضغطة زي التطبيق في أي وقت</div></div></div>';
-        h += '<div style="display:flex;gap:4px;flex-shrink:0;">';
-        h += '<button class="btn vip-btn-primary btn-xs" onclick="openVipA2hsGuide()">تثبيت</button>';
-        h += '<button class="btn vip-btn-outline btn-xs" onclick="dismissVipA2hs()">✕</button>';
-        h += '</div></div>';
+        homeCoreHtml += '<div id="vipA2hsBanner" class="a2hs-banner">';
+        homeCoreHtml += '<div style="display:flex;align-items:center;gap:9px;min-width:0;">';
+        homeCoreHtml += '<img src="logo-emblem.png" style="width:34px;height:34px;border-radius:10px;border:1px solid var(--vip-card-border);background:#0d0d0d;flex-shrink:0;" />';
+        homeCoreHtml += '<div style="min-width:0;"><div style="font-size:12px;font-weight:900;color:var(--vip-text);">ثبّت كارتك على شاشة الموبايل 📲</div>';
+        homeCoreHtml += '<div style="font-size:10.5px;color:var(--vip-muted);font-weight:700;">افتحه بضغطة زي التطبيق في أي وقت</div></div></div>';
+        homeCoreHtml += '<div style="display:flex;gap:4px;flex-shrink:0;">';
+        homeCoreHtml += '<button class="btn vip-btn-primary btn-xs" onclick="openVipA2hsGuide()">تثبيت</button>';
+        homeCoreHtml += '<button class="btn vip-btn-outline btn-xs" onclick="dismissVipA2hs()">✕</button>';
+        homeCoreHtml += '</div></div>';
       }
 
       if (cfg.announcement) {
-        h += '<div class="vip-announcement">✨ ' + esc(cfg.announcement) + '</div>';
+        homeCoreHtml += '<div class="vip-announcement">✨ ' + esc(cfg.announcement) + '</div>';
       }
 
       if (isDebonded) {
-        h += '<div class="vip-card-lux vip-debond-hero">';
-        h += '<div style="font-size:28px;margin-bottom:3px;">🎉✨🦷</div>';
-        h += '<div style="font-size:10.5px;letter-spacing:1.5px;color:#f3dc98;font-weight:800;direction:ltr;">SMILE TRANSFORMATION COMPLETE</div>';
-        h += '<div style="font-size:18px;font-weight:900;color:#ffffff;margin:4px 0;">ألف مبروك يا ' + esc(displayFirstName) + '!</div>';
-        h += '<div style="font-size:12px;color:rgba(250,245,234,0.86);margin-bottom:11px;">أتممت رحلة التقويم بنجاح' + (info.treatmentMonth ? (' (' + info.treatmentMonth + ' شهر)') : '') + ' — ابتسامتك الجديدة جاهزة!</div>';
-        h += '<div class="actions-row" style="margin-top:0;">';
-        h += '<button class="btn vip-btn-gold btn-sm" onclick="openMilestoneStoryModal(\'debond\')">✨ كارت ستوري مبروك الفك</button>';
+        homeCoreHtml += '<div class="vip-card-lux vip-debond-hero">';
+        homeCoreHtml += '<div style="font-size:28px;margin-bottom:3px;">🎉✨🦷</div>';
+        homeCoreHtml += '<div style="font-size:10.5px;letter-spacing:1.5px;color:#f3dc98;font-weight:800;direction:ltr;">SMILE TRANSFORMATION COMPLETE</div>';
+        homeCoreHtml += '<div style="font-size:18px;font-weight:900;color:#ffffff;margin:4px 0;">ألف مبروك يا ' + esc(displayFirstName) + '!</div>';
+        homeCoreHtml += '<div style="font-size:12px;color:rgba(250,245,234,0.86);margin-bottom:11px;">أتممت رحلة التقويم بنجاح' + (info.treatmentMonth ? (' (' + info.treatmentMonth + ' شهر)') : '') + ' — ابتسامتك الجديدة جاهزة!</div>';
+        homeCoreHtml += '<div class="actions-row" style="margin-top:0;">';
+        homeCoreHtml += '<button class="btn vip-btn-gold btn-sm" onclick="openMilestoneStoryModal(\'debond\')">✨ كارت ستوري مبروك الفك</button>';
         if ((info.photos || []).length >= 2) {
-          h += '<button class="btn" style="background:rgba(255,255,255,0.14);color:#fff;border:1px solid rgba(243,220,152,0.45);" ' + (isPreviewMode ? 'onclick="showToast(\'🎬 في الكارت الحقيقي بيصنع فيديو 6 ثواني بالصور الحقيقية!\')"' : 'onclick="openStoryVideoMakerModal(\'patient\', null)"') + '>🎬 فيديو رحلتك</button>';
+          homeCoreHtml += '<button class="btn" style="background:rgba(255,255,255,0.14);color:#fff;border:1px solid rgba(243,220,152,0.45);" ' + (isPreviewMode ? 'onclick="showToast(\'🎬 في الكارت الحقيقي بيصنع فيديو 6 ثواني بالصور الحقيقية!\')"' : 'onclick="openStoryVideoMakerModal(\'patient\', null)"') + '>🎬 فيديو رحلتك</button>';
         }
-        h += '</div></div>';
+        homeCoreHtml += '</div></div>';
       }
 
-      h += '<div class="vip-card-lux">';
-      h += '<div class="vip-card-kicker">';
-      h += '<span>' + (info.isBooked ? '✅ ميعادك القادم المؤكد' : '📅 ميعادك المستهدف القادم') + '</span>';
+      // بطاقة الميعاد القادم (زر رئيسي واحد بارز فقط بدون زحمة ألوان)
+      homeCoreHtml += '<div class="vip-card-lux">';
+      homeCoreHtml += '<div class="vip-card-kicker">';
+      homeCoreHtml += '<span>' + (info.isBooked ? '✅ ميعادك القادم المؤكد' : '📅 ميعادك المستهدف القادم') + '</span>';
       if (info.nextDateArabic && info.daysLeft !== null && info.daysLeft !== undefined) {
         const dPill = info.daysLeft === 0 ? '🔥 النهارده' : (info.daysLeft === 1 ? '⏰ بكرة' : (info.daysLeft > 1 ? 'بعد ' + info.daysLeft + ' يوم' : 'حان الموعد'));
-        h += '<span class="vip-pill-accent">' + dPill + '</span>';
+        homeCoreHtml += '<span class="vip-pill-accent">' + dPill + '</span>';
       }
-      h += '</div>';
+      homeCoreHtml += '</div>';
       if (info.nextDateArabic) {
-        h += '<div style="font-size:18px;font-weight:900;margin-bottom:4px;">' + esc(info.nextDateArabic) + (info.bookedTimeAr ? (' <span style="color:var(--vip-accent-txt);font-size:15px;">• 🕒 ' + esc(info.bookedTimeAr) + '</span>') : '') + '</div>';
-        h += '<div style="font-size:12px;color:var(--vip-muted);font-weight:700;">' + (info.is30 ? '🔴 جلسة متخصصة — 30 دقيقة' : '🟢 جلسة متابعة — 15 دقيقة') + '</div>';
+        homeCoreHtml += '<div style="font-size:18px;font-weight:900;margin-bottom:4px;">' + esc(info.nextDateArabic) + (info.bookedTimeAr ? (' <span style="color:var(--vip-accent-txt);font-size:15px;">• 🕒 ' + esc(info.bookedTimeAr) + '</span>') : '') + '</div>';
+        homeCoreHtml += '<div style="font-size:12px;color:var(--vip-muted);font-weight:700;">' + (info.is30 ? '🔴 جلسة متخصصة — 30 دقيقة' : '🟢 جلسة متابعة — 15 دقيقة') + '</div>';
       } else {
-        h += '<div style="font-size:12.5px;color:var(--vip-muted);font-weight:700;">اختار وأكّد أقرب ميعاد مناسب لحضرتك بضغطة واحدة.</div>';
+        homeCoreHtml += '<div style="font-size:12.5px;color:var(--vip-muted);font-weight:700;">اختار وأكّد أقرب ميعاد مناسب لحضرتك بضغطة واحدة.</div>';
       }
-      h += '<div class="actions-row" style="margin-top:12px;">';
-      if (!info.isBooked && info.bookingUrl) {
-        h += '<a class="btn vip-btn-primary" href="' + escAttr(info.bookingUrl) + '" target="_blank">📅 احجز الآن</a>';
+      const needsBookBtn = Boolean(!info.isBooked && info.bookingUrl);
+      homeCoreHtml += '<div class="actions-row" style="margin-top:12px;">';
+      if (needsBookBtn) {
+        homeCoreHtml += '<a class="btn vip-btn-primary" href="' + escAttr(info.bookingUrl) + '" target="_blank">📅 احجز الآن</a>';
       }
       if (info.nextDate) {
-        h += '<button class="btn vip-btn-primary" onclick="downloadVipAppointmentIcs()">📅 أضف للتقويم</button>';
+        homeCoreHtml += '<button class="btn ' + (needsBookBtn ? 'vip-btn-outline' : 'vip-btn-primary') + '" onclick="downloadVipAppointmentIcs()">📅 أضف للتقويم</button>';
       }
       if (info.mapsUrl) {
-        h += '<a class="btn vip-btn-outline" href="' + escAttr(info.mapsUrl) + '" target="_blank">📍 اللوكيشن</a>';
+        homeCoreHtml += '<a class="btn vip-btn-outline" href="' + escAttr(info.mapsUrl) + '" target="_blank">📍 اللوكيشن</a>';
       }
-      h += '</div></div>';
-
-      const waHello = 'أهلاً، أنا ' + info.name + ' (عيادة ' + info.clinic + ')';
-      h += '<div class="vip-quick-grid">';
-      h += '<button class="vip-quick-tile" onclick="switchVipTab(\'visit\')"><span class="q-ico">' + (info.alignerPlan ? '😁' : '🎨') + '</span><span class="q-lbl">' + (info.alignerPlan ? 'قوالبي' : 'لون الجلسة') + '</span></button>';
-      h += '<button class="vip-quick-tile" onclick="switchVipTab(\'rewards\')"><span class="q-ico">🎁</span><span class="q-lbl">مكافآتك</span></button>';
-      h += '<button class="vip-quick-tile" onclick="switchVipTab(\'help\')"><span class="q-ico">🚨</span><span class="q-lbl">طوارئ</span></button>';
-      if (cfg.showWhatsapp && conciergeWa) {
-        h += '<a class="vip-quick-tile" href="https://wa.me/' + conciergeWa + '?text=' + encodeURIComponent(waHello) + '" target="_blank"><span class="q-ico">📲</span><span class="q-lbl">واتساب</span></a>';
-      } else {
-        h += '<button class="vip-quick-tile" onclick="switchVipTab(\'help\')"><span class="q-ico">📚</span><span class="q-lbl">التعليمات</span></button>';
-      }
-      h += '</div>';
+      homeCoreHtml += '</div></div>';
 
       if (info.alignerPlan) {
         const ap = info.alignerPlan;
-        h += '<div class="vip-card-lux aligner-vip-card" style="cursor:pointer;" onclick="switchVipTab(\'visit\')">';
-        h += '<div class="vip-card-kicker"><span>😁 متابعة التقويم الشفاف</span><span class="vip-pill-accent">القالب ' + ap.currentTray + ' / ' + ap.totalTrays + '</span></div>';
-        h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;">';
-        h += '<span style="font-size:14.5px;font-weight:900;">' + (ap.isFinalTray ? '🎉 القالب الأخير!' : (ap.daysLeft <= 1 ? '🔥 حان وقت فحص القالب' : 'باقي ' + ap.daysLeft + ' يوم للقالب ' + ap.nextTray)) + '</span>';
-        h += '<span style="font-size:12px;font-weight:900;color:var(--vip-accent-txt);">' + ap.progressPct + '%</span></div>';
-        h += '<div class="vip-bar-track"><div class="vip-bar-fill" style="width:' + Math.max(8, ap.progressPct) + '%;"></div></div>';
-        h += '</div>';
+        const clickAlign = (layout === 'accordion_flow') ? 'toggleVipAccSection(\'visit\')' : 'switchVipTab(\'visit\')';
+        homeCoreHtml += '<div class="vip-card-lux aligner-vip-card" style="cursor:pointer;" onclick="' + clickAlign + '">';
+        homeCoreHtml += '<div class="vip-card-kicker"><span>😁 متابعة التقويم الشفاف</span><span class="vip-pill-accent">القالب ' + ap.currentTray + ' / ' + ap.totalTrays + '</span></div>';
+        homeCoreHtml += '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;">';
+        homeCoreHtml += '<span style="font-size:14.5px;font-weight:900;">' + (ap.isFinalTray ? '🎉 القالب الأخير!' : (ap.daysLeft <= 1 ? '🔥 حان وقت فحص القالب' : 'باقي ' + ap.daysLeft + ' يوم للقالب ' + ap.nextTray)) + '</span>';
+        homeCoreHtml += '<span style="font-size:12px;font-weight:900;color:var(--vip-accent-txt);">' + ap.progressPct + '%</span></div>';
+        homeCoreHtml += '<div class="vip-bar-track"><div class="vip-bar-fill" style="width:' + Math.max(8, ap.progressPct) + '%;"></div></div>';
+        homeCoreHtml += '</div>';
       }
 
       if ((cfg.showJourney && info.treatmentMonth) || (cfg.showElastics && info.elastics)) {
-        h += '<div class="vip-card-lux">';
+        homeCoreHtml += '<div class="vip-card-lux">';
         if (cfg.showJourney && info.treatmentMonth) {
-          h += '<div class="vip-card-kicker"><span>🦷 رحلة ابتسامتك</span><span class="vip-pill-accent">الشهر ' + info.treatmentMonth + '</span></div>';
-          h += '<div class="vip-bar-track" style="margin:6px 0;"><div class="vip-bar-fill" style="width:' + Math.max(10, pctMonth) + '%;"></div></div>';
+          homeCoreHtml += '<div class="vip-card-kicker"><span>🦷 رحلة ابتسامتك</span><span class="vip-pill-accent">الشهر ' + info.treatmentMonth + '</span></div>';
+          homeCoreHtml += '<div class="vip-bar-track" style="margin:6px 0;"><div class="vip-bar-fill" style="width:' + Math.max(10, pctMonth) + '%;"></div></div>';
           if (info.debondCountdown && !isDebonded) {
             const dc = info.debondCountdown;
-            h += '<div class="vip-debond-strip">';
-            h += '<div style="text-align:right;"><div style="font-size:11.5px;font-weight:900;">الفك المتوقع: ' + esc(dc.expectedMonthAr) + '</div>';
-            h += '<div style="font-size:10.5px;font-weight:700;margin-top:2px;color:' + (dc.delayDays > 0 ? '#dc2626' : '#15803d') + ';">' + (dc.delayDays > 0 ? ('⚠️ تأخير +' + dc.delayDays + ' يوم رحّل موعد الفك') : '🚀 ماشي على الجدول بدون تأخير') + '</div></div>';
-            h += '<div class="vip-debond-days-sm">' + dc.daysRemaining + ' <span style="font-size:11px;">يوم</span></div>';
-            h += '</div>';
+            homeCoreHtml += '<div class="vip-debond-strip">';
+            homeCoreHtml += '<div style="text-align:right;"><div style="font-size:11.5px;font-weight:900;">الفك المتوقع: ' + esc(dc.expectedMonthAr) + '</div>';
+            homeCoreHtml += '<div style="font-size:10.5px;font-weight:700;margin-top:2px;color:' + (dc.delayDays > 0 ? '#dc2626' : '#15803d') + ';">' + (dc.delayDays > 0 ? ('⚠️ تأخير +' + dc.delayDays + ' يوم رحّل موعد الفك') : '🚀 ماشي على الجدول بدون تأخير') + '</div></div>';
+            homeCoreHtml += '<div class="vip-debond-days-sm">' + dc.daysRemaining + ' <span style="font-size:11px;">يوم</span></div>';
+            homeCoreHtml += '</div>';
           }
         }
         if (cfg.showElastics && info.elastics) {
           const es = info.elasticsStats || { checkedToday: false, streak: 0, compliancePct: 0, last7: [] };
-          h += '<div id="vipElasticsBox" style="margin-top:' + (cfg.showJourney && info.treatmentMonth ? '11px' : '0') + ';background:var(--vip-accent-soft);border:1px solid var(--vip-card-border);border-radius:14px;padding:11px;">';
-          h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">';
-          h += '<span style="font-size:12px;font-weight:900;color:var(--vip-accent-txt);">🔗 المطاط: ' + esc(info.elastics) + ' (' + esc(info.elasticsSide || 'الجهتين') + ')</span>';
-          h += '<span class="vip-pill-accent">🔥 ' + es.streak + ' يوم</span>';
-          h += '</div>';
+          homeCoreHtml += '<div id="vipElasticsBox" style="margin-top:' + (cfg.showJourney && info.treatmentMonth ? '11px' : '0') + ';background:var(--vip-accent-soft);border:1px solid var(--vip-card-border);border-radius:14px;padding:11px;">';
+          homeCoreHtml += '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">';
+          homeCoreHtml += '<span style="font-size:12px;font-weight:900;color:var(--vip-accent-txt);">🔗 المطاط: ' + esc(info.elastics) + ' (' + esc(info.elasticsSide || 'الجهتين') + ')</span>';
+          homeCoreHtml += '<span class="vip-pill-accent">🔥 ' + es.streak + ' يوم</span>';
+          homeCoreHtml += '</div>';
           if (es.last7 && es.last7.length) {
-            h += '<div class="streak-days-row">';
+            homeCoreHtml += '<div class="streak-days-row">';
             es.last7.forEach(function(dy) {
-              h += '<div class="streak-day-cell ' + (dy.done ? 'done' : '') + ' ' + (dy.isToday ? 'today' : '') + '">' + esc(dy.label) + '<span class="streak-dot">' + (dy.done ? '✓' : '•') + '</span></div>';
+              homeCoreHtml += '<div class="streak-day-cell ' + (dy.done ? 'done' : '') + ' ' + (dy.isToday ? 'today' : '') + '">' + esc(dy.label) + '<span class="streak-dot">' + (dy.done ? '✓' : '•') + '</span></div>';
             });
-            h += '</div>';
+            homeCoreHtml += '</div>';
           }
           if (es.checkedToday) {
-            h += '<div style="text-align:center;padding:8px;border-radius:10px;background:rgba(22,163,74,0.14);color:#15803d;font-size:12px;font-weight:900;">🎉 سجّلت التزامك النهارده' + (es.compliancePct ? (' • ' + es.compliancePct + '%') : '') + '</div>';
+            homeCoreHtml += '<div style="text-align:center;padding:8px;border-radius:10px;background:rgba(22,163,74,0.14);color:#15803d;font-size:12px;font-weight:900;">🎉 سجّلت التزامك النهارده' + (es.compliancePct ? (' • ' + es.compliancePct + '%') : '') + '</div>';
           } else {
-            h += '<button class="btn vip-btn-primary btn-full btn-sm" id="vipElasticsBtn" ' + (isPreviewMode ? 'onclick="showToast(\'🔥 التزام مسجل في المعاينة!\')"' : 'onclick="onVipElasticsCheckin(this)"') + '>✅ التزمت بالمطاط النهارده (+1 🔥)</button>';
+            homeCoreHtml += '<button class="btn vip-btn-primary btn-full btn-sm" id="vipElasticsBtn" ' + (isPreviewMode ? 'onclick="showToast(\'🔥 التزام مسجل في المعاينة!\')"' : 'onclick="onVipElasticsCheckin(this)"') + '>✅ التزمت بالمطاط النهارده (+1 🔥)</button>';
           }
-          h += '</div>';
+          homeCoreHtml += '</div>';
         }
-        h += '</div>';
+        homeCoreHtml += '</div>';
       }
 
       if (cfg.showInstallments && info.financeCard && info.financeCard.totalFee > 0) {
@@ -5390,99 +5465,114 @@
         const ipHandle = cfg.instaPayHandle || '';
         const ipWaMsg = 'أهلاً 👋 أنا ' + info.name + ' (' + info.clinic + ') — حوّلت قسط التقويم عبر InstaPay 💳';
         const prepayWaMsg = 'أهلاً 👋 أنا ' + info.name + ' (' + info.clinic + ') — حابب أستفيد من عرض سداد 3 أقساط مقدماً ✨';
-        h += '<div class="vip-card-lux">';
-        h += '<div class="vip-card-kicker"><span>💳 الأقساط والدفع السريع</span><span class="vip-pill-accent">' + fc.paidPct + '% مدفوع</span></div>';
-        h += '<div class="vip-bar-track" style="margin:6px 0 9px;"><div class="vip-bar-fill" style="width:' + Math.max(6, fc.paidPct) + '%;"></div></div>';
-        h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;margin-bottom:8px;">';
-        h += '<div style="background:var(--vip-accent-soft);border:1px solid var(--vip-card-border);border-radius:11px;padding:7px;"><div style="font-size:14.5px;font-weight:900;color:#15803d;">' + fc.totalPaid.toLocaleString() + ' ج</div><div style="font-size:10px;color:var(--vip-muted);font-weight:700;">المدفوع</div></div>';
-        h += '<div style="background:var(--vip-accent-soft);border:1px solid var(--vip-card-border);border-radius:11px;padding:7px;"><div style="font-size:14.5px;font-weight:900;color:var(--vip-accent-txt);">' + fc.remaining.toLocaleString() + ' ج</div><div style="font-size:10px;color:var(--vip-muted);font-weight:700;">المتبقي</div></div>';
-        h += '</div>';
+        homeCoreHtml += '<div class="vip-card-lux">';
+        homeCoreHtml += '<div class="vip-card-kicker"><span>💳 الأقساط والدفع السريع</span><span class="vip-pill-accent">' + fc.paidPct + '% مدفوع</span></div>';
+        homeCoreHtml += '<div class="vip-bar-track" style="margin:6px 0 9px;"><div class="vip-bar-fill" style="width:' + Math.max(6, fc.paidPct) + '%;"></div></div>';
+        homeCoreHtml += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;margin-bottom:8px;">';
+        homeCoreHtml += '<div style="background:var(--vip-accent-soft);border:1px solid var(--vip-card-border);border-radius:11px;padding:7px;"><div style="font-size:14.5px;font-weight:900;color:#15803d;">' + fc.totalPaid.toLocaleString() + ' ج</div><div style="font-size:10px;color:var(--vip-muted);font-weight:700;">المدفوع</div></div>';
+        homeCoreHtml += '<div style="background:var(--vip-accent-soft);border:1px solid var(--vip-card-border);border-radius:11px;padding:7px;"><div style="font-size:14.5px;font-weight:900;color:var(--vip-accent-txt);">' + fc.remaining.toLocaleString() + ' ج</div><div style="font-size:10px;color:var(--vip-muted);font-weight:700;">المتبقي</div></div>';
+        homeCoreHtml += '</div>';
         if (ipHandle) {
-          h += '<div class="actions-row" style="margin-top:0;">';
-          h += '<button class="btn vip-btn-primary btn-xs" onclick="copyText(\'' + escJs(ipHandle) + '\')">📋 نسخ InstaPay</button>';
-          if (conciergeWa) h += '<a class="btn btn-wa btn-xs" href="https://wa.me/' + conciergeWa + '?text=' + encodeURIComponent(ipWaMsg) + '" target="_blank">📲 إرسال الإيصال</a>';
-          h += '</div>';
+          homeCoreHtml += '<div class="actions-row" style="margin-top:0;">';
+          homeCoreHtml += '<button class="btn vip-btn-primary btn-xs" onclick="copyText(\'' + escJs(ipHandle) + '\')">📋 نسخ InstaPay</button>';
+          if (conciergeWa) homeCoreHtml += '<a class="btn btn-wa btn-xs" href="https://wa.me/' + conciergeWa + '?text=' + encodeURIComponent(ipWaMsg) + '" target="_blank">📲 إرسال الإيصال</a>';
+          homeCoreHtml += '</div>';
         }
         if (cfg.prepayOfferText) {
-          h += '<div class="instapay-offer-box">';
-          h += '<div>✨ ' + esc(cfg.prepayOfferText) + '</div>';
+          homeCoreHtml += '<div class="instapay-offer-box">';
+          homeCoreHtml += '<div>✨ ' + esc(cfg.prepayOfferText) + '</div>';
           if (conciergeWa) {
-            h += '<a class="btn vip-btn-gold btn-full btn-xs" style="margin-top:7px;" href="https://wa.me/' + conciergeWa + '?text=' + encodeURIComponent(prepayWaMsg) + '" target="_blank">⚡ تفعيل العرض على واتساب</a>';
+            homeCoreHtml += '<a class="btn vip-btn-gold btn-full btn-xs" style="margin-top:7px;" href="https://wa.me/' + conciergeWa + '?text=' + encodeURIComponent(prepayWaMsg) + '" target="_blank">⚡ تفعيل العرض على واتساب</a>';
           }
-          h += '</div>';
+          homeCoreHtml += '</div>';
         }
-        h += '</div>';
+        homeCoreHtml += '</div>';
+      }
+
+      // في وضعي الشريط العلوي أو السفلي: زر واتساب أنيق بس (بدون تكرار أي تابات!)
+      if ((layout === 'top_pills' || layout === 'bottom_tabs') && cfg.showWhatsapp && conciergeWa) {
+        homeCoreHtml += '<a class="btn btn-wa btn-full btn-sm" style="margin-bottom:12px;" href="https://wa.me/' + conciergeWa + '?text=' + encodeURIComponent(waHello) + '" target="_blank">📲 تواصل واتساب مباشر مع العيادة</a>';
+      }
+
+      // في وضع المربعات التفاعلية (hub_grid): 4 مربعات 2×2 فقط بدون أي شريط تابات تحت أو فوق!
+      if (layout === 'hub_grid') {
+        homeCoreHtml += '<div class="vip-hub-grid">';
+        homeCoreHtml += '<button class="vip-hub-tile" onclick="switchVipTab(\'visit\')"><div class="vip-hub-ico">' + (info.alignerPlan ? '😁' : '🎨') + '</div><div><div class="vip-hub-title">' + (info.alignerPlan ? 'قوالبي وتطوري' : 'جلستي ولوني') + '</div><div class="vip-hub-sub">' + (info.alignerPlan ? 'فحص الألاينر والصور' : 'لون الأستك والمستلزمات') + '</div></div>' + (visitHasDot ? '<span class="vip-nav-dot" style="left:10px;transform:none;top:10px;"></span>' : '') + '</button>';
+        homeCoreHtml += '<button class="vip-hub-tile" onclick="switchVipTab(\'rewards\')"><div class="vip-hub-ico">🎁</div><div><div class="vip-hub-title">مكافآتي VIP</div><div class="vip-hub-sub">تحدي الـ 6 زيارات ودعوة صديق</div></div>' + (rewardsHasDot ? '<span class="vip-nav-dot green" style="left:10px;transform:none;top:10px;"></span>' : '') + '</button>';
+        homeCoreHtml += '<button class="vip-hub-tile" onclick="switchVipTab(\'help\')"><div class="vip-hub-ico">🚨</div><div><div class="vip-hub-title">طوارئ ومساعدة</div><div class="vip-hub-sub">بلاغ فوري • أدلة • تقييم</div></div></button>';
+        if (cfg.showWhatsapp && conciergeWa) {
+          homeCoreHtml += '<a class="vip-hub-tile" href="https://wa.me/' + conciergeWa + '?text=' + encodeURIComponent(waHello) + '" target="_blank"><div class="vip-hub-ico">📲</div><div><div class="vip-hub-title">واتساب العيادة</div><div class="vip-hub-sub">تواصل مباشر وسريع</div></div></a>';
+        } else {
+          homeCoreHtml += '<button class="vip-hub-tile" onclick="openMilestoneStoryModal(\'auto\')"><div class="vip-hub-ico">✨</div><div><div class="vip-hub-title">كارت Stories</div><div class="vip-hub-sub">شارك إنجاز رحلتك</div></div></button>';
+        }
+        homeCoreHtml += '</div>';
       }
 
       if (isPublicDemo) {
-        h += '<div class="vip-card-lux vip-demo-cta">';
-        h += '<div style="font-size:15px;font-weight:900;margin-bottom:4px;">عجبك نظام متابعة Dr.Mahmoud Azmy؟</div>';
-        h += '<div style="font-size:11.5px;opacity:0.9;margin-bottom:10px;">كل مريض تقويم معانا بياخد كارت المتابعة ده مجاناً ✨</div>';
-        h += '<div class="actions-row" style="margin-top:0;">';
-        h += '<a class="btn vip-btn-gold btn-sm" href="site.html">📅 احجز استشارتك</a>';
-        h += '<a class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border:1px solid rgba(243,220,152,0.45);" href="aligners.html">✨ تقييم ألاينر</a>';
-        h += '</div></div>';
+        homeCoreHtml += '<div class="vip-card-lux vip-demo-cta">';
+        homeCoreHtml += '<div style="font-size:15px;font-weight:900;margin-bottom:4px;">عجبك نظام متابعة Dr.Mahmoud Azmy؟</div>';
+        homeCoreHtml += '<div style="font-size:11.5px;opacity:0.9;margin-bottom:10px;">كل مريض تقويم معانا بياخد كارت المتابعة ده مجاناً ✨</div>';
+        homeCoreHtml += '<div class="actions-row" style="margin-top:0;">';
+        homeCoreHtml += '<a class="btn vip-btn-gold btn-sm" href="site.html">📅 احجز استشارتك</a>';
+        homeCoreHtml += '<a class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;border:1px solid rgba(243,220,152,0.45);" href="aligners.html">✨ تقييم ألاينر</a>';
+        homeCoreHtml += '</div></div>';
       }
 
-      h += '</div>';
-
-      // 🦷 TAB 2: جلستي
-      h += '<div id="vipPane_visit" class="vip-tab-pane ' + (curTab !== 'visit' ? 'hidden' : '') + '">';
-      h += '<div class="vip-section-label">🦷 تجهيزات جلستك القادمة وتطور ابتسامتك</div>';
+      // B) محتوى قسم «جلستي»
+      let visitHtml = '';
       let visitHasContent = false;
-
       if (showPreVisitNow) {
         visitHasContent = true;
         const pv = info.preVisit;
-        h += '<div class="vip-card-lux previsit-card" id="vipPreVisitCard">';
-        h += '<div class="vip-card-kicker"><span>⚡ تأكيد سريع قبل جلستك</span><span class="vip-pill-accent">5 ثواني</span></div>';
+        visitHtml += '<div class="vip-card-lux previsit-card" id="vipPreVisitCard">';
+        visitHtml += '<div class="vip-card-kicker"><span>⚡ تأكيد سريع قبل جلستك</span><span class="vip-pill-accent">5 ثواني</span></div>';
         if (pv) {
-          h += '<div style="font-size:12px;font-weight:800;color:#15803d;background:rgba(22,163,74,0.12);border:1px solid rgba(22,163,74,0.35);border-radius:11px;padding:9px;">';
-          h += '✅ تم التأكيد لجلسة ' + esc(pv.apptDate) + ': ' + esc(pv.attendance) + ' • ' + esc(pv.brackets);
-          h += '</div>';
+          visitHtml += '<div style="font-size:12px;font-weight:800;color:#15803d;background:rgba(22,163,74,0.12);border:1px solid rgba(22,163,74,0.35);border-radius:11px;padding:9px;">';
+          visitHtml += '✅ تم التأكيد لجلسة ' + esc(pv.apptDate) + ': ' + esc(pv.attendance) + ' • ' + esc(pv.brackets);
+          visitHtml += '</div>';
         } else {
           window._vipPvAtt = '✅ جاي في ميعادي';
           window._vipPvBrk = '👍 كل البراكتس سليمة';
-          h += '<div class="actions-row" style="margin-top:4px;margin-bottom:7px;">';
-          h += '<button class="btn vip-btn-primary btn-xs" id="pvAtt_ok" onclick="pickVipPvAtt(\'✅ جاي في ميعادي\')">✅ جاي في ميعادي</button>';
-          h += '<button class="btn vip-btn-outline btn-xs" id="pvAtt_mv" onclick="pickVipPvAtt(\'🔄 محتاج أنقل الميعاد\')">🔄 محتاج أنقله</button>';
-          h += '</div>';
-          h += '<div class="vip-quick-chips" style="margin-top:0;">';
+          visitHtml += '<div class="actions-row" style="margin-top:4px;margin-bottom:7px;">';
+          visitHtml += '<button class="btn vip-btn-primary btn-xs" id="pvAtt_ok" onclick="pickVipPvAtt(\'✅ جاي في ميعادي\')">✅ جاي في ميعادي</button>';
+          visitHtml += '<button class="btn vip-btn-outline btn-xs" id="pvAtt_mv" onclick="pickVipPvAtt(\'🔄 محتاج أنقل الميعاد\')">🔄 محتاج أنقله</button>';
+          visitHtml += '</div>';
+          visitHtml += '<div class="vip-quick-chips" style="margin-top:0;">';
           ['👍 كل البراكتس سليمة', '⚠️ براكت واقعة (1-2)', '🚨 أكتر من 2 / سلك بيشك'].forEach(function(bk, bi) {
-            h += '<button class="vip-qchip ' + (bi === 0 ? 'vip-btn-primary' : '') + '" id="pvBrk_' + bi + '" onclick="pickVipPvBrk(' + bi + ',\'' + escJs(bk) + '\')">' + bk + '</button>';
+            visitHtml += '<button class="vip-qchip ' + (bi === 0 ? 'vip-btn-primary' : '') + '" id="pvBrk_' + bi + '" onclick="pickVipPvBrk(' + bi + ',\'' + escJs(bk) + '\')">' + bk + '</button>';
           });
-          h += '</div>';
-          h += '<button class="btn btn-wa btn-full btn-sm" id="vipPvSubmitBtn" ' + (isPreviewMode ? 'onclick="onVipPreviewPreVisitDone()"' : 'onclick="submitVipPreVisitNow()"') + '>⚡ إرسال التأكيد الآن</button>';
+          visitHtml += '</div>';
+          visitHtml += '<button class="btn btn-wa btn-full btn-sm" id="vipPvSubmitBtn" ' + (isPreviewMode ? 'onclick="onVipPreviewPreVisitDone()"' : 'onclick="submitVipPreVisitNow()"') + '>⚡ إرسال التأكيد الآن</button>';
         }
-        h += '</div>';
+        visitHtml += '</div>';
       }
 
       if (info.alignerPlan) {
         visitHasContent = true;
         const ap = info.alignerPlan;
         window._alignerCheckPhotos = [null, null, null];
-        h += '<div class="vip-card-lux aligner-vip-card">';
-        h += '<div class="vip-card-kicker"><span>😁 فحص قوالب الألاينر عن بُعد</span><span class="vip-pill-accent">القالب ' + ap.currentTray + ' / ' + ap.totalTrays + '</span></div>';
+        visitHtml += '<div class="vip-card-lux aligner-vip-card">';
+        visitHtml += '<div class="vip-card-kicker"><span>😁 فحص قوالب الألاينر عن بُعد</span><span class="vip-pill-accent">القالب ' + ap.currentTray + ' / ' + ap.totalTrays + '</span></div>';
         if (ap.lastDecision) {
-          h += '<div style="font-size:11.5px;background:rgba(22,163,74,0.12);border:1px solid rgba(22,163,74,0.35);color:#15803d;border-radius:11px;padding:8px 10px;margin-bottom:9px;font-weight:800;">🩺 قرار د. محمود: ' + esc(ap.lastDecision) + '</div>';
+          visitHtml += '<div style="font-size:11.5px;background:rgba(22,163,74,0.12);border:1px solid rgba(22,163,74,0.35);color:#15803d;border-radius:11px;padding:8px 10px;margin-bottom:9px;font-weight:800;">🩺 قرار د. محمود: ' + esc(ap.lastDecision) + '</div>';
         }
         if (ap.hasPendingCheckin) {
-          h += '<div style="text-align:center;padding:10px;border-radius:11px;background:var(--vip-accent-soft);color:var(--vip-accent-txt);font-size:12px;font-weight:800;">⏳ تم إرسال صور القالب ' + ap.currentTray + ' — بانتظار مراجعة د. محمود 🦷</div>';
+          visitHtml += '<div style="text-align:center;padding:10px;border-radius:11px;background:var(--vip-accent-soft);color:var(--vip-accent-txt);font-size:12px;font-weight:800;">⏳ تم إرسال صور القالب ' + ap.currentTray + ' — بانتظار مراجعة د. محمود 🦷</div>';
         } else {
-          h += '<button class="btn vip-btn-primary btn-full btn-sm" id="vipAlignerOpenBtn" onclick="toggleVipAlignerCheckBox()">📸 إرسال 3 صور لفحص القالب ' + ap.currentTray + '</button>';
-          h += '<div id="vipAlignerCheckBox" class="hidden" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--vip-card-border);">';
-          h += '<div class="aligner-photo-grid">';
+          visitHtml += '<button class="btn vip-btn-primary btn-full btn-sm" id="vipAlignerOpenBtn" onclick="toggleVipAlignerCheckBox()">📸 إرسال 3 صور لفحص القالب ' + ap.currentTray + '</button>';
+          visitHtml += '<div id="vipAlignerCheckBox" class="hidden" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--vip-card-border);">';
+          visitHtml += '<div class="aligner-photo-grid">';
           ['أمامي بالعضّة', 'الجانب الأيمن', 'الجانب الأيسر'].forEach(function(lbl, si) {
-            h += '<div class="aligner-photo-slot" id="alSlot_' + si + '" onclick="document.getElementById(\'alFile_' + si + '\').click()"><span style="font-size:20px;">📸</span><span>' + lbl + '</span></div>';
-            h += '<input id="alFile_' + si + '" type="file" accept="image/*" style="display:none;" onchange="handleVipAlignerPhoto(' + si + ', this)" />';
+            visitHtml += '<div class="aligner-photo-slot" id="alSlot_' + si + '" onclick="document.getElementById(\'alFile_' + si + '\').click()"><span style="font-size:20px;">📸</span><span>' + lbl + '</span></div>';
+            visitHtml += '<input id="alFile_' + si + '" type="file" accept="image/*" style="display:none;" onchange="handleVipAlignerPhoto(' + si + ', this)" />';
           });
-          h += '</div>';
-          h += '<div class="field" style="margin-bottom:8px;"><input id="vipAlignerNote" class="input" placeholder="ملاحظة لدكتور محمود (اختياري)..." /></div>';
-          h += '<button class="btn btn-wa btn-full btn-sm" id="vipAlignerSubmitBtn" ' + (isPreviewMode ? 'onclick="showToast(\'👁️ ده وضع المعاينة فقط\')"' : 'onclick="submitVipAlignerCheckinNow()"') + '>🚀 إرسال الفحص الآن</button>';
-          h += '<div id="vipAlignerDone" class="alert-box alert-green hidden" style="margin-top:9px;"></div>';
-          h += '</div>';
+          visitHtml += '</div>';
+          visitHtml += '<div class="field" style="margin-bottom:8px;"><input id="vipAlignerNote" class="input" placeholder="ملاحظة لدكتور محمود (اختياري)..." /></div>';
+          visitHtml += '<button class="btn btn-wa btn-full btn-sm" id="vipAlignerSubmitBtn" ' + (isPreviewMode ? 'onclick="showToast(\'👁️ ده وضع المعاينة فقط\')"' : 'onclick="submitVipAlignerCheckinNow()"') + '>🚀 إرسال الفحص الآن</button>';
+          visitHtml += '<div id="vipAlignerDone" class="alert-box alert-green hidden" style="margin-top:9px;"></div>';
+          visitHtml += '</div>';
         }
-        h += '</div>';
+        visitHtml += '</div>';
       }
 
       if (cfg.showColorPicker !== false && !isDebonded && !info.alignerPlan && activeBracesCols.length > 0) {
@@ -5494,101 +5584,97 @@
         window._vipColor1 = hasSaved1 ? lyC.nextColorHex1.toLowerCase() : defCol.hex.toLowerCase();
         window._vipColor2 = hasSaved2 ? lyC.nextColorHex2.toLowerCase() : '';
         window._vipColorDual = Boolean(window._vipColor2);
-        h += '<div class="vip-card-lux" id="vipColorPickerCard">';
-        h += '<div class="vip-card-kicker"><span>🎨 لون التقويم لجلستك الجاية</span><span class="vip-pill-accent">' + activeBracesCols.length + ' لون متاح</span></div>';
+        visitHtml += '<div class="vip-card-lux" id="vipColorPickerCard">';
+        visitHtml += '<div class="vip-card-kicker"><span>🎨 لون التقويم لجلستك الجاية</span><span class="vip-pill-accent">' + activeBracesCols.length + ' لون متاح</span></div>';
         if (lyC.nextColor) {
-          h += '<div style="font-size:11.5px;color:#15803d;font-weight:800;margin-bottom:6px;">✅ اختيارك الحالي: <b>' + esc(lyC.nextColor) + '</b></div>';
+          visitHtml += '<div style="font-size:11.5px;color:#15803d;font-weight:800;margin-bottom:6px;">✅ اختيارك الحالي: <b>' + esc(lyC.nextColor) + '</b></div>';
         }
-        h += '<div class="braces-stage" id="vipBracesSvgStage">' + buildBracesPreviewSvg_(window._vipColor1, window._vipColor2) + '</div>';
-        h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">';
-        h += '<span id="vipColorNameLbl" style="font-size:12px;font-weight:900;color:var(--vip-accent-txt);">' + esc(lyC.nextColor || defCol.name) + '</span>';
-        h += '<button class="btn vip-btn-outline btn-xs" id="vipDualColorBtn" onclick="toggleVipDualColor()">' + (window._vipColorDual ? '✅ لونين متبادل' : '🎨 دمج لونين') + '</button>';
-        h += '</div>';
-        h += '<div class="braces-swatches">';
+        visitHtml += '<div class="braces-stage" id="vipBracesSvgStage">' + buildBracesPreviewSvg_(window._vipColor1, window._vipColor2) + '</div>';
+        visitHtml += '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">';
+        visitHtml += '<span id="vipColorNameLbl" style="font-size:12px;font-weight:900;color:var(--vip-accent-txt);">' + esc(lyC.nextColor || defCol.name) + '</span>';
+        visitHtml += '<button class="btn vip-btn-outline btn-xs" id="vipDualColorBtn" onclick="toggleVipDualColor()">' + (window._vipColorDual ? '✅ لونين متبادل' : '🎨 دمج لونين') + '</button>';
+        visitHtml += '</div>';
+        visitHtml += '<div class="braces-swatches">';
         activeBracesCols.forEach(function(col, ci) {
           const hx = col.hex.toLowerCase();
           const isAct = (hx === window._vipColor1 || (window._vipColorDual && hx === window._vipColor2));
-          h += '<button class="brace-swatch ' + (isAct ? 'active' : '') + '" id="brSw_' + ci + '" title="' + escAttr(col.name) + '" style="background:' + col.hex + ';" onclick="onPickVipBraceColor(' + ci + ')"></button>';
+          visitHtml += '<button class="brace-swatch ' + (isAct ? 'active' : '') + '" id="brSw_' + ci + '" title="' + escAttr(col.name) + '" style="background:' + col.hex + ';" onclick="onPickVipBraceColor(' + ci + ')"></button>';
         });
-        h += '</div>';
-        h += '<button class="btn vip-btn-primary btn-full btn-sm" id="vipSaveColorBtn" ' + (isPreviewMode ? 'onclick="onVipPreviewColorSaved()"' : 'onclick="saveVipBraceColorNow()"') + '>💾 احفظ لوني للجلسة</button>';
-        h += '</div>';
+        visitHtml += '</div>';
+        visitHtml += '<button class="btn vip-btn-primary btn-full btn-sm" id="vipSaveColorBtn" ' + (isPreviewMode ? 'onclick="onVipPreviewColorSaved()"' : 'onclick="saveVipBraceColorNow()"') + '>💾 احفظ لوني للجلسة</button>';
+        visitHtml += '</div>';
       }
 
       if (cfg.showCareKit !== false) {
         visitHasContent = true;
         window._vipCareKitPicked = [];
-        h += '<div class="vip-card-lux" id="vipCareKitCard">';
-        h += '<div class="vip-card-kicker"><span>🪥 مستلزمات التقويم</span><span class="vip-pill-accent">استلام بالعيادة</span></div>';
+        visitHtml += '<div class="vip-card-lux" id="vipCareKitCard">';
+        visitHtml += '<div class="vip-card-kicker"><span>🪥 مستلزمات التقويم</span><span class="vip-pill-accent">استلام بالعيادة</span></div>';
         if (info.pendingCareKit) {
-          h += '<div style="font-size:12px;font-weight:800;color:#15803d;background:rgba(22,163,74,0.12);border:1px solid rgba(22,163,74,0.35);border-radius:11px;padding:9px;">✅ هنجهّزلك على الكرسي: <b>' + esc(info.pendingCareKit.itemsText) + '</b></div>';
+          visitHtml += '<div style="font-size:12px;font-weight:800;color:#15803d;background:rgba(22,163,74,0.12);border:1px solid rgba(22,163,74,0.35);border-radius:11px;padding:9px;">✅ هنجهّزلك على الكرسي: <b>' + esc(info.pendingCareKit.itemsText) + '</b></div>';
         } else {
-          h += '<div style="font-size:11.5px;color:var(--vip-muted);font-weight:700;">اختار اللي ناقصك وهنجهّزهولك على الكرسي في جلستك:</div>';
-          h += '<div class="carekit-grid">';
+          visitHtml += '<div style="font-size:11.5px;color:var(--vip-muted);font-weight:700;">اختار اللي ناقصك وهنجهّزهولك على الكرسي في جلستك:</div>';
+          visitHtml += '<div class="carekit-grid">';
           VIP_CARE_KIT_ITEMS.forEach(function(it, ki) {
-            h += '<button class="carekit-item" id="ckIt_' + ki + '" onclick="toggleVipCareKitItem(' + ki + ')"><span>' + it.ico + '</span><span>' + esc(it.name) + '</span></button>';
+            visitHtml += '<button class="carekit-item" id="ckIt_' + ki + '" onclick="toggleVipCareKitItem(' + ki + ')"><span>' + it.ico + '</span><span>' + esc(it.name) + '</span></button>';
           });
-          h += '</div>';
-          h += '<button class="btn vip-btn-primary btn-full btn-sm" id="vipCareKitSubmitBtn" ' + (isPreviewMode ? 'onclick="onVipPreviewCareKitDone()"' : 'onclick="submitVipCareKitNow()"') + '>🪥 جهّزهالي للجلسة الجاية</button>';
-          h += '<div id="vipCareKitDone" class="alert-box alert-green hidden" style="margin-top:8px;"></div>';
+          visitHtml += '</div>';
+          visitHtml += '<button class="btn vip-btn-primary btn-full btn-sm" id="vipCareKitSubmitBtn" ' + (isPreviewMode ? 'onclick="onVipPreviewCareKitDone()"' : 'onclick="submitVipCareKitNow()"') + '>🪥 جهّزهالي للجلسة الجاية</button>';
+          visitHtml += '<div id="vipCareKitDone" class="alert-box alert-green hidden" style="margin-top:8px;"></div>';
         }
-        h += '</div>';
+        visitHtml += '</div>';
       }
 
       const patPhotos = info.photos || [];
       if (cfg.showPhotos && patPhotos.length > 0) {
         visitHasContent = true;
-        h += '<div class="vip-card-lux">';
-        h += '<div class="vip-card-kicker"><span>✨ تطور ابتسامتك</span><span class="vip-pill-accent">' + patPhotos.length + ' صورة</span></div>';
+        visitHtml += '<div class="vip-card-lux">';
+        visitHtml += '<div class="vip-card-kicker"><span>✨ تطور ابتسامتك</span><span class="vip-pill-accent">' + patPhotos.length + ' صورة</span></div>';
         if (patPhotos.length >= 2) {
           const pFirst = patPhotos[0];
           const pLast = patPhotos[patPhotos.length - 1];
-          h += '<div class="ba-wrap" style="margin-top:8px;">';
-          h += '<span class="ba-lbl" style="left:8px;">' + esc(pFirst.category) + '</span>';
-          h += '<span class="ba-lbl" style="right:8px;">' + esc(pLast.category) + '</span>';
-          h += '<img src="' + escAttr(pFirst.thumbUrl) + '" alt="Before" />';
-          h += '<div id="vipBaClip" class="ba-after-clip" style="clip-path:inset(0 0 0 50%);"><img src="' + escAttr(pLast.thumbUrl) + '" alt="After" /></div>';
-          h += '<div id="vipBaLine" class="ba-divider" style="left:50%;"></div>';
-          h += '</div>';
-          h += '<input type="range" min="0" max="100" value="50" style="width:100%;accent-color:var(--vip-accent);" oninput="updateVipBaSlider(this.value)" />';
-          h += '<button class="btn vip-btn-gold btn-full btn-sm" style="margin-top:9px;" ' + (isPreviewMode ? 'onclick="showToast(\'👁️ في الكارت الحقيقي بيصنع فيديو 6 ثواني بالصور الحقيقية!\')"' : 'onclick="openStoryVideoMakerModal(\'patient\', null)"') + '>🎬 اصنع فيديو رحلتك (6 ثواني للـ Stories)</button>';
+          visitHtml += '<div class="ba-wrap" style="margin-top:8px;">';
+          visitHtml += '<span class="ba-lbl" style="left:8px;">' + esc(pFirst.category) + '</span>';
+          visitHtml += '<span class="ba-lbl" style="right:8px;">' + esc(pLast.category) + '</span>';
+          visitHtml += '<img src="' + escAttr(pFirst.thumbUrl) + '" alt="Before" />';
+          visitHtml += '<div id="vipBaClip" class="ba-after-clip" style="clip-path:inset(0 0 0 50%);"><img src="' + escAttr(pLast.thumbUrl) + '" alt="After" /></div>';
+          visitHtml += '<div id="vipBaLine" class="ba-divider" style="left:50%;"></div>';
+          visitHtml += '</div>';
+          visitHtml += '<input type="range" min="0" max="100" value="50" style="width:100%;accent-color:var(--vip-accent);" oninput="updateVipBaSlider(this.value)" />';
+          visitHtml += '<button class="btn vip-btn-gold btn-full btn-sm" style="margin-top:9px;" ' + (isPreviewMode ? 'onclick="showToast(\'👁️ في الكارت الحقيقي بيصنع فيديو 6 ثواني بالصور الحقيقية!\')"' : 'onclick="openStoryVideoMakerModal(\'patient\', null)"') + '>🎬 اصنع فيديو رحلتك (6 ثواني للـ Stories)</button>';
         } else {
-          h += '<img src="' + escAttr(patPhotos[0].thumbUrl) + '" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-top:6px;" />';
+          visitHtml += '<img src="' + escAttr(patPhotos[0].thumbUrl) + '" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-top:6px;" />';
         }
-        h += '</div>';
+        visitHtml += '</div>';
       }
-
       if (!visitHasContent) {
-        h += '<div class="vip-card-lux" style="text-align:center;color:var(--vip-muted);font-size:12.5px;font-weight:700;">لا توجد تجهيزات مطلوبة لجلستك حالياً ✨</div>';
+        visitHtml = '<div class="vip-card-lux" style="text-align:center;color:var(--vip-muted);font-size:12.5px;font-weight:700;">لا توجد تجهيزات مطلوبة لجلستك حالياً ✨</div>';
       }
-      h += '</div>';
 
-      // 🎁 TAB 3: مكافآتي
-      h += '<div id="vipPane_rewards" class="vip-tab-pane ' + (curTab !== 'rewards' ? 'hidden' : '') + '">';
-      h += '<div class="vip-section-label">🎁 مكافآت الالتزام ودعوة الأصدقاء</div>';
-
+      // C) محتوى قسم «مكافآتي»
+      let rewardsHtml = '';
       if (cfg.showBlackVip !== false && !isDebonded && !info.alignerPlan) {
         const ly = info.loyalty || { cleanStreak: 0, cycleProgress: 0, visitsToHalfDiscount: 6, halfInstallmentsEarned: 0, isBlackVip: false };
         const prog = Number(ly.cycleProgress) || 0;
-        h += '<div class="vip-card-lux vip-referral-card">';
-        h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;">';
-        h += '<span style="font-size:13.5px;font-weight:900;color:#f3dc98;">👑 تحدي الالتزام — خصم نص قسط</span>';
-        h += '<span style="font-size:10px;background:rgba(212,175,55,0.22);color:#f3dc98;padding:3px 9px;border-radius:999px;font-weight:800;border:1px solid rgba(212,175,55,0.4);">' + prog + ' / 6</span>';
-        h += '</div>';
-        h += '<div style="font-size:11.5px;color:rgba(250,245,234,0.86);font-weight:700;">3 زيارات بدون كسر = <b style="color:#f3dc98;">Black VIP</b> • 6 زيارات = <b style="color:#86efac;">خصم نص قسط (50%)</b></div>';
-        h += '<div class="vip-6step-row">';
+        rewardsHtml += '<div class="vip-card-lux vip-referral-card">';
+        rewardsHtml += '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;">';
+        rewardsHtml += '<span style="font-size:13.5px;font-weight:900;color:#f3dc98;">👑 تحدي الالتزام — خصم نص قسط</span>';
+        rewardsHtml += '<span style="font-size:10px;background:rgba(212,175,55,0.22);color:#f3dc98;padding:3px 9px;border-radius:999px;font-weight:800;border:1px solid rgba(212,175,55,0.4);">' + prog + ' / 6</span>';
+        rewardsHtml += '</div>';
+        rewardsHtml += '<div style="font-size:11.5px;color:rgba(250,245,234,0.86);font-weight:700;">3 زيارات بدون كسر = <b style="color:#f3dc98;">Black VIP</b> • 6 زيارات = <b style="color:#86efac;">خصم نص قسط (50%)</b></div>';
+        rewardsHtml += '<div class="vip-6step-row">';
         [1, 2, 3, 4, 5, 6].forEach(function(st) {
           const done = prog >= st;
           const lbl = st === 3 ? '3👑' : (st === 6 ? '6🎁' : String(st));
-          h += '<div class="vip-6step-dot ' + (done ? 'done' : '') + ' ' + ((st === 3 || st === 6) ? 'milestone' : '') + '">' + (done ? '✓' : lbl) + '<div style="font-size:9px;margin-top:2px;">' + (st === 3 ? 'VIP' : (st === 6 ? 'نص قسط' : 'زيارة')) + '</div></div>';
+          rewardsHtml += '<div class="vip-6step-dot ' + (done ? 'done' : '') + ' ' + ((st === 3 || st === 6) ? 'milestone' : '') + '">' + (done ? '✓' : lbl) + '<div style="font-size:9px;margin-top:2px;">' + (st === 3 ? 'VIP' : (st === 6 ? 'نص قسط' : 'زيارة')) + '</div></div>';
         });
-        h += '</div>';
+        rewardsHtml += '</div>';
         if (ly.halfInstallmentsEarned > 0) {
-          h += '<div style="background:rgba(22,163,74,0.2);border:1px solid rgba(134,239,172,0.55);color:#86efac;border-radius:10px;padding:8px;text-align:center;font-size:12px;font-weight:900;">🎉 استحقيت خصم نص قسط (×' + ly.halfInstallmentsEarned + ') — يُخصم بالعيادة!</div>';
+          rewardsHtml += '<div style="background:rgba(22,163,74,0.2);border:1px solid rgba(134,239,172,0.55);color:#86efac;border-radius:10px;padding:8px;text-align:center;font-size:12px;font-weight:900;">🎉 استحقيت خصم نص قسط (×' + ly.halfInstallmentsEarned + ') — يُخصم بالعيادة!</div>';
         } else {
-          h += '<div style="font-size:11px;color:#f3dc98;font-weight:800;text-align:center;">متبقي ' + ly.visitsToHalfDiscount + ' زيارات على خصم نص القسط 🎁</div>';
+          rewardsHtml += '<div style="font-size:11px;color:#f3dc98;font-weight:800;text-align:center;">متبقي ' + ly.visitsToHalfDiscount + ' زيارات على خصم نص القسط 🎁</div>';
         }
-        h += '</div>';
+        rewardsHtml += '</div>';
       }
 
       if (cfg.showReferral !== false) {
@@ -5599,20 +5685,20 @@
         const rSt = info.referralStats || { total: 0, earned: 0 };
         const earned = Number(rSt.earned) || 0;
 
-        h += '<div class="vip-card-lux vip-referral-card" data-tilt="1">';
-        h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;">';
-        h += '<span style="font-size:13.5px;font-weight:900;color:#f3dc98;">🎁 دعوة صديق VIP</span>';
-        h += '<span style="font-size:10px;background:rgba(212,175,55,0.2);color:#f3dc98;padding:3px 9px;border-radius:999px;font-weight:800;border:1px solid rgba(212,175,55,0.4);">' + earned + ' / 3 دعوات</span>';
-        h += '</div>';
-        h += '<div style="font-size:11.5px;color:rgba(250,245,234,0.88);line-height:1.5;margin-bottom:10px;">صاحبك بياخد <b style="color:#f3dc98;">خصم 10% على المقدم</b>، وإنت ليك خصم يصل لـ <b style="color:#86efac;">3 أقساط + تنظيف مجاني</b> ✨</div>';
-        h += '<div class="actions-row" style="margin-top:0;">';
-        h += '<a class="btn vip-btn-gold btn-sm" href="https://wa.me/?text=' + encodeURIComponent(refWaMsg) + '" target="_blank">📲 ابعت الدعوة على واتساب</a>';
-        h += '<button class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#faf5ea;border:1px solid rgba(212,175,55,0.35);max-width:96px;" onclick="copyText(\'' + escJs(refLink) + '\')">📋 نسخ</button>';
-        h += '</div>';
+        rewardsHtml += '<div class="vip-card-lux vip-referral-card" data-tilt="1">';
+        rewardsHtml += '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;">';
+        rewardsHtml += '<span style="font-size:13.5px;font-weight:900;color:#f3dc98;">🎁 دعوة صديق VIP</span>';
+        rewardsHtml += '<span style="font-size:10px;background:rgba(212,175,55,0.2);color:#f3dc98;padding:3px 9px;border-radius:999px;font-weight:800;border:1px solid rgba(212,175,55,0.4);">' + earned + ' / 3 دعوات</span>';
+        rewardsHtml += '</div>';
+        rewardsHtml += '<div style="font-size:11.5px;color:rgba(250,245,234,0.88);line-height:1.5;margin-bottom:10px;">صاحبك بياخد <b style="color:#f3dc98;">خصم 10% على المقدم</b>، وإنت ليك خصم يصل لـ <b style="color:#86efac;">3 أقساط + تنظيف مجاني</b> ✨</div>';
+        rewardsHtml += '<div class="actions-row" style="margin-top:0;">';
+        rewardsHtml += '<a class="btn vip-btn-gold btn-sm" href="https://wa.me/?text=' + encodeURIComponent(refWaMsg) + '" target="_blank">📲 ابعت الدعوة على واتساب</a>';
+        rewardsHtml += '<button class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#faf5ea;border:1px solid rgba(212,175,55,0.35);max-width:96px;" onclick="copyText(\'' + escJs(refLink) + '\')">📋 نسخ</button>';
+        rewardsHtml += '</div>';
 
-        h += '<button class="vip-accordion-btn" onclick="toggleVipRefDetails()"><span>🎁 تفاصيل هدايا الـ 3 دعوات</span><span id="vipRefDetailsArr">▾</span></button>';
-        h += '<div id="vipRefDetailsBox" class="hidden">';
-        h += '<div class="amb-ladder" style="margin-top:8px;">';
+        rewardsHtml += '<button class="vip-accordion-btn" onclick="toggleVipRefDetails()"><span>🎁 تفاصيل هدايا الـ 3 دعوات</span><span id="vipRefDetailsArr">▾</span></button>';
+        rewardsHtml += '<div id="vipRefDetailsBox" class="hidden">';
+        rewardsHtml += '<div class="amb-ladder" style="margin-top:8px;">';
         [
           { lv: 1, title: 'دعوة صديق 1', reward: '🎁 خصم قسط تقويم' },
           { lv: 2, title: 'دعوتين', reward: '⭐ خصم 2 قسط تقويم' },
@@ -5620,92 +5706,175 @@
         ].forEach(function(tr) {
           const isUn = earned >= tr.lv;
           const isNx = !isUn && earned === (tr.lv - 1);
-          h += '<div class="amb-tier ' + (isUn ? 'unlocked' : (isNx ? 'next' : '')) + '">';
-          h += '<div><div class="amb-tier-reward">' + tr.reward + '</div><div class="amb-tier-sub">' + tr.title + '</div></div>';
-          h += '<span class="amb-tier-badge">' + (isUn ? '✅ مفتوح' : (isNx ? '🎯 التالي' : '🔒')) + '</span>';
-          h += '</div>';
+          rewardsHtml += '<div class="amb-tier ' + (isUn ? 'unlocked' : (isNx ? 'next' : '')) + '">';
+          rewardsHtml += '<div><div class="amb-tier-reward">' + tr.reward + '</div><div class="amb-tier-sub">' + tr.title + '</div></div>';
+          rewardsHtml += '<span class="amb-tier-badge">' + (isUn ? '✅ مفتوح' : (isNx ? '🎯 التالي' : '🔒')) + '</span>';
+          rewardsHtml += '</div>';
         });
-        h += '</div>';
-        h += '<div style="font-size:10px;color:rgba(250,245,234,0.62);text-align:center;">تُحسب كل دعوة تلقائياً بمجرد بدء الحالة الجديدة.</div>';
-        h += '</div>';
-        h += '</div>';
+        rewardsHtml += '</div>';
+        rewardsHtml += '<div style="font-size:10px;color:rgba(250,245,234,0.62);text-align:center;">تُحسب كل دعوة تلقائياً بمجرد بدء الحالة الجديدة.</div>';
+        rewardsHtml += '</div></div>';
       }
 
-      h += '<div class="vip-card-lux" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;">';
-      h += '<div><div style="font-size:13px;font-weight:900;">✨ شارك إنجاز رحلتك</div><div style="font-size:11px;color:var(--vip-muted);font-weight:700;">كارت Stories أنيق بدون صور أسنان</div></div>';
-      h += '<button class="btn vip-btn-primary btn-xs" style="white-space:nowrap;" onclick="openMilestoneStoryModal(\'auto\')">صمّم الكارت</button>';
-      h += '</div>';
+      rewardsHtml += '<div class="vip-card-lux" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;">';
+      rewardsHtml += '<div><div style="font-size:13px;font-weight:900;">✨ شارك إنجاز رحلتك</div><div style="font-size:11px;color:var(--vip-muted);font-weight:700;">كارت Stories أنيق بدون صور أسنان</div></div>';
+      rewardsHtml += '<button class="btn vip-btn-primary btn-xs" style="white-space:nowrap;" onclick="openMilestoneStoryModal(\'auto\')">صمّم الكارت</button>';
+      rewardsHtml += '</div>';
 
-      h += '</div>';
-
-      // 💬 TAB 4: المساعدة
-      h += '<div id="vipPane_help" class="vip-tab-pane ' + (curTab !== 'help' ? 'hidden' : '') + '">';
-      h += '<div class="vip-section-label">💬 الطوارئ، الأسئلة، وأدلة العناية</div>';
-
+      // D) محتوى قسم «المساعدة»
+      let helpHtml = '';
       if (cfg.showEmergency) {
-        h += '<div class="vip-card-lux" style="border-color:rgba(220,38,38,0.42);">';
-        h += '<div style="font-size:13.5px;font-weight:900;color:#dc2626;margin-bottom:6px;">🚨 خط الطوارئ السريع</div>';
-        h += '<div class="field" style="margin-bottom:8px;"><select id="vipEmIssue"><option value="براكت وقعت">براكت وقعت</option><option value="سلك بيشك">سلك بيشك</option><option value="مشكلة في المثبّت">مشكلة في المثبّت</option><option value="ألم أو طوارئ أخرى">ألم أو طوارئ أخرى</option></select></div>';
-        h += '<div class="field" style="margin-bottom:8px;"><input id="vipEmNote" class="input" placeholder="تفاصيل إضافية (اختياري)..." /></div>';
-        h += '<input id="vipEmFile" type="file" accept="image/*" style="display:none;" onchange="handleVipEmPhoto(this)" />';
-        h += '<div class="actions-row" style="margin-top:0;margin-bottom:8px;">';
-        h += '<button class="btn vip-btn-outline btn-xs" id="vipEmPhotoBtn" onclick="document.getElementById(\'vipEmFile\').click()">📸 إرفاق صورة</button>';
-        h += '<button class="btn btn-red btn-sm" id="vipEmSubmitBtn" ' + (isPreviewMode ? 'onclick="showToast(\'👁️ ده وضع المعاينة فقط\')"' : 'onclick="submitVipEmergencyReport()"') + '>🚨 إرسال البلاغ الآن</button>';
-        h += '</div>';
-        h += '<div id="vipEmDone" class="alert-box alert-green hidden" style="margin-top:8px;"></div>';
-        h += '</div>';
+        helpHtml += '<div class="vip-card-lux" style="border-color:rgba(220,38,38,0.42);">';
+        helpHtml += '<div style="font-size:13.5px;font-weight:900;color:#dc2626;margin-bottom:6px;">🚨 خط الطوارئ السريع</div>';
+        helpHtml += '<div class="field" style="margin-bottom:8px;"><select id="vipEmIssue"><option value="براكت وقعت">براكت وقعت</option><option value="سلك بيشك">سلك بيشك</option><option value="مشكلة في المثبّت">مشكلة في المثبّت</option><option value="ألم أو طوارئ أخرى">ألم أو طوارئ أخرى</option></select></div>';
+        helpHtml += '<div class="field" style="margin-bottom:8px;"><input id="vipEmNote" class="input" placeholder="تفاصيل إضافية (اختياري)..." /></div>';
+        helpHtml += '<input id="vipEmFile" type="file" accept="image/*" style="display:none;" onchange="handleVipEmPhoto(this)" />';
+        helpHtml += '<div class="actions-row" style="margin-top:0;margin-bottom:8px;">';
+        helpHtml += '<button class="btn vip-btn-outline btn-xs" id="vipEmPhotoBtn" onclick="document.getElementById(\'vipEmFile\').click()">📸 إرفاق صورة</button>';
+        helpHtml += '<button class="btn btn-red btn-sm" id="vipEmSubmitBtn" ' + (isPreviewMode ? 'onclick="showToast(\'👁️ ده وضع المعاينة فقط\')"' : 'onclick="submitVipEmergencyReport()"') + '>🚨 إرسال البلاغ الآن</button>';
+        helpHtml += '</div>';
+        helpHtml += '<div id="vipEmDone" class="alert-box alert-green hidden" style="margin-top:8px;"></div>';
+        helpHtml += '</div>';
       }
 
       if (cfg.showConcierge !== false) {
-        h += '<div class="vip-card-lux">';
-        h += '<div class="vip-card-kicker"><span>💬 اسأل العيادة</span><span class="vip-pill-accent">رد فوري</span></div>';
-        h += '<div class="vip-quick-chips" style="margin-top:2px;">';
+        helpHtml += '<div class="vip-card-lux">';
+        helpHtml += '<div class="vip-card-kicker"><span>💬 اسأل العيادة</span><span class="vip-pill-accent">رد فوري</span></div>';
+        helpHtml += '<div class="vip-quick-chips" style="margin-top:2px;">';
         ['الأكل الممنوع؟', 'حاسس بشد بعد الجلسة', 'المطاط خلص', 'ميعادي إمتى؟'].forEach(function(qTxt) {
-          h += '<button class="vip-qchip" onclick="onVipQuickQuestion(\'' + escJs(qTxt) + '\',' + (isPreviewMode ? 'true' : 'false') + ')">' + esc(qTxt) + '</button>';
+          helpHtml += '<button class="vip-qchip" onclick="onVipQuickQuestion(\'' + escJs(qTxt) + '\',' + (isPreviewMode ? 'true' : 'false') + ')">' + esc(qTxt) + '</button>';
         });
-        h += '</div>';
-        h += '<div class="field" style="margin-bottom:8px;"><input id="vipAskInput" class="input" placeholder="اكتب سؤالك هنا..." /></div>';
-        h += '<div class="actions-row" style="margin-top:0;">';
-        h += '<button class="btn vip-btn-primary btn-xs" id="vipAskBtn" ' + (isPreviewMode ? 'onclick="showToast(\'👁️ ده وضع المعاينة فقط\')"' : 'onclick="onVipAskConcierge(false)"') + '>✨ إجابة فورية</button>';
-        h += '<button class="btn vip-btn-outline btn-xs" id="vipEscBtn" ' + (isPreviewMode ? 'onclick="showToast(\'👁️ ده وضع المعاينة فقط\')"' : 'onclick="onVipAskConcierge(true)"') + '>📩 ابعت لدكتور محمود</button>';
-        h += '</div>';
-        h += '<div id="vipConciergeReply" class="vip-ai-reply hidden"></div>';
-        h += '</div>';
+        helpHtml += '</div>';
+        helpHtml += '<div class="field" style="margin-bottom:8px;"><input id="vipAskInput" class="input" placeholder="اكتب سؤالك هنا..." /></div>';
+        helpHtml += '<div class="actions-row" style="margin-top:0;">';
+        helpHtml += '<button class="btn vip-btn-primary btn-xs" id="vipAskBtn" ' + (isPreviewMode ? 'onclick="showToast(\'👁️ ده وضع المعاينة فقط\')"' : 'onclick="onVipAskConcierge(false)"') + '>✨ إجابة فورية</button>';
+        helpHtml += '<button class="btn vip-btn-outline btn-xs" id="vipEscBtn" ' + (isPreviewMode ? 'onclick="showToast(\'👁️ ده وضع المعاينة فقط\')"' : 'onclick="onVipAskConcierge(true)"') + '>📩 ابعت لدكتور محمود</button>';
+        helpHtml += '</div>';
+        helpHtml += '<div id="vipConciergeReply" class="vip-ai-reply hidden"></div>';
+        helpHtml += '</div>';
       }
 
       if (cfg.showGuides) {
-        h += '<div class="vip-card-lux">';
-        h += '<div class="vip-card-kicker"><span>📚 أدلة العناية بالتقويم</span></div>';
-        h += '<div class="actions-row" style="margin-top:4px;">';
-        h += '<a class="btn vip-btn-primary btn-sm" href="' + escAttr(info.afterBondingUrl) + '" target="_blank">🦷 تعليمات الأكل والعناية</a>';
-        h += '<a class="btn vip-btn-outline btn-sm" href="' + escAttr(info.retainerUrl) + '" target="_blank">😁 دليل المثبّت</a>';
-        h += '</div></div>';
+        helpHtml += '<div class="vip-card-lux">';
+        helpHtml += '<div class="vip-card-kicker"><span>📚 أدلة العناية بالتقويم</span></div>';
+        helpHtml += '<div class="actions-row" style="margin-top:4px;">';
+        helpHtml += '<a class="btn vip-btn-primary btn-sm" href="' + escAttr(info.afterBondingUrl) + '" target="_blank">🦷 تعليمات الأكل والعناية</a>';
+        helpHtml += '<a class="btn vip-btn-outline btn-sm" href="' + escAttr(info.retainerUrl) + '" target="_blank">😁 دليل المثبّت</a>';
+        helpHtml += '</div></div>';
       }
 
       if (cfg.showReview && info.reviewUrl) {
-        h += '<div class="vip-card-lux" style="text-align:center;" id="vipReviewGateCard">';
-        h += '<div style="font-size:13px;font-weight:900;margin-bottom:2px;">⭐ قيّم تجربتك مع Dr.Mahmoud Azmy</div>';
-        h += '<div class="star-gate-row">';
+        helpHtml += '<div class="vip-card-lux" style="text-align:center;" id="vipReviewGateCard">';
+        helpHtml += '<div style="font-size:13px;font-weight:900;margin-bottom:2px;">⭐ قيّم تجربتك مع Dr.Mahmoud Azmy</div>';
+        helpHtml += '<div class="star-gate-row">';
         [1, 2, 3, 4, 5].forEach(function(stNum) {
-          h += '<button class="star-gate-btn" id="vipStar_' + stNum + '" onclick="onVipSelectReviewStar(' + stNum + ',' + (isPreviewMode ? 'true' : 'false') + ')">★</button>';
+          helpHtml += '<button class="star-gate-btn" id="vipStar_' + stNum + '" onclick="onVipSelectReviewStar(' + stNum + ',' + (isPreviewMode ? 'true' : 'false') + ')">★</button>';
         });
-        h += '</div>';
-        h += '<div id="vipReviewGateAction"></div>';
-        h += '</div>';
+        helpHtml += '</div>';
+        helpHtml += '<div id="vipReviewGateAction"></div>';
+        helpHtml += '</div>';
       }
 
+      // ---------- تجميع الصفحة حسب نظام الترتيب المختار (layoutMode) ----------
+      let h = '';
+      if (isPreviewMode) {
+        const lm = getVipLayoutMeta_(layout);
+        const modeNextLbl = isDebonded ? '🦷 تقويم' : (info.alignerPlan ? '🎉 فك' : '😁 ألاينر');
+        h += '<div class="vip-preview-bar">';
+        h += '<span style="font-size:11px;">' + (isPublicDemo ? '✨ معاينة حية' : esc(lm.label)) + '</span>';
+        h += '<div style="display:flex;gap:4px;">';
+        if (!isPublicDemo) {
+          h += '<button class="btn btn-outline btn-xs" style="background:rgba(212,175,55,0.22);color:#f3dc98;border-color:rgba(212,175,55,0.5);" onclick="cycleVipPreviewLayout()">📐 بدّل الترتيب</button>';
+        }
+        h += '<button class="btn btn-outline btn-xs" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.28);" onclick="cycleVipPreviewModeType(' + (isPublicDemo ? 'true' : 'false') + ')">' + modeNextLbl + '</button>';
+        if (!isPublicDemo) {
+          h += '<button class="btn btn-amber btn-xs" onclick="exitVipFullPreview()">✕</button>';
+        }
+        h += '</div></div>';
+      }
+
+      // الهيرو الفاخر (ثابت وأنيق في كل الأنظمة)
+      h += '<div class="vip-hero-lux vip-hero-clean">';
+      h += '<div class="vip-logo-frame">';
+      if (cfg.logoMode === 'emblem') {
+        h += '<div class="vip-emblem-row"><img src="logo-emblem.png" alt="Dr.Mahmoud Azmy" /><span class="vip-emblem-name">Dr.Mahmoud Azmy</span></div>';
+      } else {
+        h += '<img src="logo-full.png" alt="Dr.Mahmoud Azmy" class="vip-logo-full" />';
+      }
       h += '</div>';
+      if (cfg.welcomeSub) h += '<div class="vip-sub-kicker">' + esc(cfg.welcomeSub) + '</div>';
+      h += '<div class="vip-greet">أهلاً يا ' + esc(displayFirstName) + '</div>';
+      h += '<div class="vip-clinic-pill"><span>🏥</span><span>' + esc(info.clinic) + (info.area ? ' • ' + esc(info.area) : '') + '</span></div>';
+      if (cfg.showBlackVip !== false && info.loyalty && info.loyalty.isBlackVip) {
+        h += '<div><span class="black-vip-crown">👑 BLACK VIP • أولوية طوارئ 24 ساعة</span></div>';
+      }
+      h += '</div>';
+
+      h += '<div class="vip-body">';
+
+      if (layout === 'top_pills') {
+        // 1) شريط تبويبات علوي تحت الهيرو مباشرة (بدون شريط سفلي ولا تكرار)
+        h += '<div class="vip-top-pills" role="tablist">';
+        h += '<button class="vip-pill-tab ' + (curTab === 'home' ? 'active' : '') + '" id="vipNav_home" onclick="switchVipTab(\'home\')"><span class="p-ico">🏠</span><span>الرئيسية</span></button>';
+        h += '<button class="vip-pill-tab ' + (curTab === 'visit' ? 'active' : '') + '" id="vipNav_visit" onclick="switchVipTab(\'visit\')"><span class="p-ico">' + (info.alignerPlan ? '😁' : '🎨') + '</span><span>جلستي</span>' + (visitHasDot ? '<span class="vip-nav-dot"></span>' : '') + '</button>';
+        h += '<button class="vip-pill-tab ' + (curTab === 'rewards' ? 'active' : '') + '" id="vipNav_rewards" onclick="switchVipTab(\'rewards\')"><span class="p-ico">🎁</span><span>مكافآتي</span>' + (rewardsHasDot ? '<span class="vip-nav-dot green"></span>' : '') + '</button>';
+        h += '<button class="vip-pill-tab ' + (curTab === 'help' ? 'active' : '') + '" id="vipNav_help" onclick="switchVipTab(\'help\')"><span class="p-ico">💬</span><span>المساعدة</span></button>';
+        h += '</div>';
+
+        h += '<div id="vipPane_home" class="vip-tab-pane ' + (curTab !== 'home' ? 'hidden' : '') + '">' + homeCoreHtml + '</div>';
+        h += '<div id="vipPane_visit" class="vip-tab-pane ' + (curTab !== 'visit' ? 'hidden' : '') + '">' + visitHtml + '</div>';
+        h += '<div id="vipPane_rewards" class="vip-tab-pane ' + (curTab !== 'rewards' ? 'hidden' : '') + '">' + rewardsHtml + '</div>';
+        h += '<div id="vipPane_help" class="vip-tab-pane ' + (curTab !== 'help' ? 'hidden' : '') + '">' + helpHtml + '</div>';
+      } else if (layout === 'hub_grid') {
+        // 3) كارت رئيسي + 4 مربعات 2×2 تفتح كل صفحة مع زر رجوع أنيق
+        h += '<div id="vipPane_home" class="vip-tab-pane ' + (curTab !== 'home' ? 'hidden' : '') + '">' + homeCoreHtml + '</div>';
+        h += '<div id="vipPane_visit" class="vip-tab-pane ' + (curTab !== 'visit' ? 'hidden' : '') + '">';
+        h += '<div class="vip-subpage-bar"><span style="font-size:13.5px;font-weight:900;">🦷 جلستي ولون التقويم</span><button class="btn vip-btn-outline btn-xs" onclick="switchVipTab(\'home\')">→ رجوع</button></div>';
+        h += visitHtml + '</div>';
+        h += '<div id="vipPane_rewards" class="vip-tab-pane ' + (curTab !== 'rewards' ? 'hidden' : '') + '">';
+        h += '<div class="vip-subpage-bar"><span style="font-size:13.5px;font-weight:900;">🎁 مكافآتي ودعوة صديق VIP</span><button class="btn vip-btn-outline btn-xs" onclick="switchVipTab(\'home\')">→ رجوع</button></div>';
+        h += rewardsHtml + '</div>';
+        h += '<div id="vipPane_help" class="vip-tab-pane ' + (curTab !== 'help' ? 'hidden' : '') + '">';
+        h += '<div class="vip-subpage-bar"><span style="font-size:13.5px;font-weight:900;">💬 الطوارئ والمساعدة</span><button class="btn vip-btn-outline btn-xs" onclick="switchVipTab(\'home\')">→ رجوع</button></div>';
+        h += helpHtml + '</div>';
+      } else if (layout === 'accordion_flow') {
+        // 4) صفحة واحدة هادية قابلة للطي (بدون أي تابات)
+        h += homeCoreHtml;
+        h += '<div class="vip-acc-wrap">';
+        h += '<button class="vip-acc-head" onclick="toggleVipAccSection(\'visit\')"><div class="vip-acc-head-left"><div class="vip-hub-ico">' + (info.alignerPlan ? '😁' : '🎨') + '</div><div><div class="vip-hub-title">تجهيزات جلستك ولون الأستك</div><div class="vip-hub-sub">اختار لونك • مستلزمات الكرسي • صور التطور</div></div></div><span class="vip-acc-arr" id="vipAccArr_visit">▾</span></button>';
+        h += '<div class="vip-acc-body hidden" id="vipAccBody_visit">' + visitHtml + '</div></div>';
+
+        h += '<div class="vip-acc-wrap">';
+        h += '<button class="vip-acc-head" onclick="toggleVipAccSection(\'rewards\')"><div class="vip-acc-head-left"><div class="vip-hub-ico">🎁</div><div><div class="vip-hub-title">مكافآتك ودعوة صديق VIP</div><div class="vip-hub-sub">تحدي الـ 6 زيارات • دعوة صديق • كارت Stories</div></div></div><span class="vip-acc-arr" id="vipAccArr_rewards">▾</span></button>';
+        h += '<div class="vip-acc-body hidden" id="vipAccBody_rewards">' + rewardsHtml + '</div></div>';
+
+        h += '<div class="vip-acc-wrap">';
+        h += '<button class="vip-acc-head" onclick="toggleVipAccSection(\'help\')"><div class="vip-acc-head-left"><div class="vip-hub-ico">💬</div><div><div class="vip-hub-title">الطوارئ، الأسئلة، وأدلة العناية</div><div class="vip-hub-sub">بلاغ طوارئ • رد فوري • تعليمات • تقييم</div></div></div><span class="vip-acc-arr" id="vipAccArr_help">▾</span></button>';
+        h += '<div class="vip-acc-body hidden" id="vipAccBody_help">' + helpHtml + '</div></div>';
+
+        if (cfg.showWhatsapp && conciergeWa) {
+          h += '<a class="btn btn-wa btn-full btn-sm" href="https://wa.me/' + conciergeWa + '?text=' + encodeURIComponent(waHello) + '" target="_blank">📲 تواصل واتساب مباشر مع العيادة</a>';
+        }
+      } else {
+        // 2) شريط سفلي صافي (bottom_tabs — بدون تكرار المربعات الـ 4 في الرئيسية)
+        h += '<div id="vipPane_home" class="vip-tab-pane ' + (curTab !== 'home' ? 'hidden' : '') + '">' + homeCoreHtml + '</div>';
+        h += '<div id="vipPane_visit" class="vip-tab-pane ' + (curTab !== 'visit' ? 'hidden' : '') + '"><div class="vip-section-label">🦷 تجهيزات جلستك القادمة وتطور ابتسامتك</div>' + visitHtml + '</div>';
+        h += '<div id="vipPane_rewards" class="vip-tab-pane ' + (curTab !== 'rewards' ? 'hidden' : '') + '"><div class="vip-section-label">🎁 مكافآت الالتزام ودعوة الأصدقاء</div>' + rewardsHtml + '</div>';
+        h += '<div id="vipPane_help" class="vip-tab-pane ' + (curTab !== 'help' ? 'hidden' : '') + '"><div class="vip-section-label">💬 الطوارئ، الأسئلة، وأدلة العناية</div>' + helpHtml + '</div>';
+      }
 
       h += '<div class="vip-footer-brand">Dr.Mahmoud Azmy • Orthodontics VIP Pass</div>';
       h += '</div>';
 
-      h += '<nav class="vip-bottom-nav" aria-label="تنقل كارت المريض">';
-      h += '<div class="vip-bottom-nav-inner">';
-      h += '<button class="vip-nav-btn ' + (curTab === 'home' ? 'active' : '') + '" id="vipNav_home" onclick="switchVipTab(\'home\')"><span class="v-ico">🏠</span><span>الرئيسية</span></button>';
-      h += '<button class="vip-nav-btn ' + (curTab === 'visit' ? 'active' : '') + '" id="vipNav_visit" onclick="switchVipTab(\'visit\')"><span class="v-ico">🦷</span><span>جلستي</span>' + (visitHasDot ? '<span class="vip-nav-dot"></span>' : '') + '</button>';
-      h += '<button class="vip-nav-btn ' + (curTab === 'rewards' ? 'active' : '') + '" id="vipNav_rewards" onclick="switchVipTab(\'rewards\')"><span class="v-ico">🎁</span><span>مكافآتي</span>' + (rewardsHasDot ? '<span class="vip-nav-dot green"></span>' : '') + '</button>';
-      h += '<button class="vip-nav-btn ' + (curTab === 'help' ? 'active' : '') + '" id="vipNav_help" onclick="switchVipTab(\'help\')"><span class="v-ico">💬</span><span>المساعدة</span></button>';
-      h += '</div></nav>';
+      if (layout === 'bottom_tabs') {
+        h += '<nav class="vip-bottom-nav" aria-label="تنقل كارت المريض">';
+        h += '<div class="vip-bottom-nav-inner">';
+        h += '<button class="vip-nav-btn ' + (curTab === 'home' ? 'active' : '') + '" id="vipNav_home" onclick="switchVipTab(\'home\')"><span class="v-ico">🏠</span><span>الرئيسية</span></button>';
+        h += '<button class="vip-nav-btn ' + (curTab === 'visit' ? 'active' : '') + '" id="vipNav_visit" onclick="switchVipTab(\'visit\')"><span class="v-ico">🦷</span><span>جلستي</span>' + (visitHasDot ? '<span class="vip-nav-dot"></span>' : '') + '</button>';
+        h += '<button class="vip-nav-btn ' + (curTab === 'rewards' ? 'active' : '') + '" id="vipNav_rewards" onclick="switchVipTab(\'rewards\')"><span class="v-ico">🎁</span><span>مكافآتي</span>' + (rewardsHasDot ? '<span class="vip-nav-dot green"></span>' : '') + '</button>';
+        h += '<button class="vip-nav-btn ' + (curTab === 'help' ? 'active' : '') + '" id="vipNav_help" onclick="switchVipTab(\'help\')"><span class="v-ico">💬</span><span>المساعدة</span></button>';
+        h += '</div></nav>';
+      }
 
       shell.innerHTML = h;
       setTimeout(function() { initVipLuxuryMotion_(info, token, isPreviewMode); }, 80);
@@ -5720,6 +5889,34 @@
         if (btn) btn.classList.toggle('active', k === tabId);
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleVipAccSection(secKey) {
+      ['visit', 'rewards', 'help'].forEach(function(k) {
+        const body = document.getElementById('vipAccBody_' + k);
+        const arr = document.getElementById('vipAccArr_' + k);
+        if (!body) return;
+        if (k === secKey) {
+          const isHid = body.classList.toggle('hidden');
+          if (arr) arr.textContent = isHid ? '▾' : '▴';
+        } else {
+          body.classList.add('hidden');
+          if (arr) arr.textContent = '▾';
+        }
+      });
+    }
+
+    function cycleVipPreviewLayout() {
+      if (!_vipDraft) _vipDraft = JSON.parse(JSON.stringify(getActiveVipDesign_(null)));
+      const curId = _vipDraft.layoutMode || 'top_pills';
+      const curIdx = VIP_LAYOUTS.findIndex(function(l) { return l.id === curId; });
+      const nextLayout = VIP_LAYOUTS[(curIdx + 1) % VIP_LAYOUTS.length];
+      _vipDraft.layoutMode = nextLayout.id;
+      window._vipTab = 'home';
+      const info = window._vipInfo || {};
+      info.vipDesign = _vipDraft;
+      renderVipPortalView_(info, 'PREVIEW', true);
+      showToast('📐 الترتيب: ' + nextLayout.label);
     }
 
     function toggleVipRefDetails() {
@@ -5767,7 +5964,11 @@
       html += '<div class="vip-card-lux" style="padding:10px 11px;margin-bottom:0;">';
       html += '<div class="vip-card-kicker" style="font-size:10.5px;margin-bottom:3px;"><span>✅ ميعادك القادم المؤكد</span><span class="vip-pill-accent" style="font-size:9.5px;">بعد 3 أيام</span></div>';
       html += '<div style="font-size:13.5px;font-weight:900;">الثلاثاء 2026/12/08 • 5:30 م</div>';
-      html += '</div></div></div>';
+      html += '</div>';
+      const miniLy = d.layoutMode || 'top_pills';
+      const miniHint = miniLy === 'top_pills' ? '💊 تبويبات علوية مدمجة' : (miniLy === 'bottom_tabs' ? '📱 شريط سفلي صافي بدون تكرار' : (miniLy === 'hub_grid' ? '🎛️ 4 مربعات تفتح صفحاتها' : '📑 أقسام مقفولة تفتح بضغطة'));
+      html += '<div style="margin-top:7px;text-align:center;font-size:10px;font-weight:800;color:var(--vip-accent-txt);background:var(--vip-accent-soft);border:1px solid var(--vip-card-border);border-radius:9px;padding:4px 8px;">' + miniHint + '</div>';
+      html += '</div></div>';
 
       // اختيار الثيم (6 ثيمات فاخرة)
       html += '<div class="field"><label>1️⃣ اختار الثيم الفاخر (الحالي: ' + esc(tMeta.label) + '):</label>';
@@ -5782,20 +5983,34 @@
       });
       html += '</div></div>';
 
+      // اختيار نظام الترتيب والتنقل (4 أنظمة مختلفة بدون أي تكرار)
+      const curLayout = d.layoutMode || 'top_pills';
+      const lMeta = getVipLayoutMeta_(curLayout);
+      html += '<div class="field"><label>2️⃣ نظام ترتيب الكارت والتنقل (الحالي: ' + esc(lMeta.label) + '):</label>';
+      html += '<div class="theme-swatch-grid">';
+      VIP_LAYOUTS.forEach(function(ly) {
+        const isAct = curLayout === ly.id;
+        html += '<button class="theme-swatch-card ' + (isAct ? 'active' : '') + '" onclick="_vipDraft.layoutMode=\'' + ly.id + '\';renderVipDesignerModal_();">';
+        html += '<div style="display:flex;align-items:center;justify-content:space-between;gap:4px;"><span style="font-size:12px;font-weight:800;color:var(--text);">' + esc(ly.label) + '</span>' + (isAct ? '<span style="font-size:11px;font-weight:900;color:var(--primary);">✓</span>' : '') + '</div>';
+        html += '<div style="font-size:10px;color:var(--muted);margin-top:3px;line-height:1.35;">' + esc(ly.sub) + '</div>';
+        html += '</button>';
+      });
+      html += '</div></div>';
+
       // نمط التشطيب + شكل اللوجو
-      html += '<div class="field"><label>2️⃣ نمط التشطيب (Finish):</label><div class="actions-row" style="margin-top:0;">';
+      html += '<div class="field"><label>3️⃣ نمط التشطيب (Finish):</label><div class="actions-row" style="margin-top:0;">';
       [{ id: 'royal', lbl: '👑 ملكي' }, { id: 'glass', lbl: '✨ زجاجي' }, { id: 'minimal', lbl: '🏛️ مينيمال' }].forEach(function(fn) {
         html += '<button class="btn btn-sm ' + (d.finish === fn.id ? 'btn-primary' : 'btn-outline') + '" onclick="_vipDraft.finish=\'' + fn.id + '\';renderVipDesignerModal_();">' + fn.lbl + '</button>';
       });
       html += '</div></div>';
 
-      html += '<div class="field"><label>3️⃣ طريقة عرض اللوجو الأصلي:</label><div class="actions-row" style="margin-top:0;">';
+      html += '<div class="field"><label>4️⃣ طريقة عرض اللوجو الأصلي:</label><div class="actions-row" style="margin-top:0;">';
       html += '<button class="btn btn-sm ' + (d.logoMode !== 'emblem' ? 'btn-primary' : 'btn-outline') + '" onclick="_vipDraft.logoMode=\'full\';renderVipDesignerModal_();">🖼️ اللوجو الكامل بالاسم (زي السايت)</button>';
       html += '<button class="btn btn-sm ' + (d.logoMode === 'emblem' ? 'btn-primary' : 'btn-outline') + '" onclick="_vipDraft.logoMode=\'emblem\';renderVipDesignerModal_();">💠 الأيقونة + Dr.Mahmoud Azmy</button>';
       html += '</div></div>';
 
       // إظهار وإخفاء الأقسام
-      html += '<div class="field"><label>4️⃣ الأقسام الظاهرة للمريض (اضغط للتبديل):</label><div class="chips-wrap">';
+      html += '<div class="field"><label>5️⃣ الأقسام الظاهرة للمريض (اضغط للتبديل):</label><div class="chips-wrap">';
       [
         { k: 'showJourney', lbl: '🦷 عداد الشهور' },
         { k: 'showElastics', lbl: '🔗 تذكير المطاط' },
