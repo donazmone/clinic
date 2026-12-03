@@ -1653,21 +1653,44 @@
       border: 1.5px solid var(--vip-card-border);
       background: var(--vip-accent-soft);
       color: var(--vip-text);
-      border-radius: 12px;
-      padding: 9px 8px;
+      border-radius: 13px;
+      padding: 10px 9px;
       font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
       text-align: right;
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
       gap: 6px;
       transition: all 0.12s ease;
+    }
+    .carekit-item-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      line-height: 1.35;
+    }
+    .carekit-price-tag {
+      align-self: flex-start;
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.18);
+      color: var(--vip-accent-txt);
+      border: 1px solid var(--vip-card-border);
     }
     .carekit-item.picked {
       background: linear-gradient(135deg, #004d46, #006a61);
       color: #ffffff;
       border-color: #0d9488;
+    }
+    .carekit-item.picked .carekit-price-tag {
+      background: rgba(255, 255, 255, 0.18);
+      color: #f3dc98;
+      border-color: rgba(243, 220, 152, 0.45);
     }
     .previsit-card {
       border: 1.5px solid #2563eb !important;
@@ -2314,6 +2337,7 @@
       if (STATE.role === 'doctor') {
         html += '<button class="btn btn-amber btn-full" onclick="closeModal();openVipDesignerModal()">🎨 تخصيص كارت المريض الفاخر (6 ثيمات)</button>';
         html += '<button class="btn btn-primary btn-full" onclick="closeModal();openBracesStockModal()">🎨 إدارة ستوك ألوان الأستك (+ تصوير العلبة 📸)</button>';
+        html += '<button class="btn btn-green btn-full" onclick="closeModal();openCareKitCatalogModal()">🛒 إدارة أسعار ومنتجات مستلزمات التقويم</button>';
         html += '<button class="btn btn-blue btn-full" onclick="closeModal();openDrivePhotosSyncModal()">📸 مزامنة صور المرضى من Google Drive</button>';
         html += '<button class="btn btn-primary btn-full" onclick="closeModal();switchTab(\'stats\');STATE.statsView=\'planner\';renderStats();">⏱️ مخطط ساعات Cal.com (قاعدة الهارموني)</button>';
         html += '<button class="btn btn-green btn-full" onclick="closeModal();switchTab(\'stats\');STATE.statsView=\'finance\';renderStats();">💰 الحسابات وتقفيل العيادة اليوم</button>';
@@ -3429,7 +3453,7 @@
         html += '<div class="alert-box alert-green" style="font-size:12px;">🎨 <b>لون الاستك اللي اختاره المريض من الكارت:</b> ' + esc(p.loyalty.nextColor) + '</div>';
       }
       if (p.pendingCareKit) {
-        html += '<div class="alert-box alert-amber" style="font-size:12px;">🪥 <b>طلب مستلزمات على الكرسي:</b> ' + esc(p.pendingCareKit.itemsText) + ' <button class="btn btn-green btn-xs" style="margin-right:6px;" onclick="onResolveCareKitOrder(\'' + escJs(p.pendingCareKit.id) + '\', \'تم التسليم\')">✅ تم التسليم</button></div>';
+        html += '<div class="alert-box alert-amber" style="font-size:12px;">🛒 <b>طلب مستلزمات تقويم:</b> ' + esc(p.pendingCareKit.itemsText) + ' <button class="btn btn-green btn-xs" style="margin-right:6px;" onclick="onResolveCareKitOrder(\'' + escJs(p.pendingCareKit.id) + '\', \'تم التسليم\')">✅ تم التسليم</button></div>';
       }
 
       html += '<div class="field"><label>1️⃣ إيه اللي اتعمل النهارده؟</label><div class="chips-wrap">';
@@ -5277,10 +5301,12 @@
         showBlackVip: true,
         showColorPicker: true,
         showCareKit: true,
+        showMilestoneStory: false,
         showInstallments: false,
         instaPayHandle: '',
         prepayOfferText: 'سدّد 3 أقساط مقدماً واحصل على خصم 5% أو تنظيف وتلميع مجاني ✨',
         bracesColors: null,
+        careKitItems: null,
         customCss: ''
       };
       const src = overrideCfg || (STATE.data && STATE.data.vipDesign) || {};
@@ -5502,8 +5528,10 @@
         homeCoreHtml += '<button class="vip-hub-tile" onclick="switchVipTab(\'help\')"><div class="vip-hub-ico">🚨</div><div><div class="vip-hub-title">طوارئ ومساعدة</div><div class="vip-hub-sub">بلاغ فوري • أدلة • تقييم</div></div></button>';
         if (cfg.showWhatsapp && conciergeWa) {
           homeCoreHtml += '<a class="vip-hub-tile" href="https://wa.me/' + conciergeWa + '?text=' + encodeURIComponent(waHello) + '" target="_blank"><div class="vip-hub-ico">📲</div><div><div class="vip-hub-title">واتساب العيادة</div><div class="vip-hub-sub">تواصل مباشر وسريع</div></div></a>';
-        } else {
+        } else if (cfg.showMilestoneStory) {
           homeCoreHtml += '<button class="vip-hub-tile" onclick="openMilestoneStoryModal(\'auto\')"><div class="vip-hub-ico">✨</div><div><div class="vip-hub-title">كارت Stories</div><div class="vip-hub-sub">شارك إنجاز رحلتك</div></div></button>';
+        } else {
+          homeCoreHtml += '<button class="vip-hub-tile" onclick="switchVipTab(\'help\')"><div class="vip-hub-ico">📚</div><div><div class="vip-hub-title">أدلة العناية</div><div class="vip-hub-sub">تعليمات الأكل والمثبّت</div></div></button>';
         }
         homeCoreHtml += '</div>';
       }
@@ -5605,21 +5633,29 @@
         visitHtml += '</div>';
       }
 
-      if (cfg.showCareKit !== false) {
+      const activeCareKitItems = getActiveCareKitItems_(cfg);
+      window._vipActiveCareKitItems = activeCareKitItems;
+      if (cfg.showCareKit !== false && activeCareKitItems.length > 0) {
         visitHasContent = true;
         window._vipCareKitPicked = [];
         visitHtml += '<div class="vip-card-lux" id="vipCareKitCard">';
-        visitHtml += '<div class="vip-card-kicker"><span>🪥 مستلزمات التقويم</span><span class="vip-pill-accent">استلام بالعيادة</span></div>';
+        visitHtml += '<div class="vip-card-kicker"><span>🛒 مستلزمات العناية بالتقويم</span><span class="vip-pill-accent">استلام بالعيادة</span></div>';
         if (info.pendingCareKit) {
-          visitHtml += '<div style="font-size:12px;font-weight:800;color:#15803d;background:rgba(22,163,74,0.12);border:1px solid rgba(22,163,74,0.35);border-radius:11px;padding:9px;">✅ هنجهّزلك على الكرسي: <b>' + esc(info.pendingCareKit.itemsText) + '</b></div>';
+          visitHtml += '<div style="font-size:12px;font-weight:800;color:#15803d;background:rgba(22,163,74,0.12);border:1px solid rgba(22,163,74,0.35);border-radius:11px;padding:9px;">✅ طلبك المسجّل للاستلام بالعيادة: <b>' + esc(info.pendingCareKit.itemsText) + '</b></div>';
         } else {
-          visitHtml += '<div style="font-size:11.5px;color:var(--vip-muted);font-weight:700;">اختار اللي ناقصك وهنجهّزهولك على الكرسي في جلستك:</div>';
+          visitHtml += '<div style="font-size:11.5px;color:var(--vip-muted);font-weight:700;">اختر المستلزمات المطلوبة للاستلام في العيادة خلال جلستك:</div>';
           visitHtml += '<div class="carekit-grid">';
-          VIP_CARE_KIT_ITEMS.forEach(function(it, ki) {
-            visitHtml += '<button class="carekit-item" id="ckIt_' + ki + '" onclick="toggleVipCareKitItem(' + ki + ')"><span>' + it.ico + '</span><span>' + esc(it.name) + '</span></button>';
+          activeCareKitItems.forEach(function(it, ki) {
+            const pr = Number(it.price) || 0;
+            visitHtml += '<button class="carekit-item" id="ckIt_' + ki + '" onclick="toggleVipCareKitItem(' + ki + ')">';
+            visitHtml += '<div class="carekit-item-top"><span>' + esc(it.ico || '🪥') + '</span><span>' + esc(it.name) + '</span></div>';
+            if (pr > 0) {
+              visitHtml += '<span class="carekit-price-tag">' + pr.toLocaleString() + ' ج.م</span>';
+            }
+            visitHtml += '</button>';
           });
           visitHtml += '</div>';
-          visitHtml += '<button class="btn vip-btn-primary btn-full btn-sm" id="vipCareKitSubmitBtn" ' + (isPreviewMode ? 'onclick="onVipPreviewCareKitDone()"' : 'onclick="submitVipCareKitNow()"') + '>🪥 جهّزهالي للجلسة الجاية</button>';
+          visitHtml += '<button class="btn vip-btn-primary btn-full btn-sm" id="vipCareKitSubmitBtn" ' + (isPreviewMode ? 'onclick="onVipPreviewCareKitDone()"' : 'onclick="submitVipCareKitNow()"') + '>🛒 تأكيد الطلب للاستلام بالعيادة</button>';
           visitHtml += '<div id="vipCareKitDone" class="alert-box alert-green hidden" style="margin-top:8px;"></div>';
         }
         visitHtml += '</div>';
@@ -5716,10 +5752,12 @@
         rewardsHtml += '</div></div>';
       }
 
-      rewardsHtml += '<div class="vip-card-lux" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;">';
-      rewardsHtml += '<div><div style="font-size:13px;font-weight:900;">✨ شارك إنجاز رحلتك</div><div style="font-size:11px;color:var(--vip-muted);font-weight:700;">كارت Stories أنيق بدون صور أسنان</div></div>';
-      rewardsHtml += '<button class="btn vip-btn-primary btn-xs" style="white-space:nowrap;" onclick="openMilestoneStoryModal(\'auto\')">صمّم الكارت</button>';
-      rewardsHtml += '</div>';
+      if (cfg.showMilestoneStory) {
+        rewardsHtml += '<div class="vip-card-lux" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;">';
+        rewardsHtml += '<div><div style="font-size:13px;font-weight:900;">✨ شارك إنجاز رحلتك</div><div style="font-size:11px;color:var(--vip-muted);font-weight:700;">كارت Stories أنيق بدون صور أسنان</div></div>';
+        rewardsHtml += '<button class="btn vip-btn-primary btn-xs" style="white-space:nowrap;" onclick="openMilestoneStoryModal(\'auto\')">صمّم الكارت</button>';
+        rewardsHtml += '</div>';
+      }
 
       // D) محتوى قسم «المساعدة»
       let helpHtml = '';
@@ -5845,7 +5883,7 @@
         h += '<div class="vip-acc-body hidden" id="vipAccBody_visit">' + visitHtml + '</div></div>';
 
         h += '<div class="vip-acc-wrap">';
-        h += '<button class="vip-acc-head" onclick="toggleVipAccSection(\'rewards\')"><div class="vip-acc-head-left"><div class="vip-hub-ico">🎁</div><div><div class="vip-hub-title">مكافآتك ودعوة صديق VIP</div><div class="vip-hub-sub">تحدي الـ 6 زيارات • دعوة صديق • كارت Stories</div></div></div><span class="vip-acc-arr" id="vipAccArr_rewards">▾</span></button>';
+        h += '<button class="vip-acc-head" onclick="toggleVipAccSection(\'rewards\')"><div class="vip-acc-head-left"><div class="vip-hub-ico">🎁</div><div><div class="vip-hub-title">مكافآتك ودعوة صديق VIP</div><div class="vip-hub-sub">تحدي الـ 6 زيارات • دعوة صديق VIP' + (cfg.showMilestoneStory ? ' • كارت Stories' : '') + '</div></div></div><span class="vip-acc-arr" id="vipAccArr_rewards">▾</span></button>';
         h += '<div class="vip-acc-body hidden" id="vipAccBody_rewards">' + rewardsHtml + '</div></div>';
 
         h += '<div class="vip-acc-wrap">';
@@ -6022,7 +6060,8 @@
         { k: 'showPreVisit', lbl: '⚡ فحص قبل الجلسة' },
         { k: 'showBlackVip', lbl: '👑 Black VIP (6 زيارات)' },
         { k: 'showColorPicker', lbl: '🎨 لون الاستك' },
-        { k: 'showCareKit', lbl: '🪥 مستلزمات الكرسي' },
+        { k: 'showCareKit', lbl: '🛒 مستلزمات التقويم' },
+        { k: 'showMilestoneStory', lbl: '✨ شارك إنجاز رحلتك (Stories)' },
         { k: 'showInstallments', lbl: '💳 الأقساط + InstaPay' },
         { k: 'showReview', lbl: '⭐ تقييم جوجل' },
         { k: 'showEmergency', lbl: '🚨 خط الطوارئ' }
@@ -6055,6 +6094,7 @@
       html += '<div class="actions-row">';
       html += '<button class="btn btn-wa btn-sm" onclick="copyBioDemoUrl()">✨ نسخ رابط «جرّب الكارت» لبايو إنستجرام</button>';
       html += '<button class="btn btn-primary btn-sm" onclick="openBracesStockModal()">🎨 ستوك الأستك</button>';
+      html += '<button class="btn btn-green btn-sm" onclick="openCareKitCatalogModal()">🛒 أسعار المستلزمات</button>';
       html += '<button class="btn btn-outline btn-sm" onclick="onRefreshVipDesignFromDrive(this)">🔄 سحب من Drive</button>';
       html += '</div>';
       openModal(html);
@@ -9024,12 +9064,12 @@
     ];
 
     const VIP_CARE_KIT_ITEMS = [
-      { ico: '🕯️', name: 'شمع تقويم (Ortho Wax)' },
-      { ico: '🪥', name: 'فرشة تقويم (Ortho Brush)' },
-      { ico: '✨', name: 'فرشاة ما بين الأسنان' },
-      { ico: '🫧', name: 'أقراص تنظيف المثبّت/الألاينر' },
-      { ico: '💎', name: 'علبة مثبّت/ألاينر فاخرة' },
-      { ico: '🧵', name: 'خيط تقويم (Superfloss)' }
+      { ico: '🕯️', name: 'شمع تقويم (Ortho Wax)', price: 0, active: true },
+      { ico: '🪥', name: 'فرشة تقويم (Ortho Brush)', price: 0, active: true },
+      { ico: '✨', name: 'فرشاة ما بين الأسنان', price: 0, active: true },
+      { ico: '🫧', name: 'أقراص تنظيف المثبّت/الألاينر', price: 0, active: true },
+      { ico: '💎', name: 'علبة مثبّت/ألاينر فاخرة', price: 0, active: true },
+      { ico: '🧵', name: 'خيط تقويم (Superfloss)', price: 0, active: true }
     ];
 
     function buildBracesPreviewSvg_(hex1, hex2) {
@@ -9139,8 +9179,45 @@
         });
     }
 
+    function getActiveCareKitItems_(cfg) {
+      const list = (cfg && Array.isArray(cfg.careKitItems) && cfg.careKitItems.length)
+        ? cfg.careKitItems
+        : VIP_CARE_KIT_ITEMS;
+      return list.filter(function(it) { return it && it.name && it.active !== false; });
+    }
+
+    function getCareKitList_() {
+      return (Array.isArray(window._vipActiveCareKitItems) && window._vipActiveCareKitItems.length)
+        ? window._vipActiveCareKitItems
+        : VIP_CARE_KIT_ITEMS;
+    }
+
+    function calcCareKitPickedSummary_() {
+      const list = getCareKitList_();
+      const picked = Array.isArray(window._vipCareKitPicked) ? window._vipCareKitPicked : [];
+      let total = 0;
+      picked.forEach(function(nm) {
+        const found = list.find(function(x) { return x.name === nm; });
+        if (found) total += (Number(found.price) || 0);
+      });
+      return { count: picked.length, total: total };
+    }
+
+    function updateCareKitSubmitBtnLabel_() {
+      const btn = document.getElementById('vipCareKitSubmitBtn');
+      if (!btn) return;
+      const sum = calcCareKitPickedSummary_();
+      if (!sum.count) {
+        btn.textContent = '🛒 تأكيد الطلب للاستلام بالعيادة';
+      } else if (sum.total > 0) {
+        btn.textContent = '🛒 تأكيد الطلب (' + sum.count + ' منتج • الإجمالي: ' + sum.total.toLocaleString() + ' ج.م)';
+      } else {
+        btn.textContent = '🛒 تأكيد الطلب (' + sum.count + ' منتج) للاستلام بالعيادة';
+      }
+    }
+
     function toggleVipCareKitItem(ki) {
-      const it = VIP_CARE_KIT_ITEMS[ki];
+      const it = getCareKitList_()[ki];
       if (!it) return;
       if (!Array.isArray(window._vipCareKitPicked)) window._vipCareKitPicked = [];
       const idx = window._vipCareKitPicked.indexOf(it.name);
@@ -9148,20 +9225,23 @@
       else window._vipCareKitPicked.splice(idx, 1);
       const btn = document.getElementById('ckIt_' + ki);
       if (btn) btn.classList.toggle('picked', idx === -1);
+      updateCareKitSubmitBtnLabel_();
     }
 
     function onVipPreviewCareKitDone() {
-      if (!window._vipCareKitPicked || !window._vipCareKitPicked.length) {
-        showToast('⚠️ اختار منتجاً واحداً على الأقل أولاً');
+      const sum = calcCareKitPickedSummary_();
+      if (!sum.count) {
+        showToast('⚠️ اختر منتجاً واحداً على الأقل أولاً');
         return;
       }
       burstGoldConfetti_();
-      showToast('🪥 تم تسجيل طلبك (' + window._vipCareKitPicked.length + ' منتج) في المعاينة!');
+      showToast('🛒 تم تسجيل طلبك (' + sum.count + ' منتج' + (sum.total > 0 ? (' • ' + sum.total.toLocaleString() + ' ج.م') : '') + ') في المعاينة!');
     }
 
     function submitVipCareKitNow() {
-      if (!window._vipCareKitPicked || !window._vipCareKitPicked.length) {
-        showToast('⚠️ اختار منتجاً واحداً على الأقل أولاً');
+      const sum = calcCareKitPickedSummary_();
+      if (!sum.count) {
+        showToast('⚠️ اختر منتجاً واحداً على الأقل أولاً');
         return;
       }
       const btn = document.getElementById('vipCareKitSubmitBtn');
@@ -9171,13 +9251,13 @@
           if (btn) btn.classList.add('hidden');
           const done = document.getElementById('vipCareKitDone');
           if (done) {
-            done.innerHTML = '✅ تم! هنجهّزلك (<b>' + esc(res.itemsText) + '</b>) على الكرسي في جلستك الجاية 🦷✨';
+            done.innerHTML = '✅ تم تسجيل طلبك بنجاح (<b>' + esc(res.itemsText) + '</b>) — للاستلام في العيادة خلال جلستك 🦷✨';
             done.classList.remove('hidden');
           }
           burstGoldConfetti_();
         })
         .withFailureHandler(function(err) {
-          if (btn) { btn.disabled = false; btn.textContent = '🪥 جهّزهالي في جلستي الجاية'; }
+          if (btn) { btn.disabled = false; updateCareKitSubmitBtnLabel_(); }
           handleErr(err);
         })
         .submitCareKitOrder({
@@ -9264,7 +9344,7 @@
     function renderCareKitOrdersBanner_(list) {
       if (!list || !list.length) return '';
       let h = '<div class="alert-box alert-amber">';
-      h += '<div style="margin-bottom:7px;font-size:13px;font-weight:800;">🪥 طلبات مستلزمات تقويم للتجهيز على الكرسي (' + list.length + ')</div>';
+      h += '<div style="margin-bottom:7px;font-size:13px;font-weight:800;">🛒 طلبات مستلزمات تقويم (استلام بالعيادة — ' + list.length + ')</div>';
       list.forEach(function(ck) {
         h += '<div style="background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 10px;margin-bottom:7px;">';
         h += '<div style="font-weight:800;font-size:13px;">' + esc(ck.name) + ' <span style="font-weight:400;font-size:11px;color:var(--muted);">• ' + esc(ck.clinic.replace(' Dental Clinic', '')) + '</span></div>';
@@ -9513,6 +9593,117 @@
           handleErr(err);
         })
         .saveVipDesignConfig({ bracesColors: clean });
+    }
+
+
+    // =====================================================================
+    // V7.7: لوحة إدارة أسعار ومنتجات مستلزمات التقويم (بدون كود — تتحدث لحظياً)
+    // =====================================================================
+    let _careKitDraft = [];
+
+    function openCareKitCatalogModal() {
+      const curCfg = getActiveVipDesign_(null);
+      const src = (Array.isArray(curCfg.careKitItems) && curCfg.careKitItems.length)
+        ? curCfg.careKitItems
+        : VIP_CARE_KIT_ITEMS;
+      _careKitDraft = src.map(function(it) {
+        return {
+          ico: String(it.ico || '🪥'),
+          name: String(it.name || ''),
+          price: Math.max(0, Math.round(Number(it.price) || 0)),
+          active: it.active !== false
+        };
+      });
+      renderCareKitCatalogModal_();
+    }
+
+    function renderCareKitCatalogModal_() {
+      const activeCnt = _careKitDraft.filter(function(x) { return x.active !== false; }).length;
+      let html = '<div class="modal-head"><div style="font-size:15.5px;font-weight:800;">🛒 أسعار ومنتجات مستلزمات التقويم (' + activeCnt + ' متاح)</div><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div>';
+      html += '<div style="font-size:11.5px;color:var(--muted);margin-bottom:9px;font-weight:700;">غيّر سعر أو اسم أي قطعة في ثانية — السعر <b>0</b> معناه بدون عرض سعر. بمجرد الحفظ يتحدّث عند كل المرضى فوراً بدون كود.</div>';
+
+      if (!_careKitDraft.length) {
+        html += '<div class="empty-box" style="padding:12px;margin-bottom:10px;">القائمة فاضية — أضف منتجات جديدة من الخانة تحت.</div>';
+      } else {
+        html += '<div style="max-height:280px;overflow-y:auto;margin-bottom:10px;">';
+        _careKitDraft.forEach(function(it, idx) {
+          html += '<div class="roster-row" style="padding:8px 9px;margin-bottom:6px;flex-direction:column;align-items:stretch;gap:6px;' + (!it.active ? 'opacity:0.52;' : '') + '">';
+          html += '<div style="display:flex;align-items:center;gap:6px;">';
+          html += '<input class="input" style="width:42px;text-align:center;padding:5px;font-size:14px;" value="' + escAttr(it.ico) + '" onchange="updateCareKitDraftField(' + idx + ',\'ico\',this.value)" />';
+          html += '<input class="input" style="flex:1;padding:6px 8px;font-size:12px;" value="' + escAttr(it.name) + '" onchange="updateCareKitDraftField(' + idx + ',\'name\',this.value)" />';
+          html += '</div>';
+          html += '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">';
+          html += '<div style="display:flex;align-items:center;gap:5px;">';
+          html += '<span style="font-size:11px;font-weight:800;color:var(--muted);">السعر:</span>';
+          html += '<input class="input" type="number" min="0" inputmode="numeric" style="width:82px;padding:5px 7px;font-size:12.5px;text-align:center;font-weight:800;" value="' + escAttr(it.price) + '" placeholder="0" onchange="updateCareKitDraftField(' + idx + ',\'price\',this.value)" />';
+          html += '<span style="font-size:11px;font-weight:800;color:var(--primary);">ج.م</span>';
+          html += '</div>';
+          html += '<div style="display:flex;gap:5px;">';
+          html += '<button class="btn btn-xs ' + (it.active ? 'btn-green' : 'btn-outline') + '" onclick="toggleCareKitDraftActive(' + idx + ')">' + (it.active ? '✅ متاح' : '✕ مخفي') + '</button>';
+          html += '<button class="btn btn-red btn-xs" onclick="removeCareKitDraftItem(' + idx + ')">🗑️</button>';
+          html += '</div></div></div>';
+        });
+        html += '</div>';
+      }
+
+      html += '<div class="sub-box">';
+      html += '<div style="font-size:11.5px;font-weight:800;color:var(--primary);margin-bottom:6px;">➕ إضافة منتج جديد:</div>';
+      html += '<div style="display:flex;gap:6px;margin-bottom:6px;">';
+      html += '<input id="newCkIco" class="input" style="width:44px;text-align:center;padding:6px;font-size:14px;" value="🪥" />';
+      html += '<input id="newCkName" class="input" style="flex:1;padding:6px 8px;font-size:12px;" placeholder="اسم المنتج (مثال: غسول فم تقويم)" />';
+      html += '</div>';
+      html += '<div style="display:flex;gap:6px;align-items:center;">';
+      html += '<input id="newCkPrice" class="input" type="number" min="0" inputmode="numeric" style="width:110px;padding:6px 8px;font-size:12px;text-align:center;" placeholder="السعر (ج.م)" />';
+      html += '<button class="btn btn-outline btn-sm" style="flex:1;" onclick="addCustomCareKitItem()">+ إضافة للقائمة</button>';
+      html += '</div></div>';
+
+      html += '<button class="btn btn-wa btn-full" onclick="saveCareKitCatalogNow(this)">💾 حفظ ونشر الأسعار لكل المرضى (' + activeCnt + ' منتج)</button>';
+      openModal(html);
+    }
+
+    function updateCareKitDraftField(idx, key, val) {
+      if (!_careKitDraft[idx]) return;
+      if (key === 'price') _careKitDraft[idx].price = Math.max(0, Math.round(Number(val) || 0));
+      else _careKitDraft[idx][key] = String(val || '').trim();
+    }
+
+    function toggleCareKitDraftActive(idx) {
+      if (!_careKitDraft[idx]) return;
+      _careKitDraft[idx].active = !_careKitDraft[idx].active;
+      renderCareKitCatalogModal_();
+    }
+
+    function removeCareKitDraftItem(idx) {
+      _careKitDraft.splice(idx, 1);
+      renderCareKitCatalogModal_();
+    }
+
+    function addCustomCareKitItem() {
+      const ico = (document.getElementById('newCkIco').value || '🪥').trim();
+      const nm = (document.getElementById('newCkName').value || '').trim();
+      const pr = Math.max(0, Math.round(Number(document.getElementById('newCkPrice').value) || 0));
+      if (!nm) { showToast('⚠️ اكتب اسم المنتج الأول'); return; }
+      _careKitDraft.push({ ico: ico || '🪥', name: nm, price: pr, active: true });
+      renderCareKitCatalogModal_();
+    }
+
+    function saveCareKitCatalogNow(btn) {
+      const clean = _careKitDraft.filter(function(it) { return it && it.name; });
+      if (!clean.length) { showToast('⚠️ لازم يكون فيه منتج واحد على الأقل'); return; }
+      if (btn) btn.disabled = true;
+      showToast('⏳ جاري حفظ ونشر أسعار المستلزمات...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          if (STATE.data && res && res.vipDesign) STATE.data.vipDesign = res.vipDesign;
+          if (_vipDraft) _vipDraft.careKitItems = clean;
+          closeModal();
+          showToast('✅ تم تحديث أسعار ومنتجات المستلزمات لكل المرضى!');
+        })
+        .withFailureHandler(function(err) {
+          if (btn) btn.disabled = false;
+          handleErr(err);
+        })
+        .saveVipDesignConfig({ careKitItems: clean });
     }
 
     function confirmAction(msg, fn) { if (confirm(msg)) fn(); }
