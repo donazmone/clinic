@@ -7314,11 +7314,29 @@
         const stEl = document.getElementById('storyMakerStatus');
         if (stEl) stEl.textContent = '✨ جاري رسم الفيديو (6 ثواني بمقاس Instagram Stories)...';
 
+        function normalizeEnStage_(rawLbl, i, total) {
+          const s = String(rawLbl || '').toLowerCase();
+          if (s.indexOf('before') !== -1 || s.indexOf('قبل') !== -1) return 'BEFORE';
+          if (s.indexOf('after') !== -1 || s.indexOf('بعد') !== -1) return 'AFTER';
+          if (s.indexOf('latest') !== -1 || s.indexOf('أحدث') !== -1) return 'LATEST PROGRESS';
+          if (s.indexOf('progress') !== -1 || s.indexOf('أثناء') !== -1) return (i === total - 1) ? 'LATEST PROGRESS' : 'PROGRESS';
+          if (i === 0) return 'BEFORE';
+          if (i === total - 1) return 'LATEST PROGRESS';
+          return 'PROGRESS';
+        }
+        function normalizeEnClinic_(rawClinic) {
+          const c = String(rawClinic || '').trim();
+          if (!c) return 'VIP Smile Journey';
+          if (c.indexOf('سرور') !== -1 || c.toLowerCase().indexOf('sdc') !== -1) return 'SDC Dental Clinic';
+          return c.replace(/[\u0600-\u06FF•]+/g, '').replace(/\s+/g, ' ').trim() || 'VIP Smile Journey';
+        }
+        const storyClinicEn = normalizeEnClinic_(storyData.clinic);
+
         const frames = storyData.frames || [];
         const imgs = [];
         for (let i = 0; i < frames.length; i++) {
           const im = await loadImgPromise_(frames[i].dataUrl);
-          if (im) imgs.push({ img: im, label: frames[i].label, date: frames[i].date });
+          if (im) imgs.push({ img: im, label: normalizeEnStage_(frames[i].label, i, frames.length), date: frames[i].date });
         }
         if (imgs.length < 2) throw new Error('يلزم صورتان على الأقل لصناعة الفيديو.');
         const logoImg = await loadImgPromise_('logo-full.png');
@@ -7362,20 +7380,20 @@
           ctx.textAlign = 'center';
           ctx.fillText('ORTHODONTICS SMILE JOURNEY', W / 2, 215);
 
-          // شارة المرحلة الحالية
+          // Active Stage Pill (English)
           ctx.fillStyle = 'rgba(212, 175, 55, 0.18)';
-          drawRoundRectPath_(ctx, W / 2 - 170, 995, 340, 56, 28);
+          drawRoundRectPath_(ctx, W / 2 - 205, 995, 410, 56, 28);
           ctx.fill();
           ctx.strokeStyle = 'rgba(212, 175, 55, 0.65)';
           ctx.lineWidth = 2;
           ctx.stroke();
 
           ctx.fillStyle = '#f5e6c8';
-          ctx.font = 'bold 26px Tahoma, Arial';
+          ctx.font = 'bold 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText(activeLabel + (activeDate ? ('  •  ' + activeDate) : ''), W / 2, 1032);
+          ctx.fillText(activeLabel + (activeDate ? ('  •  ' + activeDate) : ''), W / 2, 1031);
 
-          // شريط التقدم الذهبي
+          // Gold Progress Bar
           const barW = 540;
           const barX = (W - barW) / 2;
           ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
@@ -7385,12 +7403,12 @@
           drawRoundRectPath_(ctx, barX, 1085, Math.max(18, barW * progress01), 12, 6);
           ctx.fill();
 
-          // توقيع راقٍ في الأسفل
+          // Signature Footer (English)
           ctx.fillStyle = '#faf5ea';
-          ctx.font = 'bold 22px Tahoma, Arial';
-          ctx.fillText(storyData.treatmentMonth ? ('رحلة الابتسامة • الشهر ' + storyData.treatmentMonth) : 'رحلة تقويم الأسنان ✨', W / 2, 1155);
+          ctx.font = 'bold 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif';
+          ctx.fillText(storyData.treatmentMonth ? ('SMILE JOURNEY  •  MONTH ' + storyData.treatmentMonth) : 'ORTHODONTIC SMILE JOURNEY ✨', W / 2, 1155);
           ctx.fillStyle = 'rgba(243, 220, 152, 0.78)';
-          ctx.font = '16px Arial';
+          ctx.font = '16px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif';
           ctx.fillText('Dr.Mahmoud Azmy Orthodontics', W / 2, 1196);
         }
 
@@ -7431,12 +7449,12 @@
         drawRoundRectPath_(pctx, cardX, 238, cardW, cardH, 26);
         pctx.stroke();
 
-        pctx.fillStyle = 'rgba(0,0,0,0.72)';
-        drawRoundRectPath_(pctx, cardX + 16, 254, 195, 40, 20);
+        pctx.fillStyle = 'rgba(0,0,0,0.75)';
+        drawRoundRectPath_(pctx, cardX + 16, 254, 175, 40, 20);
         pctx.fill();
         pctx.fillStyle = '#f3dc98';
-        pctx.font = 'bold 20px Tahoma, Arial';
-        pctx.fillText(imgs[0].label || 'قبل (Before)', cardX + 113, 281);
+        pctx.font = 'bold 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif';
+        pctx.fillText(imgs[0].label || 'BEFORE', cardX + 103, 280);
 
         const lastFrame = imgs[imgs.length - 1];
         pctx.save();
@@ -7449,19 +7467,19 @@
         drawRoundRectPath_(pctx, cardX, 672, cardW, cardH, 26);
         pctx.stroke();
 
-        pctx.fillStyle = 'rgba(212, 175, 55, 0.92)';
-        drawRoundRectPath_(pctx, cardX + 16, 688, 215, 40, 20);
+        pctx.fillStyle = 'rgba(212, 175, 55, 0.94)';
+        drawRoundRectPath_(pctx, cardX + 16, 688, 235, 40, 20);
         pctx.fill();
         pctx.fillStyle = '#120f08';
-        pctx.font = 'bold 20px Tahoma, Arial';
-        pctx.fillText(lastFrame.label || 'بعد التطور ✨', cardX + 123, 715);
+        pctx.font = 'bold 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif';
+        pctx.fillText((lastFrame.label || 'AFTER') + ' ✨', cardX + 133, 714);
 
         pctx.fillStyle = '#faf5ea';
-        pctx.font = 'bold 24px Tahoma, Arial';
+        pctx.font = 'bold 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif';
         pctx.fillText('✨ Dr.Mahmoud Azmy Orthodontics', W / 2, 1165);
         pctx.fillStyle = 'rgba(243, 220, 152, 0.78)';
-        pctx.font = '18px Tahoma, Arial';
-        pctx.fillText(storyData.clinic ? storyData.clinic : 'VIP Smile Journey', W / 2, 1205);
+        pctx.font = '18px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif';
+        pctx.fillText(storyClinicEn, W / 2, 1205);
 
         _storyPngBlob = await new Promise(function(res) { pngCv.toBlob(res, 'image/png', 0.95); });
 
@@ -7586,8 +7604,8 @@
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({
             files: [file],
-            title: 'رحلة ابتسامتي مع Dr.Mahmoud Azmy ✨',
-            text: 'رحلة تقويم الأسنان مع Dr.Mahmoud Azmy Orthodontics 🦷✨'
+            title: 'My Smile Journey — Dr.Mahmoud Azmy ✨',
+            text: 'My Orthodontic Smile Journey with Dr.Mahmoud Azmy Orthodontics 🦷✨'
           });
           return;
         }
@@ -7976,45 +7994,45 @@
         ctx.textAlign = 'center';
         ctx.fillText('ORTHODONTICS VIP MILESTONE', W / 2, 390);
 
-        // محتوى الكارت حسب النوع المختار
+        // English Luxury Story Copy per Milestone
         let emoji = '✨';
         let bigNum = '';
-        let headline = 'بدأت رحلة ابتسامتي الجديدة!';
-        let subline = 'أول خطوة نحو ابتسامة مثالية';
+        let headline = 'MY NEW SMILE BEGINS';
+        let subline = 'First step toward my dream smile ✨';
         let pctVal = 20;
 
         if (_milestoneType === 'start') {
           emoji = '✨';
           bigNum = 'DAY 1';
-          headline = 'بدأت رحلة ابتسامتي الجديدة';
-          subline = 'مع د. محمود عزمي — تقويم الأسنان';
+          headline = 'MY NEW SMILE BEGINS';
+          subline = 'Official Orthodontic Journey Started ✨';
           pctVal = 15;
         } else if (_milestoneType === 'aligner') {
           const ap = info.alignerPlan || { currentTray: 7, totalTrays: 20, progressPct: 35 };
           emoji = '😁';
           bigNum = ap.currentTray + ' / ' + ap.totalTrays;
-          headline = 'القالب ' + ap.currentTray + ' من ' + ap.totalTrays + ' — Clear Aligners';
-          subline = 'ماشي على الخطة الرقمية بنسبة ' + ap.progressPct + '%';
+          headline = 'ALIGNER TRAY ' + ap.currentTray + ' OF ' + ap.totalTrays;
+          subline = ap.progressPct + '% Digital Plan Complete ✨';
           pctVal = ap.progressPct;
         } else if (_milestoneType === 'streak') {
           const st = (info.elasticsStats && info.elasticsStats.streak) ? info.elasticsStats.streak : 7;
           emoji = '🔥';
           bigNum = st + ' DAYS';
-          headline = st + ' يوم التزام متواصل!';
-          subline = 'الالتزام هو سر الابتسامة المثالية';
+          headline = st + '-DAY ELASTICS STREAK!';
+          subline = 'Consistency builds a flawless smile 🔥';
           pctVal = Math.min(100, Math.max(25, st * 5));
         } else if (_milestoneType === 'debond') {
           emoji = '🎉';
           bigNum = '100%';
-          headline = 'أتممت رحلة التقويم بنجاح!';
-          subline = 'ابتسامتي الجديدة جاهزة تنوّر الدنيا ✨';
+          headline = 'BRACES OFF — SMILE ON!';
+          subline = 'Orthodontic journey officially complete 🎉';
           pctVal = 100;
         } else {
           const mo = info.treatmentMonth || 6;
           emoji = '🦷';
           bigNum = 'MONTH ' + mo;
-          headline = 'الشهر ' + mo + ' في رحلة ابتسامتي';
-          subline = 'كل شهر أقرب للنتيجة النهائية ✨';
+          headline = 'MONTH ' + mo + ' SMILE PROGRESS';
+          subline = 'Getting closer to the final reveal ✨';
           pctVal = Math.min(100, Math.round((mo / 18) * 100));
         }
 
@@ -8039,35 +8057,35 @@
         ctx.font = 'bold 68px Arial';
         ctx.fillText(bigNum, cx, cy + 75);
 
-        // النصوص العربية الفخمة
+        // Luxury English Typography
         ctx.fillStyle = '#f3dc98';
-        ctx.font = 'bold 52px Tahoma, Arial';
+        ctx.font = 'bold 50px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif';
         ctx.fillText(headline, W / 2, 1180);
 
         ctx.fillStyle = 'rgba(250, 245, 234, 0.86)';
-        ctx.font = 'bold 34px Tahoma, Arial';
+        ctx.font = '600 32px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif';
         ctx.fillText(subline, W / 2, 1255);
 
         if (!_milestoneHideName && info.name) {
           const firstName = String(info.name).trim().split(' ')[0];
           ctx.fillStyle = 'rgba(212, 175, 55, 0.16)';
-          drawRoundRectPath_(ctx, W / 2 - 220, 1335, 440, 74, 37);
+          drawRoundRectPath_(ctx, W / 2 - 235, 1335, 470, 74, 37);
           ctx.fill();
           ctx.strokeStyle = 'rgba(212, 175, 55, 0.5)';
           ctx.lineWidth = 2;
           ctx.stroke();
           ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 34px Tahoma, Arial';
-          ctx.fillText('VIP Pass • ' + firstName, W / 2, 1384);
+          ctx.font = 'bold 33px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif';
+          ctx.fillText('VIP Pass  •  ' + firstName, W / 2, 1384);
         }
 
-        // شارة العيادة والتوقيع في الأسفل
+        // Signature Brand Footer (English)
         ctx.fillStyle = '#d4af37';
-        ctx.font = 'bold 32px Arial';
+        ctx.font = 'bold 32px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif';
         ctx.fillText('Dr.Mahmoud Azmy Orthodontics', W / 2, 1690);
-        ctx.fillStyle = 'rgba(250, 245, 234, 0.65)';
-        ctx.font = '26px Tahoma, Arial';
-        ctx.fillText('ابتسامتك تستحق الأفضل ✨', W / 2, 1745);
+        ctx.fillStyle = 'rgba(250, 245, 234, 0.68)';
+        ctx.font = '26px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif';
+        ctx.fillText('Your Smile Deserves the Best ✨', W / 2, 1745);
 
         _milestoneBlob = await new Promise(function(res) { cv.toBlob(res, 'image/png', 0.96); });
         const box = document.getElementById('milestoneStageBox');
@@ -8086,8 +8104,8 @@
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
             await navigator.share({
               files: [file],
-              title: 'رحلة ابتسامتي مع Dr.Mahmoud Azmy ✨',
-              text: 'رحلة تقويم الأسنان مع Dr.Mahmoud Azmy Orthodontics 🦷✨'
+              title: 'My Smile Journey — Dr.Mahmoud Azmy ✨',
+              text: 'My Orthodontic Smile Journey with Dr.Mahmoud Azmy Orthodontics 🦷✨'
             });
             return;
           }
@@ -8111,7 +8129,7 @@
       const teeth = isAfter
         ? '<rect x="105" y="135" width="42" height="54" rx="11" fill="#fffdf9"/><rect x="151" y="132" width="46" height="58" rx="11" fill="#fffdf9"/><rect x="201" y="132" width="46" height="58" rx="11" fill="#fffdf9"/><rect x="251" y="135" width="42" height="54" rx="11" fill="#fffdf9"/>'
         : '<rect x="102" y="142" width="42" height="52" rx="11" transform="rotate(-7 123 168)" fill="#f7f0df"/><rect x="148" y="128" width="46" height="58" rx="11" transform="rotate(6 171 157)" fill="#f7f0df"/><rect x="200" y="138" width="46" height="58" rx="11" transform="rotate(-8 223 167)" fill="#f7f0df"/><rect x="253" y="129" width="42" height="54" rx="11" transform="rotate(9 274 156)" fill="#f7f0df"/>';
-      const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + (isAfter ? '#162825' : '#1f1812') + '"/><stop offset="100%" stop-color="#0b0b0d"/></linearGradient></defs><rect width="400" height="300" fill="url(#g)"/><ellipse cx="200" cy="165" rx="135" ry="62" fill="' + (isAfter ? '#7a2e3a' : '#632831') + '" opacity="0.88"/>' + teeth + '<text x="200" y="268" text-anchor="middle" fill="#f3dc98" font-family="Tahoma,Arial" font-size="16" font-weight="bold">' + (isAfter ? 'بعد 8 شهور • تطور ملحوظ ✨' : 'أول زيارة • قبل التقويم') + '</text></svg>';
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + (isAfter ? '#162825' : '#1f1812') + '"/><stop offset="100%" stop-color="#0b0b0d"/></linearGradient></defs><rect width="400" height="300" fill="url(#g)"/><ellipse cx="200" cy="165" rx="135" ry="62" fill="' + (isAfter ? '#7a2e3a' : '#632831') + '" opacity="0.88"/>' + teeth + '<text x="200" y="268" text-anchor="middle" fill="#f3dc98" font-family="Tahoma,Arial" font-size="16" font-weight="bold">' + (isAfter ? 'MONTH 8  •  VISIBLE PROGRESS ✨' : 'DAY 1  •  BEFORE TREATMENT') + '</text></svg>';
       return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     }
 
